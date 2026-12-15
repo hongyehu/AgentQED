@@ -1,0 +1,386 @@
+{
+ "about": "How far the lower bound of each code was checked independently of the agent's program, at the paper's final state. Level 1: a Lean certificate about the input file, or a checker whose soundness is proved in Lean 4 accepted every weight below the bound, in both sectors or in one sector plus a proved sector exchange. Level 2: the pruning rules are proved, and a verified checker accepted up to a smaller weight W' only; above W' the bound rests on the agent's own program. Keyed by code name; applies to the run reported in the paper for that code. The per-code table with every accepted cutoff is verification/LEVELS.md; the individual records are in verification/checker_runs.json.",
+ "source": "verification/LEVELS.md, verification/checker_runs.json",
+ "codes": {
+  "kasai-P32-paper": {
+   "family": "Okada-Kasai affine-coset lift, n = 16384 (pilot run)",
+   "method": "slices and cycles",
+   "level": null,
+   "status": "not part of the Lean verification; d = 32 was confirmed afterwards by two independent exhaustive searches",
+   "notes": []
+  },
+  "code1": {
+   "family": "Okada-Kasai-type affine-coset lift, circulant size 32; check weight 8",
+   "method": "slices and cycles",
+   "level": 1,
+   "status": "d = 32 machine-checked: weights 26, 28 and 30 accepted in both sectors",
+   "checker": {
+    "theorem": "check01_sound",
+    "file": "Check01Sound.lean"
+   },
+   "notes": [
+    "The isolated-endpoint rule is false as written without a side condition (counterexample: one 4-cycle); the condition holds wherever the program uses it.",
+    "The branch for operators on three or more slices has never been observed to find anything.",
+    "hx*hz^T = 0, which the stabilizer-majority rule needs, was not tested by the program."
+   ]
+  },
+  "code2": {
+   "family": "Okada-Kasai-type affine-coset lift, circulant size 64; check weight 8",
+   "method": "slices and cycles (same program as code1)",
+   "level": 1,
+   "status": "d = 32 machine-checked: weights 26, 28 and 30 accepted in both sectors",
+   "checker": {
+    "theorem": "check01_sound",
+    "file": "Check01Sound.lean"
+   },
+   "notes": [
+    "Same program as code1; the same notes apply.",
+    "The decisive run called the binary directly, not certify.sh."
+   ]
+  },
+  "code3": {
+   "family": "hypergraph product of the cyclic code 1+x+x^6, length 63",
+   "method": "projection onto a classical factor",
+   "level": 1,
+   "status": "d = 32 machine-checked on the input file (end-to-end certificate)",
+   "checker": {
+    "theorem": "code3_attained",
+    "file": "Cert03.lean"
+   },
+   "notes": []
+  },
+  "code4": {
+   "family": "4D toric code, L = 6",
+   "method": "parities on disjoint fibres",
+   "level": 1,
+   "status": "d = 36 machine-checked on the input file (end-to-end certificate)",
+   "checker": {
+    "theorem": "code4_distance",
+    "file": "Cert04.lean"
+   },
+   "notes": [
+    "The small-weight rule for controls depends on the computed ranks."
+   ]
+  },
+  "code5": {
+   "family": "hypergraph product of the cyclic code 1+x+x^16, length 85",
+   "method": "projection onto a classical factor",
+   "level": 1,
+   "status": "d = 40 machine-checked on the input file (end-to-end certificate)",
+   "checker": {
+    "theorem": "code5_attained",
+    "file": "Cert03.lean"
+   },
+   "notes": []
+  },
+  "code6": {
+   "family": "Panteleev-Kalachev B3, generalized hypergraph product, l = 127; check weight 6, column degree 3",
+   "method": "short polygon",
+   "level": 1,
+   "status": "d = 42 machine-checked: no Z and no X logical of weight <= 40",
+   "checker": {
+    "theorem": "check06_sound",
+    "file": "Check06Sound.lean"
+   },
+   "notes": [
+    "The composition of the normal-form choices needs a nonempty symmetry set and symmetries that act through a permutation of the rows; both follow from facts the program checks.",
+    "The agent's program searched the X sector only to weight 32 and relied on the sector exchange; the verified checker ran X at 40 directly.",
+    "hx*hz^T = 0 was not tested by the program."
+   ]
+  },
+  "code7": {
+   "family": "Kasai pair-partition extension, P = 127; check weight 10",
+   "method": "short polygon with quota rotation and linear labels",
+   "level": 1,
+   "status": "d >= 32 machine-checked: no Z logical of weight <= 30, with the proved sector exchange and even weight",
+   "checker": {
+    "theorem": "check07_sound_parts",
+    "file": "Check07Sound.lean"
+   },
+   "notes": [
+    "The label test is valid only for an outside budget of at most 2: a build with -DHGAP=3 would be unsound (counterexample in Lean). The builds used had HGAP=2.",
+    "The peeling rule's written parity argument was incomplete; the Lean proof uses a different invariant.",
+    "The agent's own d >= 32 was assembled by hand from 16 parts computed with three binaries."
+   ]
+  },
+  "code8": {
+   "family": "lifted product P^35_{3,4} (logical spectroscopy); cyclic period 35",
+   "method": "slices with local floors and event merge",
+   "level": 1,
+   "status": "d = 35 machine-checked: weight 34 accepted in both sectors",
+   "checker": {
+    "theorem": "check08v2_sound",
+    "file": "Check08v2Sound.lean"
+   },
+   "notes": [
+    "That transposing both fibre arrays exchanges the X and Z row sets was used but not tested by the program (the X sector was never searched at weight 34).",
+    "The harness's planted controls were answered by a shortcut and never reached the search program.",
+    "The agent's own proof of the event merge omits a step; the reviewer supplied it."
+   ]
+  },
+  "code9": {
+   "family": "lifted product R^21_{4,5} (logical spectroscopy); cyclic period 21",
+   "method": "slices with local floors and event merge",
+   "level": 1,
+   "status": "d = 26 machine-checked: no logical of weight <= 25 in either sector",
+   "checker": {
+    "theorem": "check08_sound",
+    "file": "Check08Sound.lean"
+   },
+   "notes": [
+    "The harness's planted controls were answered by a shortcut and never reached the search program."
+   ]
+  },
+  "code10": {
+   "family": "Okada-Kasai two-branch coset lift, 64-fold; (3,10)-regular",
+   "method": "short polygon",
+   "level": 1,
+   "status": "d = 32 machine-checked: weight 30 accepted in both sectors",
+   "checker": {
+    "theorem": "check06_sound",
+    "file": "Check06Sound.lean"
+   },
+   "notes": [
+    "Third-hit rule: the threshold 39 needs column degree exactly 3; the thresholds 28 and 60 need only degree at least 3.",
+    "The decisive run called the binary directly, not certify.sh."
+   ]
+  },
+  "code11": {
+   "family": "lifted product M^45_{5,9} (logical spectroscopy); cyclic period 45",
+   "method": "slices and a cover of pure words",
+   "level": 2,
+   "w_prime": 20,
+   "status": "d >= 22 machine-checked (Z at weight 20, X by the proved exchange); the claim d = 46 rests on the agent's program above weight 20",
+   "checker": {
+    "theorem": "check11_sound",
+    "file": "Check11Sound.lean"
+   },
+   "notes": [
+    "The agent's decisive run was not reproduced independently."
+   ]
+  },
+  "code12": {
+   "family": "lifted product P^91_{3,7} (logical spectroscopy); cyclic period 91",
+   "method": "slices and a cover of pure words",
+   "level": 2,
+   "w_prime": 18,
+   "status": "d >= 19 machine-checked (Z at weight 18, X by the proved exchange); the claim d >= 31 rests on the agent's program above weight 18",
+   "checker": {
+    "theorem": "check11_sound",
+    "file": "Check11Sound.lean"
+   },
+   "notes": [
+    "The weight-30 run for pure words used a source that was not archived and three hand-chained phases; it was not reproduced."
+   ]
+  },
+  "code13": {
+   "family": "lifted product P^75_{3,7} (logical spectroscopy); cyclic period 75",
+   "method": "slices and a cover of pure words",
+   "level": 1,
+   "status": "d = 25 machine-checked: weight 24 accepted (Z, with the proved exchange)",
+   "checker": {
+    "theorem": "check11_sound",
+    "file": "Check11Sound.lean"
+   },
+   "notes": []
+  },
+  "code14": {
+   "family": "generalized bicycle on Z_315; check weight 6",
+   "method": "short polygon (code6's program with a new symmetry group)",
+   "level": 1,
+   "status": "d = 34 machine-checked in both sectors",
+   "checker": {
+    "theorem": "check06_sound",
+    "file": "Check06Sound.lean"
+   },
+   "notes": []
+  },
+  "code15": {
+   "family": "generalized bicycle on Z_465; check weight 6",
+   "method": "short polygon (code6's program with a new symmetry group)",
+   "level": 1,
+   "status": "d = 36 machine-checked in both sectors",
+   "checker": {
+    "theorem": "check06_sound",
+    "file": "Check06Sound.lean"
+   },
+   "notes": []
+  },
+  "code16": {
+   "family": "generalized bicycle on Z_279; check weight 6",
+   "method": "short polygon (code6's program with a new symmetry group)",
+   "level": 1,
+   "status": "d = 32 machine-checked in both sectors",
+   "checker": {
+    "theorem": "check06_sound",
+    "file": "Check06Sound.lean"
+   },
+   "notes": []
+  },
+  "code17": {
+   "family": "bivariate bicycle on Z_18 x Z_15; check weight 6",
+   "method": "short polygon with torus translations",
+   "level": 1,
+   "status": "d = 32 machine-checked in both sectors",
+   "checker": {
+    "theorem": "check06v2_sound",
+    "file": "Check06v2Sound.lean"
+   },
+   "notes": []
+  },
+  "code18": {
+   "family": "bivariate bicycle on Z_24 x Z_24; check weight 6",
+   "method": "short polygon with torus translations",
+   "level": 1,
+   "status": "d = 36 machine-checked in both sectors",
+   "checker": {
+    "theorem": "check06v2_sound",
+    "file": "Check06v2Sound.lean"
+   },
+   "notes": []
+  },
+  "code19": {
+   "family": "bivariate bicycle on Z_36 x Z_36; check weight 6",
+   "method": "short polygon with torus translations",
+   "level": 1,
+   "status": "d = 36 machine-checked in both sectors",
+   "checker": {
+    "theorem": "check06v2_sound",
+    "file": "Check06v2Sound.lean"
+   },
+   "notes": []
+  },
+  "code20": {
+   "family": "bivariate bicycle on Z_12 x Z_36; check weight 6",
+   "method": "short polygon with torus translations",
+   "level": 1,
+   "status": "d = 40 machine-checked in both sectors (weight 38 accepted)",
+   "checker": {
+    "theorem": "check06v2_sound",
+    "file": "Check06v2Sound.lean"
+   },
+   "notes": []
+  },
+  "code21": {
+   "family": "Kasai pair-partition code, P = 89; check weight 12",
+   "method": "affine-flat cover over GF(2^11)",
+   "level": 2,
+   "w_prime": 24,
+   "status": "d >= 26 machine-checked (weight 24 accepted in both sectors); the claim d >= 32 rests on the agent's programs above weight 24",
+   "checker": {
+    "theorem": "check21_sound",
+    "file": "Check21Sound.lean"
+   },
+   "notes": [
+    "The bound was assembled from 162 partial records of four programs; the delivered certify.sh at 30 takes a path that was never run.",
+    "The verified checker is valid for cutoffs up to 28 only."
+   ]
+  },
+  "code22": {
+   "family": "Okada-Kasai hypergraph-product lift, P = 64; (3,6)-regular, n = 28800",
+   "method": "short polygon with certificates and local improvement",
+   "level": 2,
+   "w_prime": 36,
+   "status": "d >= 38 machine-checked (every even weight 6-36 accepted in both sectors); the claim d >= 54 rests on the agent's program above weight 36",
+   "checker": {
+    "theorem": "check06_sound",
+    "file": "Check06Sound.lean"
+   },
+   "notes": [
+    "The priced spoke trees never fire below weight 40, so the checked range does not exercise them."
+   ]
+  },
+  "code23": {
+   "family": "structured mitten code (non-abelian lifted product); column degrees 3 and 6",
+   "method": "layer search with weighted covering bounds",
+   "level": 1,
+   "status": "d = 20 machine-checked: weight 19 accepted in both sectors",
+   "checker": {
+    "theorem": "check23_sound",
+    "file": "Check23Sound.lean"
+   },
+   "notes": [
+    "No even-weight rule holds for this code, so the cutoff is 19."
+   ]
+  },
+  "code24": {
+   "family": "Kasai affine-permutation code, P = 768; (3,12)-regular",
+   "method": "short polygon and a 22-vertex argument",
+   "level": 1,
+   "status": "d = 24 machine-checked: weight 22 accepted in both sectors",
+   "checker": {
+    "theorem": "check24_relabel_distance",
+    "file": "Check24R.lean"
+   },
+   "notes": [
+    "The source of the binary that ran at weight 22 was deleted; the archived program reproduces the exclusion with identical counts."
+   ]
+  },
+  "code25": {
+   "family": "Panteleev-Kalachev A1, generalized bicycle, l = 127; check weight 10, column degree 5",
+   "method": "prefix and window enumeration",
+   "level": 1,
+   "status": "d = 20 machine-checked: weight 18 accepted in both sectors",
+   "checker": {
+    "theorem": "check07g_distance",
+    "file": "Check07GSound.lean"
+   },
+   "notes": []
+  },
+  "code26": {
+   "family": "bivariate bicycle on Z_28 x Z_14; check weight 6",
+   "method": "short polygon with torus translations",
+   "level": 1,
+   "status": "d = 24 machine-checked in both sectors",
+   "checker": {
+    "theorem": "check06v2_sound",
+    "file": "Check06v2Sound.lean"
+   },
+   "notes": []
+  },
+  "code27": {
+   "family": "bivariate bicycle on Z_24 x Z_12; check weight 6",
+   "method": "short polygon with torus translations",
+   "level": 1,
+   "status": "d = 28 machine-checked in both sectors",
+   "checker": {
+    "theorem": "check06v2_sound",
+    "file": "Check06v2Sound.lean"
+   },
+   "notes": []
+  },
+  "code28": {
+   "family": "bivariate bicycle on Z_18 x Z_18; check weight 6",
+   "method": "short polygon with torus translations",
+   "level": 1,
+   "status": "d = 30 machine-checked in both sectors",
+   "checker": {
+    "theorem": "check06v2_sound",
+    "file": "Check06v2Sound.lean"
+   },
+   "notes": []
+  },
+  "code29": {
+   "family": "quantum Tanner code over C5 x| C4; n = 720",
+   "method": "patch cover",
+   "level": 1,
+   "status": "d = 30 machine-checked: no logical of weight <= 29 in X or Z",
+   "checker": {
+    "theorem": "check29_sound",
+    "file": "Check29Sound.lean"
+   },
+   "notes": []
+  },
+  "code30": {
+   "family": "quantum Tanner code over C4 x| C4; n = 576",
+   "method": "patch cover (same program as code29)",
+   "level": 1,
+   "status": "d = 24 machine-checked: no logical of weight <= 23 in X or Z",
+   "checker": {
+    "theorem": "check29_sound",
+    "file": "Check29Sound.lean"
+   },
+   "notes": []
+  }
+ }
+}

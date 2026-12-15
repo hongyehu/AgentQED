@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv*/
+runs/
+results/
+codes/uploads/
+sandbox/llbox
+aitools/bin/
+agentkit/lib/
+agentkit/bin/
+library/
+.DS_Store

@@ -1,0 +1,30 @@
+{
+ "label": "code26",
+ "n": 784,
+ "k": 24,
+ "family": "Bivariate bicycle code on Z_28 x Z_14 (Bravyi et al.)",
+ "published": {
+  "d_lower": null,
+  "d_upper": 24,
+  "note": "no lower bound published"
+ },
+ "agent_result": {
+  "d_lower": 24,
+  "d_upper": 24,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 24,
+  "support": [406, 413, 420, 448, 462, 476, 490, 497, 518, 553, 560, 581, 602, 609, 616, 644, 658, 672, 686, 693, 714, 749, 756, 777]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 24
+ },
+ "paper": {
+  "d_lower": 24,
+  "d_upper": 24
+ }
+}

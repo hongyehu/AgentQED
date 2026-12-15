@@ -1,0 +1,59 @@
+{
+ "id": "0024_code20",
+ "code": {
+  "name": "code20",
+  "id": "0e2ab0498f2e4aa0",
+  "n": 864,
+  "x_checks": 432,
+  "z_checks": 432,
+  "check_weights": [
+   6
+  ]
+ },
+ "result": {
+  "d": 40,
+  "d_lower": 40,
+  "d_upper": 40,
+  "exact": true
+ },
+ "witness_verified": true,
+ "trust": "self-certified",
+ "agent": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh"
+ },
+ "library_entries_seen": [
+  "0001_kasai-P32-paper",
+  "0002_code1",
+  "0003_code2",
+  "0004_code3",
+  "0005_code4",
+  "0006_code5",
+  "0008_code6",
+  "0009_code7",
+  "0010_code8",
+  "0011_code9",
+  "0014_code10",
+  "0015_code11",
+  "0016_code12",
+  "0017_code13",
+  "0018_code14",
+  "0019_code15",
+  "0020_code16",
+  "0021_code17",
+  "0022_code18",
+  "0023_code19"
+ ],
+ "note_written_by": "agent",
+ "tools": [
+  "certify.sh",
+  "cycles.cpp",
+  "generic.py",
+  "geometry.py",
+  "local_upper.py",
+  "orbit_upper.py",
+  "prep_cert.py",
+  "torus_upper.py",
+  "validate.py"
+ ]
+}

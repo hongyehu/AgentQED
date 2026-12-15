@@ -1,0 +1,56 @@
+{
+ "id": "0017_code13",
+ "code": {
+  "name": "code13",
+  "id": "1ce4f792c15ff953",
+  "n": 4350,
+  "x_checks": 1575,
+  "z_checks": 1575,
+  "check_weights": [
+   18,
+   19
+  ]
+ },
+ "result": {
+  "d": 25,
+  "d_lower": 25,
+  "d_upper": 25,
+  "exact": true
+ },
+ "witness_verified": true,
+ "trust": "self-certified",
+ "agent": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh"
+ },
+ "library_entries_seen": [
+  "0001_kasai-P32-paper",
+  "0002_code1",
+  "0003_code2",
+  "0004_code3",
+  "0005_code4",
+  "0006_code5",
+  "0008_code6",
+  "0009_code7",
+  "0010_code8",
+  "0011_code9",
+  "0014_code10",
+  "0015_code11",
+  "0016_code12"
+ ],
+ "note_written_by": "agent",
+ "tools": [
+  "adaptive.hpp",
+  "blockinfo.hpp",
+  "certify.sh",
+  "common.hpp",
+  "factor.cpp",
+  "generic.py",
+  "geometry.py",
+  "homogeneous.hpp",
+  "mixed.cpp",
+  "prep.py",
+  "selector.hpp",
+  "validate.py"
+ ]
+}

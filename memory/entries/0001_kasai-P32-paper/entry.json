@@ -1,0 +1,35 @@
+{
+ "id": "0001_kasai-P32-paper",
+ "code": {
+  "name": "kasai-P32-paper",
+  "id": "00de6efa538b4de2",
+  "n": 16384,
+  "x_checks": 6144,
+  "z_checks": 6144,
+  "check_weights": [
+   8
+  ]
+ },
+ "result": {
+  "d": 32,
+  "d_lower": 32,
+  "d_upper": 32,
+  "exact": true
+ },
+ "witness_verified": true,
+ "trust": "confirmed afterwards by two independent exhaustive searches",
+ "agent": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh"
+ },
+ "library_entries_seen": [],
+ "note_written_by": "harness, reconstructed from the run's files, its method statement and later measurements (the run predates the library)",
+ "tools": [
+  "fast.cpp",
+  "faster.py",
+  "geometry.py",
+  "prep.py",
+  "search.cpp",
+  "update.py"
+ ]
+}

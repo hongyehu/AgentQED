@@ -1,0 +1,29 @@
+{
+ "label": "code23",
+ "n": 1200,
+ "k": 240,
+ "family": "Structured mitten code (non-abelian lifted product)",
+ "published": {
+  "d_lower": 15,
+  "d_upper": 20
+ },
+ "agent_result": {
+  "d_lower": 20,
+  "d_upper": 20,
+  "exact": true
+ },
+ "witness": {
+  "sector": "X",
+  "weight": 20,
+  "support": [0, 20, 102, 170, 180, 251, 258, 263, 287, 292, 306, 311, 324, 344, 348, 378, 389, 438, 447, 464]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 20
+ },
+ "paper": {
+  "d_lower": 20,
+  "d_upper": 20
+ }
+}

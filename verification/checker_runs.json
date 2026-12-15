@@ -1,0 +1,5526 @@
+{
+ "about": "Evidence for the lower bounds of code1–code30, with one record per completed check. LEVELS.md explains how these records support the level-1 and level-2 bounds.",
+ "fields": {
+  "id": "<code>/<check>; for checker runs the suffix is <sector>-<cutoff W>",
+  "code": "code name as in the paper",
+  "kind": "lean-certificate (Lean theorem about the input file, no hypotheses left), verified-checker (run of a checker whose soundness is proved in Lean; ACCEPTED = every job returned true), audit (independent re-check of a finished checker run: every job present in the ledger and true, a sample of jobs re-run), lean-rules (Lean theorems: rule lemmas of a code, or the soundness theorem of a checker), input-facts (facts about the input file tested on the file), known-answer (tests on inputs with a known answer: planted controls, sibling codes, known operators, altered inputs), rule-review (independent review of the agent's program, rule by rule)",
+  "claim": "what the check establishes or tests; for rule-review and lean-rules records of code1-code10 it is the claim of the reviewed program",
+  "result": "ACCEPTED, PASS, or passed/total tests",
+  "strength": "formal (Lean theorem plus a run of the proved checker, or a certificate), formal-rules (Lean theorems about rules or checkers only), audit, independent-agreement, review",
+  "input_sha256": "Hash of the original input file including its metadata. Use input_fingerprint to match the check matrices to the corresponding file in codes/.",
+  "audit": "id of the audit record of this checker run, where one exists",
+  "numbers.jobs": "number of jobs of the checker run; ACCEPTED means all of them returned true",
+  "numbers.jobs_true": "jobs that returned true, where the record holds the final tally",
+  "numbers.theorem / theorems": "Lean soundness or rule theorems (namespace QEDVerify)",
+  "numbers.generation": "checker generation (check06 = 1, check06v2 = 2)",
+  "numbers.numJobs, jobs_covered, not_true": "audit: jobs the theorem requires, jobs present in the ledger with verdict true, jobs not true",
+  "numbers.jobs_rerun, rerun_mismatches": "audit: jobs re-run with the same binary, and how many gave a different verdict or node count",
+  "numbers.axioms, sorry, native_decide": "result of #print axioms for the theorem(s)",
+  "numbers.rules, sound, sound_if, gap, unsound": "rule-review: rules found in the program and the verdicts (sound_if = sound given a fact about the input, since tested on the file)",
+  "input_fingerprint": "Code ID computed from n, hx and hz by fingerprint() in solver/qedbench/codes.py. Use it to match a check to its input in codes/."
+ },
+ "records": [
+  {
+   "id": "code1/checker-X-26",
+   "code": "code1",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 26",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "audit": "code1/audit-checker-X-26",
+   "numbers": {
+    "jobs": 3328,
+    "jobs_true": 3328
+   }
+  },
+  {
+   "id": "code1/checker-Z-26",
+   "code": "code1",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 26",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "audit": "code1/audit-checker-Z-26",
+   "numbers": {
+    "jobs": 3328,
+    "jobs_true": 3328
+   }
+  },
+  {
+   "id": "code1/checker-X-28",
+   "code": "code1",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 28",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "audit": "code1/audit-checker-X-28",
+   "numbers": {
+    "jobs": 3328
+   }
+  },
+  {
+   "id": "code1/checker-Z-28",
+   "code": "code1",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 28",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "audit": "code1/audit-checker-Z-28",
+   "numbers": {
+    "jobs": 3328
+   }
+  },
+  {
+   "id": "code1/checker-X-30",
+   "code": "code1",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 30",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "audit": "code1/audit-checker-X-30",
+   "numbers": {
+    "jobs": 3840
+   }
+  },
+  {
+   "id": "code1/checker-Z-30",
+   "code": "code1",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 30",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "audit": "code1/audit-checker-Z-30",
+   "numbers": {
+    "jobs": 3840
+   }
+  },
+  {
+   "id": "code1/audit-checker-X-26",
+   "code": "code1",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 26",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "numbers": {
+    "numJobs": 3328,
+    "jobs_covered": 3328,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code1/audit-checker-Z-26",
+   "code": "code1",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 26",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "numbers": {
+    "numJobs": 3328,
+    "jobs_covered": 3328,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code1/audit-checker-X-28",
+   "code": "code1",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 28",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "numbers": {
+    "numJobs": 3328,
+    "jobs_covered": 3328,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code1/audit-checker-Z-28",
+   "code": "code1",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 28",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "numbers": {
+    "numJobs": 3328,
+    "jobs_covered": 3328,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code1/audit-checker-X-30",
+   "code": "code1",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "numbers": {
+    "numJobs": 3840,
+    "jobs_covered": 3840,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code1/audit-checker-Z-30",
+   "code": "code1",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "numbers": {
+    "numJobs": 3840,
+    "jobs_covered": 3840,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code1/checker-theorem",
+   "code": "code1",
+   "kind": "lean-rules",
+   "claim": "soundness of the Lean checker check01: checkInput and all jobs true => no logical of weight <= W in the sector (any input file, any W); even weights",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "numbers": {
+    "theorems": [
+     "check01_sound",
+     "check01_comm",
+     "check01_even",
+     "check01_sound_succ"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0
+   }
+  },
+  {
+   "id": "code1/lean-rules",
+   "code": "code1",
+   "kind": "lean-rules",
+   "claim": "d = 32",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "numbers": {
+    "theorems_in_module": 136
+   }
+  },
+  {
+   "id": "code1/input-facts",
+   "code": "code1",
+   "kind": "input-facts",
+   "claim": "hx.hz^T = 0; rows without repeats and in range",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "numbers": {}
+  },
+  {
+   "id": "code1/checker-sanity",
+   "code": "code1",
+   "kind": "known-answer",
+   "claim": "check01 agrees with the solver at cutoffs 8, 20, 24 and returns false where a logical exists",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "numbers": {
+    "node_counts_identical_to_instrumented_solver": true,
+    "altered_input_rejected": "4/4"
+   }
+  },
+  {
+   "id": "code1/rule-review",
+   "code": "code1",
+   "kind": "rule-review",
+   "claim": "d = 32",
+   "result": "PASS",
+   "strength": "review",
+   "input_sha256": "9d9bc117b2ddc7c3152e0a980ab94beb66aad7cf2413c350c0981d3a3cbe69e4",
+   "input_fingerprint": "cd19b141c8900326",
+   "numbers": {
+    "rules": 24,
+    "sound": 22,
+    "sound_if": 2,
+    "gap": 0,
+    "unsound": 0
+   }
+  },
+  {
+   "id": "code2/checker-X-26",
+   "code": "code2",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 26",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "audit": "code2/audit-checker-X-26",
+   "numbers": {
+    "jobs": 3328,
+    "jobs_true": 3328
+   }
+  },
+  {
+   "id": "code2/checker-Z-26",
+   "code": "code2",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 26",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "audit": "code2/audit-checker-Z-26",
+   "numbers": {
+    "jobs": 3328,
+    "jobs_true": 3328
+   }
+  },
+  {
+   "id": "code2/checker-X-28",
+   "code": "code2",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 28",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "audit": "code2/audit-checker-X-28",
+   "numbers": {
+    "jobs": 3328
+   }
+  },
+  {
+   "id": "code2/checker-Z-28",
+   "code": "code2",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 28",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "audit": "code2/audit-checker-Z-28",
+   "numbers": {
+    "jobs": 3328
+   }
+  },
+  {
+   "id": "code2/checker-X-30",
+   "code": "code2",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 30",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "audit": "code2/audit-checker-X-30",
+   "numbers": {
+    "jobs": 3840
+   }
+  },
+  {
+   "id": "code2/checker-Z-30",
+   "code": "code2",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 30",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "audit": "code2/audit-checker-Z-30",
+   "numbers": {
+    "jobs": 3840
+   }
+  },
+  {
+   "id": "code2/audit-checker-X-26",
+   "code": "code2",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 26",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "numbers": {
+    "numJobs": 3328,
+    "jobs_covered": 3328,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code2/audit-checker-Z-26",
+   "code": "code2",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 26",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "numbers": {
+    "numJobs": 3328,
+    "jobs_covered": 3328,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code2/audit-checker-X-28",
+   "code": "code2",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 28",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "numbers": {
+    "numJobs": 3328,
+    "jobs_covered": 3328,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code2/audit-checker-Z-28",
+   "code": "code2",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 28",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "numbers": {
+    "numJobs": 3328,
+    "jobs_covered": 3328,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code2/audit-checker-X-30",
+   "code": "code2",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "numbers": {
+    "numJobs": 3840,
+    "jobs_covered": 3840,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code2/audit-checker-Z-30",
+   "code": "code2",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "numbers": {
+    "numJobs": 3840,
+    "jobs_covered": 3840,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 72
+   }
+  },
+  {
+   "id": "code2/checker-theorem",
+   "code": "code2",
+   "kind": "lean-rules",
+   "claim": "soundness of the Lean checker check01: checkInput and all jobs true => no logical of weight <= W in the sector (any input file, any W); even weights",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "numbers": {
+    "theorems": [
+     "check01_sound",
+     "check01_comm",
+     "check01_even",
+     "check01_sound_succ"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0
+   }
+  },
+  {
+   "id": "code2/lean-rules",
+   "code": "code2",
+   "kind": "lean-rules",
+   "claim": "d = 32",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "numbers": {
+    "theorems_in_module": 136
+   }
+  },
+  {
+   "id": "code2/input-facts",
+   "code": "code2",
+   "kind": "input-facts",
+   "claim": "hx.hz^T = 0; rows without repeats and in range",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "numbers": {}
+  },
+  {
+   "id": "code2/checker-sanity",
+   "code": "code2",
+   "kind": "known-answer",
+   "claim": "check01 agrees with the solver at cutoffs 8, 20, 24 and returns false where a logical exists",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "numbers": {
+    "node_counts_identical_to_instrumented_solver": true,
+    "altered_input_rejected": "4/4"
+   }
+  },
+  {
+   "id": "code2/rule-review",
+   "code": "code2",
+   "kind": "rule-review",
+   "claim": "d = 32",
+   "result": "PASS",
+   "strength": "review",
+   "input_sha256": "aeec3cba4cbb93558bafaca1ef1a3d3794df13f6e4e9e1665ee77e3ec7cde6e1",
+   "input_fingerprint": "e36633e976505472",
+   "numbers": {
+    "rules": 24,
+    "sound": 22,
+    "sound_if": 2,
+    "gap": 0,
+    "unsound": 0
+   }
+  },
+  {
+   "id": "code3/lean-certificate",
+   "code": "code3",
+   "kind": "lean-certificate",
+   "claim": "d = 32 (both sectors >= 32, attained)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "90b0bec9e2272b2fdbf2d3bf22b00715462b07525c7c8fa9e8cae9a2f04083cb",
+   "input_fingerprint": "b9a1967c5551b378",
+   "numbers": {}
+  },
+  {
+   "id": "code3/lean-rules",
+   "code": "code3",
+   "kind": "lean-rules",
+   "claim": "d = 32",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "90b0bec9e2272b2fdbf2d3bf22b00715462b07525c7c8fa9e8cae9a2f04083cb",
+   "input_fingerprint": "b9a1967c5551b378",
+   "numbers": {
+    "theorems_in_module": 137
+   }
+  },
+  {
+   "id": "code3/input-facts",
+   "code": "code3",
+   "kind": "input-facts",
+   "claim": "hx.hz^T = 0; rows without repeats and in range",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "90b0bec9e2272b2fdbf2d3bf22b00715462b07525c7c8fa9e8cae9a2f04083cb",
+   "input_fingerprint": "b9a1967c5551b378",
+   "numbers": {}
+  },
+  {
+   "id": "code3/rule-review",
+   "code": "code3",
+   "kind": "rule-review",
+   "claim": "d = 32",
+   "result": "PASS",
+   "strength": "review",
+   "input_sha256": "90b0bec9e2272b2fdbf2d3bf22b00715462b07525c7c8fa9e8cae9a2f04083cb",
+   "input_fingerprint": "b9a1967c5551b378",
+   "numbers": {
+    "rules": 13,
+    "sound": 13,
+    "sound_if": 0,
+    "gap": 0,
+    "unsound": 0
+   }
+  },
+  {
+   "id": "code4/lean-certificate",
+   "code": "code4",
+   "kind": "lean-certificate",
+   "claim": "d = 36 (both sectors >= 36, attained)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "664e7d27e4a3319bf6063aba14049ad0958722235a7313ce9aeb856ccb3df456",
+   "input_fingerprint": "ab99c1564e7ee395",
+   "numbers": {}
+  },
+  {
+   "id": "code4/lean-rules",
+   "code": "code4",
+   "kind": "lean-rules",
+   "claim": "d = 36",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "664e7d27e4a3319bf6063aba14049ad0958722235a7313ce9aeb856ccb3df456",
+   "input_fingerprint": "ab99c1564e7ee395",
+   "numbers": {
+    "theorems_in_module": 128
+   }
+  },
+  {
+   "id": "code4/input-facts",
+   "code": "code4",
+   "kind": "input-facts",
+   "claim": "hx.hz^T = 0; rows without repeats and in range",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "664e7d27e4a3319bf6063aba14049ad0958722235a7313ce9aeb856ccb3df456",
+   "input_fingerprint": "ab99c1564e7ee395",
+   "numbers": {}
+  },
+  {
+   "id": "code4/rule-review",
+   "code": "code4",
+   "kind": "rule-review",
+   "claim": "d = 36",
+   "result": "PASS",
+   "strength": "review",
+   "input_sha256": "664e7d27e4a3319bf6063aba14049ad0958722235a7313ce9aeb856ccb3df456",
+   "input_fingerprint": "ab99c1564e7ee395",
+   "numbers": {
+    "rules": 13,
+    "sound": 13,
+    "sound_if": 0,
+    "gap": 0,
+    "unsound": 0
+   }
+  },
+  {
+   "id": "code5/lean-certificate",
+   "code": "code5",
+   "kind": "lean-certificate",
+   "claim": "d = 40 (both sectors >= 40, attained)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "1c7695ade16b10223934c9374d0f1806adcec84c6b37435070a19eef71ef19e1",
+   "input_fingerprint": "8068af01dd792c02",
+   "numbers": {}
+  },
+  {
+   "id": "code5/lean-rules",
+   "code": "code5",
+   "kind": "lean-rules",
+   "claim": "d = 40",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "1c7695ade16b10223934c9374d0f1806adcec84c6b37435070a19eef71ef19e1",
+   "input_fingerprint": "8068af01dd792c02",
+   "numbers": {
+    "theorems_in_module": 137
+   }
+  },
+  {
+   "id": "code5/input-facts",
+   "code": "code5",
+   "kind": "input-facts",
+   "claim": "hx.hz^T = 0; rows without repeats and in range",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "1c7695ade16b10223934c9374d0f1806adcec84c6b37435070a19eef71ef19e1",
+   "input_fingerprint": "8068af01dd792c02",
+   "numbers": {}
+  },
+  {
+   "id": "code5/rule-review",
+   "code": "code5",
+   "kind": "rule-review",
+   "claim": "d = 40",
+   "result": "PASS",
+   "strength": "review",
+   "input_sha256": "1c7695ade16b10223934c9374d0f1806adcec84c6b37435070a19eef71ef19e1",
+   "input_fingerprint": "8068af01dd792c02",
+   "numbers": {
+    "rules": 14,
+    "sound": 14,
+    "sound_if": 0,
+    "gap": 0,
+    "unsound": 0
+   }
+  },
+  {
+   "id": "code6/checker-X-40",
+   "code": "code6",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 40",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "deed1924c7510f3da0aa231b3752a7c12ae9ad9caae17fce7270c2154ddd0eb3",
+   "input_fingerprint": "10c7327e6fdda86a",
+   "audit": "code6/audit-checker-X-40",
+   "numbers": {
+    "jobs": 4943
+   }
+  },
+  {
+   "id": "code6/checker-Z-40",
+   "code": "code6",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 40",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "deed1924c7510f3da0aa231b3752a7c12ae9ad9caae17fce7270c2154ddd0eb3",
+   "input_fingerprint": "10c7327e6fdda86a",
+   "audit": "code6/audit-checker-Z-40",
+   "numbers": {
+    "jobs": 4259
+   }
+  },
+  {
+   "id": "code6/audit-checker-X-40",
+   "code": "code6",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 40",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "deed1924c7510f3da0aa231b3752a7c12ae9ad9caae17fce7270c2154ddd0eb3",
+   "input_fingerprint": "10c7327e6fdda86a",
+   "numbers": {
+    "numJobs": 4943,
+    "jobs_covered": 4943,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 314
+   }
+  },
+  {
+   "id": "code6/audit-checker-Z-40",
+   "code": "code6",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 40",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "deed1924c7510f3da0aa231b3752a7c12ae9ad9caae17fce7270c2154ddd0eb3",
+   "input_fingerprint": "10c7327e6fdda86a",
+   "numbers": {
+    "numJobs": 4259,
+    "jobs_covered": 4259,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 360
+   }
+  },
+  {
+   "id": "code6/checker-theorem",
+   "code": "code6",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06: checkInput = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "deed1924c7510f3da0aa231b3752a7c12ae9ad9caae17fce7270c2154ddd0eb3",
+   "input_fingerprint": "10c7327e6fdda86a",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06.check06_sound",
+     "QEDVerify.Check06.check06_sound_parts",
+     "QEDVerify.Check06.check06_even",
+     "QEDVerify.Check06.check06_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0
+   }
+  },
+  {
+   "id": "code6/lean-rules",
+   "code": "code6",
+   "kind": "lean-rules",
+   "claim": "d = 42",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "deed1924c7510f3da0aa231b3752a7c12ae9ad9caae17fce7270c2154ddd0eb3",
+   "input_fingerprint": "10c7327e6fdda86a",
+   "numbers": {
+    "theorems_in_module": 123
+   }
+  },
+  {
+   "id": "code6/input-facts",
+   "code": "code6",
+   "kind": "input-facts",
+   "claim": "hx.hz^T = 0; rows without repeats and in range",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "deed1924c7510f3da0aa231b3752a7c12ae9ad9caae17fce7270c2154ddd0eb3",
+   "input_fingerprint": "10c7327e6fdda86a",
+   "numbers": {}
+  },
+  {
+   "id": "code6/checker-sanity",
+   "code": "code6",
+   "kind": "known-answer",
+   "claim": "sanity tests of check06: agreement with the solver at small cutoffs, false jobs where a logical operator exists, checkInput accepts the file and rejects an altered copy",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "deed1924c7510f3da0aa231b3752a7c12ae9ad9caae17fce7270c2154ddd0eb3",
+   "input_fingerprint": "10c7327e6fdda86a",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 90
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 86
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 90
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 86
+     }
+    ]
+   }
+  },
+  {
+   "id": "code6/rule-review",
+   "code": "code6",
+   "kind": "rule-review",
+   "claim": "d = 42",
+   "result": "PASS",
+   "strength": "review",
+   "input_sha256": "deed1924c7510f3da0aa231b3752a7c12ae9ad9caae17fce7270c2154ddd0eb3",
+   "input_fingerprint": "10c7327e6fdda86a",
+   "numbers": {
+    "rules": 17,
+    "sound": 15,
+    "sound_if": 2,
+    "gap": 0,
+    "unsound": 0
+   }
+  },
+  {
+   "id": "code7/checker-Z-30",
+   "code": "code7",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 30 (with even weight and the tested exchange: d >= 32 in both sectors)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "8e7f60366958879fe98938594104fd17b842819e28391752f18503444dccdeb9",
+   "input_fingerprint": "7098dd10765256e3",
+   "audit": "code7/audit-checker-Z-30",
+   "numbers": {
+    "jobs": 68128,
+    "jobs_true": 68128
+   }
+  },
+  {
+   "id": "code7/audit-checker-Z-30",
+   "code": "code7",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "8e7f60366958879fe98938594104fd17b842819e28391752f18503444dccdeb9",
+   "input_fingerprint": "7098dd10765256e3",
+   "numbers": {
+    "numJobs": 68128,
+    "jobs_covered": 68128,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 210
+   }
+  },
+  {
+   "id": "code7/checker-theorem",
+   "code": "code7",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check07 (short-polygon method for any column degree >= 3, with the label test): checkInput = true and every job (or every part of every job) = true imply no logical operator of weight <= W in the sector; even W gives d >= W + 2; the other sector by a tested exchange permutation",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "8e7f60366958879fe98938594104fd17b842819e28391752f18503444dccdeb9",
+   "input_fingerprint": "7098dd10765256e3",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check07.check07_sound",
+     "QEDVerify.Check07.check07_sound_parts",
+     "QEDVerify.Check07.check07_even",
+     "QEDVerify.Check07.check07_distance",
+     "QEDVerify.Check07.check07_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0
+   }
+  },
+  {
+   "id": "code7/lean-rules",
+   "code": "code7",
+   "kind": "lean-rules",
+   "claim": "d >= 32",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "8e7f60366958879fe98938594104fd17b842819e28391752f18503444dccdeb9",
+   "input_fingerprint": "7098dd10765256e3",
+   "numbers": {
+    "theorems_in_module": 112
+   }
+  },
+  {
+   "id": "code7/open-statement",
+   "code": "code7",
+   "kind": "lean-rules",
+   "claim": "C7-R3: completeness of the polygon seed list up to translation (Code07_Open.seeds_complete), the statement that was left with sorry",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "8e7f60366958879fe98938594104fd17b842819e28391752f18503444dccdeb9",
+   "input_fingerprint": "7098dd10765256e3",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Code07.Open.seeds_complete",
+     "QEDVerify.Code07.Open.seeds_complete_fibre",
+     "QEDVerify.Code07.Open.seeds_complete_shift",
+     "QEDVerify.Code07.Open.isPolygon_map"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0
+   }
+  },
+  {
+   "id": "code7/input-facts",
+   "code": "code7",
+   "kind": "input-facts",
+   "claim": "hx.hz^T = 0; rows without repeats and in range",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "8e7f60366958879fe98938594104fd17b842819e28391752f18503444dccdeb9",
+   "input_fingerprint": "7098dd10765256e3",
+   "numbers": {}
+  },
+  {
+   "id": "code7/checker-sanity",
+   "code": "code7",
+   "kind": "known-answer",
+   "claim": "sanity tests of check07: agreement with the solver program polygon.cpp root by root at small cutoffs, false jobs where a logical operator exists (planted control at 10, known operator at 48), checkInput and checkExchange accept the file and reject altered copies",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "8e7f60366958879fe98938594104fd17b842819e28391752f18503444dccdeb9",
+   "input_fingerprint": "7098dd10765256e3",
+   "numbers": {
+    "input_tests_ok": true,
+    "exchange_tests_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 8,
+      "jobs_true": 1810,
+      "jobs_false": 0
+     },
+     {
+      "sector": "Z",
+      "W": 10,
+      "jobs_true": 1804,
+      "jobs_false": 6
+     },
+     {
+      "sector": "X",
+      "W": 8,
+      "jobs_true": 1806,
+      "jobs_false": 0
+     },
+     {
+      "sector": "X",
+      "W": 10,
+      "jobs_true": 1800,
+      "jobs_false": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "code7/rule-review",
+   "code": "code7",
+   "kind": "rule-review",
+   "claim": "d >= 32",
+   "result": "PASS",
+   "strength": "review",
+   "input_sha256": "8e7f60366958879fe98938594104fd17b842819e28391752f18503444dccdeb9",
+   "input_fingerprint": "7098dd10765256e3",
+   "numbers": {
+    "rules": 20,
+    "sound": 17,
+    "sound_if": 3,
+    "gap": 0,
+    "unsound": 0
+   }
+  },
+  {
+   "id": "code8/checker-X-20",
+   "code": "code8",
+   "kind": "verified-checker",
+   "claim": "no X logical of weight <= 20 (d_X >= 21); reduced cutoff, partial evidence for the claim at 34",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "audit": "code8/audit-checker-X-20",
+   "numbers": {
+    "theorem": "QEDVerify.Check08.check08_sound",
+    "jobs": 95620,
+    "jobs_true": 95620
+   }
+  },
+  {
+   "id": "code8/checker-Z-20",
+   "code": "code8",
+   "kind": "verified-checker",
+   "claim": "no Z logical of weight <= 20 (d_Z >= 21); reduced cutoff, partial evidence for the claim at 34",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "audit": "code8/audit-checker-Z-20",
+   "numbers": {
+    "theorem": "QEDVerify.Check08.check08_sound",
+    "jobs": 95620,
+    "jobs_true": 95620
+   }
+  },
+  {
+   "id": "code8/checker-v2-X-34",
+   "code": "code8",
+   "kind": "verified-checker",
+   "claim": "no X logical of weight <= 34 (d_X >= 35)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "audit": "code8/audit-checker-v2-X-34",
+   "numbers": {
+    "theorem": "QEDVerify.Check08v2.check08v2_sound",
+    "jobs": 96125
+   }
+  },
+  {
+   "id": "code8/checker-v2-Z-34",
+   "code": "code8",
+   "kind": "verified-checker",
+   "claim": "no Z logical of weight <= 34 (d_Z >= 35)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "audit": "code8/audit-checker-v2-Z-34",
+   "numbers": {
+    "theorem": "QEDVerify.Check08v2.check08v2_sound",
+    "jobs": 96125
+   }
+  },
+  {
+   "id": "code8/audit-checker-X-20",
+   "code": "code8",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 20",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "numbers": {
+    "numJobs": 95620,
+    "jobs_covered": 95620,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code8/audit-checker-Z-20",
+   "code": "code8",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 20",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "numbers": {
+    "numJobs": 95620,
+    "jobs_covered": 95620,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code8/audit-checker-v2-X-34",
+   "code": "code8",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 34",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "numbers": {
+    "numJobs": 96125,
+    "jobs_covered": 96125,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code8/audit-checker-v2-Z-34",
+   "code": "code8",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 34",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "numbers": {
+    "numJobs": 96125,
+    "jobs_covered": 96125,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code8/checker-v2-theorem",
+   "code": "code8",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check08v2 (generation 2 of check08): checkInput2 f = true and checkJob2 f W sec j = true for every j < numJobs2 f W sec imply that sector sec of the CSS code of f has no logical operator of weight <= W (any input file, any cutoff, both sectors)",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check08v2.check08v2_sound",
+     "QEDVerify.Check08v2.check08v2_comm",
+     "QEDVerify.Check08v2.check08v2_excluded"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "native_decide": 0
+   }
+  },
+  {
+   "id": "code8/lean-rules",
+   "code": "code8",
+   "kind": "lean-rules",
+   "claim": "d = 35",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "numbers": {
+    "theorems_in_module": 132
+   }
+  },
+  {
+   "id": "code8/input-facts",
+   "code": "code8",
+   "kind": "input-facts",
+   "claim": "hx.hz^T = 0; rows without repeats and in range; transposition exchanges hx and hz row sets",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "numbers": {}
+  },
+  {
+   "id": "code8/checker-sanity",
+   "code": "code8",
+   "kind": "known-answer",
+   "claim": "verified checker check08 on the code8 shape: false where a logical of weight <= cutoff exists (siblings of known distance, planted controls, the published weight-35 fibre), same search as the solver program in plain mode at cutoffs 8, 12, 16",
+   "result": "69/69",
+   "strength": "independent-agreement",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "numbers": {
+    "tests": 69,
+    "input_tests": 7,
+    "sibling_codes": 15,
+    "sibling_runs": 48,
+    "sibling_distances": "5..15",
+    "planted_controls": 4
+   }
+  },
+  {
+   "id": "code8/checker-v2-sanity",
+   "code": "code8",
+   "kind": "known-answer",
+   "claim": "verified checker check08v2 on the code8 shape: false where a logical of weight <= cutoff exists (21 siblings with distances 5..18 in both sectors, planted controls, the weight-35 operators of the real code), same search as the instrumented solver with the same rules at cutoffs 8, 12, 16, 20, 24 in both sectors, checkInput2 not vacuous",
+   "result": "108/108",
+   "strength": "independent-agreement",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "numbers": {
+    "tests": 108,
+    "input_tests": 7,
+    "sibling_codes": 21,
+    "sibling_runs": 84,
+    "sibling_distances": "5..18 (20 with a reference distance, 1 with an upper bound 18 only)",
+    "sibling_runs_at_d_with_false_jobs": "42/42",
+    "sibling_runs_below_d_all_true": "42/42",
+    "planted_controls": 4
+   }
+  },
+  {
+   "id": "code8/siblings",
+   "code": "code8",
+   "kind": "known-answer",
+   "claim": "search core vs independent engine on same-shape codes",
+   "result": "21/21",
+   "strength": "independent-agreement",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "numbers": {
+    "settled_by_reference": 21,
+    "distances": "5..18",
+    "deepest_exclusion_agreed": 17
+   }
+  },
+  {
+   "id": "code8/rule-review",
+   "code": "code8",
+   "kind": "rule-review",
+   "claim": "d = 35",
+   "result": "PASS",
+   "strength": "review",
+   "input_sha256": "454164425d49aa9af6088f561fb8abe16ffcdec194bd4091ade80526df10d872",
+   "input_fingerprint": "252a0bf41aae1a82",
+   "numbers": {
+    "rules": 19,
+    "sound": 17,
+    "sound_if": 2,
+    "gap": 0,
+    "unsound": 0
+   }
+  },
+  {
+   "id": "code9/checker-X-25",
+   "code": "code9",
+   "kind": "verified-checker",
+   "claim": "no X logical of weight <= 25 (d_X >= 26)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "cfe5a2ecfc75e17a0e43b2f4d282905aa000f39cd98b3cfb1823bacab88790aa",
+   "input_fingerprint": "71d3011b143d0c9b",
+   "numbers": {
+    "jobs": 482374,
+    "jobs_true": 482374,
+    "checkInput": true
+   }
+  },
+  {
+   "id": "code9/checker-Z-25",
+   "code": "code9",
+   "kind": "verified-checker",
+   "claim": "no Z logical of weight <= 25 (d_Z >= 26)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "cfe5a2ecfc75e17a0e43b2f4d282905aa000f39cd98b3cfb1823bacab88790aa",
+   "input_fingerprint": "71d3011b143d0c9b",
+   "numbers": {
+    "jobs": 482374,
+    "jobs_true": 482374,
+    "checkInput": true
+   }
+  },
+  {
+   "id": "code9/lean-rules",
+   "code": "code9",
+   "kind": "lean-rules",
+   "claim": "d = 26",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "cfe5a2ecfc75e17a0e43b2f4d282905aa000f39cd98b3cfb1823bacab88790aa",
+   "input_fingerprint": "71d3011b143d0c9b",
+   "numbers": {
+    "theorems_in_module": 132
+   }
+  },
+  {
+   "id": "code9/input-facts",
+   "code": "code9",
+   "kind": "input-facts",
+   "claim": "hx.hz^T = 0; rows without repeats and in range; transposition exchanges hx and hz row sets",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "cfe5a2ecfc75e17a0e43b2f4d282905aa000f39cd98b3cfb1823bacab88790aa",
+   "input_fingerprint": "71d3011b143d0c9b",
+   "numbers": {}
+  },
+  {
+   "id": "code9/checker-sanity",
+   "code": "code9",
+   "kind": "known-answer",
+   "claim": "verified checker check08: false where a logical of weight <= cutoff exists, same search as the solver program in plain mode where none exists, checkInput not vacuous",
+   "result": "23/23",
+   "strength": "independent-agreement",
+   "input_sha256": "cfe5a2ecfc75e17a0e43b2f4d282905aa000f39cd98b3cfb1823bacab88790aa",
+   "input_fingerprint": "71d3011b143d0c9b",
+   "numbers": {
+    "tests": 23,
+    "input_tests": 7,
+    "planted_controls": 4
+   }
+  },
+  {
+   "id": "code9/checker-v2-sanity",
+   "code": "code9",
+   "kind": "known-answer",
+   "claim": "generation 2 of the checker (check08v2) agrees with generation 1 on code9 in verdict at cutoffs 8, 12, 16, 20, 25 (all jobs true) and 26 (false jobs), both sectors; planted controls and checkInput2 tests as for generation 1",
+   "result": "27/27",
+   "strength": "independent-agreement",
+   "input_sha256": "cfe5a2ecfc75e17a0e43b2f4d282905aa000f39cd98b3cfb1823bacab88790aa",
+   "input_fingerprint": "71d3011b143d0c9b",
+   "numbers": {
+    "tests": 27,
+    "input_tests": 7,
+    "planted_controls": 4
+   }
+  },
+  {
+   "id": "code9/rule-review",
+   "code": "code9",
+   "kind": "rule-review",
+   "claim": "d = 26",
+   "result": "PASS",
+   "strength": "review",
+   "input_sha256": "cfe5a2ecfc75e17a0e43b2f4d282905aa000f39cd98b3cfb1823bacab88790aa",
+   "input_fingerprint": "71d3011b143d0c9b",
+   "numbers": {
+    "rules": 18,
+    "sound": 17,
+    "sound_if": 1,
+    "gap": 0,
+    "unsound": 0
+   }
+  },
+  {
+   "id": "code10/checker-X-30",
+   "code": "code10",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 30",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "96052d88829f2ea9d8a803911ead2bd071048dd1fc506ec71d48b0a0823851d2",
+   "input_fingerprint": "bd1a474302be4e6a",
+   "audit": "code10/audit-checker-X-30",
+   "numbers": {
+    "jobs": 25404
+   }
+  },
+  {
+   "id": "code10/checker-Z-30",
+   "code": "code10",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 30",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "96052d88829f2ea9d8a803911ead2bd071048dd1fc506ec71d48b0a0823851d2",
+   "input_fingerprint": "bd1a474302be4e6a",
+   "audit": "code10/audit-checker-Z-30",
+   "numbers": {
+    "jobs": 25676
+   }
+  },
+  {
+   "id": "code10/audit-checker-X-30",
+   "code": "code10",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "96052d88829f2ea9d8a803911ead2bd071048dd1fc506ec71d48b0a0823851d2",
+   "input_fingerprint": "bd1a474302be4e6a",
+   "numbers": {
+    "numJobs": 25404,
+    "jobs_covered": 25404,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code10/audit-checker-Z-30",
+   "code": "code10",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "96052d88829f2ea9d8a803911ead2bd071048dd1fc506ec71d48b0a0823851d2",
+   "input_fingerprint": "bd1a474302be4e6a",
+   "numbers": {
+    "numJobs": 25676,
+    "jobs_covered": 25676,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code10/checker-theorem",
+   "code": "code10",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06: checkInput = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "96052d88829f2ea9d8a803911ead2bd071048dd1fc506ec71d48b0a0823851d2",
+   "input_fingerprint": "bd1a474302be4e6a",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06.check06_sound",
+     "QEDVerify.Check06.check06_sound_parts",
+     "QEDVerify.Check06.check06_even",
+     "QEDVerify.Check06.check06_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0
+   }
+  },
+  {
+   "id": "code10/lean-rules",
+   "code": "code10",
+   "kind": "lean-rules",
+   "claim": "d = 32",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "96052d88829f2ea9d8a803911ead2bd071048dd1fc506ec71d48b0a0823851d2",
+   "input_fingerprint": "bd1a474302be4e6a",
+   "numbers": {
+    "theorems_in_module": 123
+   }
+  },
+  {
+   "id": "code10/input-facts",
+   "code": "code10",
+   "kind": "input-facts",
+   "claim": "hx.hz^T = 0; rows without repeats and in range",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "96052d88829f2ea9d8a803911ead2bd071048dd1fc506ec71d48b0a0823851d2",
+   "input_fingerprint": "bd1a474302be4e6a",
+   "numbers": {}
+  },
+  {
+   "id": "code10/checker-sanity",
+   "code": "code10",
+   "kind": "known-answer",
+   "claim": "sanity tests of check06: agreement with the solver at small cutoffs, false jobs where a logical operator exists, checkInput accepts the file and rejects an altered copy",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "96052d88829f2ea9d8a803911ead2bd071048dd1fc506ec71d48b0a0823851d2",
+   "input_fingerprint": "bd1a474302be4e6a",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 8,
+      "jobs_false": 0,
+      "jobs_true": 2160
+     },
+     {
+      "sector": "Z",
+      "W": 10,
+      "jobs_false": 4,
+      "jobs_true": 2156
+     },
+     {
+      "sector": "X",
+      "W": 8,
+      "jobs_false": 0,
+      "jobs_true": 2160
+     },
+     {
+      "sector": "X",
+      "W": 10,
+      "jobs_false": 4,
+      "jobs_true": 2156
+     }
+    ]
+   }
+  },
+  {
+   "id": "code10/rule-review",
+   "code": "code10",
+   "kind": "rule-review",
+   "claim": "d = 32",
+   "result": "PASS",
+   "strength": "review",
+   "input_sha256": "96052d88829f2ea9d8a803911ead2bd071048dd1fc506ec71d48b0a0823851d2",
+   "input_fingerprint": "bd1a474302be4e6a",
+   "numbers": {
+    "rules": 18,
+    "sound": 16,
+    "sound_if": 2,
+    "gap": 0,
+    "unsound": 0
+   }
+  },
+  {
+   "id": "code11/checker-Z-16",
+   "code": "code11",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 16 (sector X by check11_exchange, checkExch11 = true)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "4a9eaca7e53b42edf4d1e5e54f210efa989d8b65f0b9b71d311910e2cce1c59d",
+   "input_fingerprint": "12c8d8480505e08e",
+   "audit": "code11/audit-checker-Z-16",
+   "numbers": {
+    "jobs": 25758033,
+    "jobs_true": 25758033
+   }
+  },
+  {
+   "id": "code11/checker-Z-20",
+   "code": "code11",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 20 (sector X by check11_exchange, checkExch11 = true)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "4a9eaca7e53b42edf4d1e5e54f210efa989d8b65f0b9b71d311910e2cce1c59d",
+   "input_fingerprint": "12c8d8480505e08e",
+   "audit": "code11/audit-checker-Z-20",
+   "numbers": {
+    "jobs": 47753619,
+    "jobs_true": 47753619
+   }
+  },
+  {
+   "id": "code11/audit-checker-Z-16",
+   "code": "code11",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 16",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "4a9eaca7e53b42edf4d1e5e54f210efa989d8b65f0b9b71d311910e2cce1c59d",
+   "input_fingerprint": "12c8d8480505e08e",
+   "numbers": {
+    "numJobs": 25758033,
+    "jobs_covered": 25758033,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 151
+   }
+  },
+  {
+   "id": "code11/audit-checker-Z-20",
+   "code": "code11",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 20",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "4a9eaca7e53b42edf4d1e5e54f210efa989d8b65f0b9b71d311910e2cce1c59d",
+   "input_fingerprint": "12c8d8480505e08e",
+   "numbers": {
+    "numJobs": 47753619,
+    "jobs_covered": 47753619,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code12/checker-Z-12",
+   "code": "code12",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 12 (sector X by check11_exchange, checkExch11 = true)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "7bcce97bfd251cdb75266d4db5175080aa7d4706d722babaa193368aab028b81",
+   "input_fingerprint": "a907562767b34a21",
+   "audit": "code12/audit-checker-Z-12",
+   "numbers": {
+    "jobs": 772070,
+    "jobs_true": 772070
+   }
+  },
+  {
+   "id": "code12/checker-Z-18",
+   "code": "code12",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 18 (sector X by check11_exchange, checkExch11 = true)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "7bcce97bfd251cdb75266d4db5175080aa7d4706d722babaa193368aab028b81",
+   "input_fingerprint": "a907562767b34a21",
+   "audit": "code12/audit-checker-Z-18",
+   "numbers": {
+    "jobs": 2075532,
+    "jobs_true": 2075532
+   }
+  },
+  {
+   "id": "code12/audit-checker-Z-12",
+   "code": "code12",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 12",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "7bcce97bfd251cdb75266d4db5175080aa7d4706d722babaa193368aab028b81",
+   "input_fingerprint": "a907562767b34a21",
+   "numbers": {
+    "numJobs": 772070,
+    "jobs_covered": 772070,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 152
+   }
+  },
+  {
+   "id": "code12/audit-checker-Z-18",
+   "code": "code12",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 18",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "7bcce97bfd251cdb75266d4db5175080aa7d4706d722babaa193368aab028b81",
+   "input_fingerprint": "a907562767b34a21",
+   "numbers": {
+    "numJobs": 2075532,
+    "jobs_covered": 2075532,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 174
+   }
+  },
+  {
+   "id": "code13/check11-sanity",
+   "code": "code13",
+   "kind": "verified-checker",
+   "claim": "sanity tests of check11",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "4cfdf114db6e3c6a9bbc16400cd75bdca3d823d962ab084b05c8bf196059367c",
+   "input_fingerprint": "1ce4f792c15ff953",
+   "numbers": {}
+  },
+  {
+   "id": "code13/checker-Z-16",
+   "code": "code13",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 16 (sector X by check11_exchange, checkExch11 = true)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "4cfdf114db6e3c6a9bbc16400cd75bdca3d823d962ab084b05c8bf196059367c",
+   "input_fingerprint": "1ce4f792c15ff953",
+   "audit": "code13/audit-checker-Z-16",
+   "numbers": {
+    "jobs": 1480808,
+    "jobs_true": 1480808
+   }
+  },
+  {
+   "id": "code13/checker-Z-24",
+   "code": "code13",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 24",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "4cfdf114db6e3c6a9bbc16400cd75bdca3d823d962ab084b05c8bf196059367c",
+   "input_fingerprint": "1ce4f792c15ff953",
+   "audit": "code13/audit-checker-Z-24",
+   "numbers": {
+    "jobs": 2365468,
+    "jobs_true": 2365468
+   }
+  },
+  {
+   "id": "code13/audit-checker-Z-16",
+   "code": "code13",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 16",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "4cfdf114db6e3c6a9bbc16400cd75bdca3d823d962ab084b05c8bf196059367c",
+   "input_fingerprint": "1ce4f792c15ff953",
+   "numbers": {
+    "numJobs": 1480808,
+    "jobs_covered": 1480808,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 174
+   }
+  },
+  {
+   "id": "code13/audit-checker-Z-24",
+   "code": "code13",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 24",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "4cfdf114db6e3c6a9bbc16400cd75bdca3d823d962ab084b05c8bf196059367c",
+   "input_fingerprint": "1ce4f792c15ff953",
+   "numbers": {
+    "numJobs": 2365468,
+    "jobs_covered": 2365468,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 174
+   }
+  },
+  {
+   "id": "code14/checker-X-32",
+   "code": "code14",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 32; with even kernel weights (column degree 3, tested by checkInput) d_X >= 34",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "9b40700bdea94f883ef423b66b3a3ca0c038e009b5187dd0d40ce7482c0018d6",
+   "input_fingerprint": "897e346af008d6b5",
+   "audit": "code14/audit-checker-X-32",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "generation": 1,
+    "jobs": 1452,
+    "jobs_true": 1452
+   }
+  },
+  {
+   "id": "code14/checker-Z-32",
+   "code": "code14",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 32; with even kernel weights (column degree 3, tested by checkInput) d_Z >= 34",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "9b40700bdea94f883ef423b66b3a3ca0c038e009b5187dd0d40ce7482c0018d6",
+   "input_fingerprint": "897e346af008d6b5",
+   "audit": "code14/audit-checker-Z-32",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "generation": 1,
+    "jobs": 1452,
+    "jobs_true": 1452
+   }
+  },
+  {
+   "id": "code14/audit-checker-X-32",
+   "code": "code14",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 32",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "9b40700bdea94f883ef423b66b3a3ca0c038e009b5187dd0d40ce7482c0018d6",
+   "input_fingerprint": "897e346af008d6b5",
+   "numbers": {
+    "numJobs": 1452,
+    "jobs_covered": 1452,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code14/audit-checker-Z-32",
+   "code": "code14",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 32",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "9b40700bdea94f883ef423b66b3a3ca0c038e009b5187dd0d40ce7482c0018d6",
+   "input_fingerprint": "897e346af008d6b5",
+   "numbers": {
+    "numJobs": 1452,
+    "jobs_covered": 1452,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code14/checker-theorem",
+   "code": "code14",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06 (generation 1, frozen; one cyclic translation): checkInput = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "9b40700bdea94f883ef423b66b3a3ca0c038e009b5187dd0d40ce7482c0018d6",
+   "input_fingerprint": "897e346af008d6b5",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06.check06_sound",
+     "QEDVerify.Check06.check06_sound_parts",
+     "QEDVerify.Check06.check06_even",
+     "QEDVerify.Check06.check06_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "generation": 1
+   }
+  },
+  {
+   "id": "code14/exchange",
+   "code": "code14",
+   "kind": "input-facts",
+   "claim": "sector exchange tested on the file: exchangeOK = true (the block swap with negated coordinates is an involution of the qubits that maps the rows of hx onto the rows of hz and conversely); by the theorem exchange_sound an exclusion proved for the Z sector then holds for the X sector",
+   "result": "PASS",
+   "strength": "formal",
+   "input_sha256": "9b40700bdea94f883ef423b66b3a3ca0c038e009b5187dd0d40ce7482c0018d6",
+   "input_fingerprint": "897e346af008d6b5",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.exchange_sound",
+     "QEDVerify.Check06v2.check06v2_distance_exchange",
+     "QEDVerify.Check06v2.check06_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "altered_copy_exchangeOK": false,
+    "output": {
+     "exchangeOK": true,
+     "n": 630,
+     "shape": [
+      1,
+      315
+     ],
+     "checkInput2_Z": true,
+     "checkInput2_X": true
+    }
+   }
+  },
+  {
+   "id": "code14/checker-sanity",
+   "code": "code14",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code14 (generation 1): agreement with the solver's cycles.cpp at small cutoffs root by root, false jobs where a logical operator exists (planted controls; the known operator of weight 34), checkInput accepts the file and rejects altered copies",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "9b40700bdea94f883ef423b66b3a3ca0c038e009b5187dd0d40ce7482c0018d6",
+   "input_fingerprint": "897e346af008d6b5",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": true,
+    "agreement_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 21
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 17
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 21
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 17
+     }
+    ]
+   }
+  },
+  {
+   "id": "code15/checker-X-34",
+   "code": "code15",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 34; with even kernel weights (column degree 3, tested by checkInput) d_X >= 36",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "f446e3d420c53c309cd103266f06329eef8f9d377dccb9731ae393d114243bcb",
+   "input_fingerprint": "4f9ce85c7c82b475",
+   "audit": "code15/audit-checker-X-34",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "generation": 1,
+    "jobs": 1452,
+    "jobs_true": 1452
+   }
+  },
+  {
+   "id": "code15/checker-Z-34",
+   "code": "code15",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 34; with even kernel weights (column degree 3, tested by checkInput) d_Z >= 36",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "f446e3d420c53c309cd103266f06329eef8f9d377dccb9731ae393d114243bcb",
+   "input_fingerprint": "4f9ce85c7c82b475",
+   "audit": "code15/audit-checker-Z-34",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "generation": 1,
+    "jobs": 1452,
+    "jobs_true": 1452
+   }
+  },
+  {
+   "id": "code15/audit-checker-X-34",
+   "code": "code15",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 34",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "f446e3d420c53c309cd103266f06329eef8f9d377dccb9731ae393d114243bcb",
+   "input_fingerprint": "4f9ce85c7c82b475",
+   "numbers": {
+    "numJobs": 1452,
+    "jobs_covered": 1452,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code15/audit-checker-Z-34",
+   "code": "code15",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 34",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "f446e3d420c53c309cd103266f06329eef8f9d377dccb9731ae393d114243bcb",
+   "input_fingerprint": "4f9ce85c7c82b475",
+   "numbers": {
+    "numJobs": 1452,
+    "jobs_covered": 1452,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code15/checker-theorem",
+   "code": "code15",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06 (generation 1, frozen; one cyclic translation): checkInput = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "f446e3d420c53c309cd103266f06329eef8f9d377dccb9731ae393d114243bcb",
+   "input_fingerprint": "4f9ce85c7c82b475",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06.check06_sound",
+     "QEDVerify.Check06.check06_sound_parts",
+     "QEDVerify.Check06.check06_even",
+     "QEDVerify.Check06.check06_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "generation": 1
+   }
+  },
+  {
+   "id": "code15/exchange",
+   "code": "code15",
+   "kind": "input-facts",
+   "claim": "sector exchange tested on the file: exchangeOK = true (the block swap with negated coordinates is an involution of the qubits that maps the rows of hx onto the rows of hz and conversely); by the theorem exchange_sound an exclusion proved for the Z sector then holds for the X sector",
+   "result": "PASS",
+   "strength": "formal",
+   "input_sha256": "f446e3d420c53c309cd103266f06329eef8f9d377dccb9731ae393d114243bcb",
+   "input_fingerprint": "4f9ce85c7c82b475",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.exchange_sound",
+     "QEDVerify.Check06v2.check06v2_distance_exchange",
+     "QEDVerify.Check06v2.check06_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "altered_copy_exchangeOK": false,
+    "output": {
+     "exchangeOK": true,
+     "n": 930,
+     "shape": [
+      1,
+      465
+     ],
+     "checkInput2_Z": true,
+     "checkInput2_X": true
+    }
+   }
+  },
+  {
+   "id": "code15/checker-sanity",
+   "code": "code15",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code15 (generation 1): agreement with the solver's cycles.cpp at small cutoffs root by root, false jobs where a logical operator exists (planted controls; the known operator of weight 36), checkInput accepts the file and rejects altered copies",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "f446e3d420c53c309cd103266f06329eef8f9d377dccb9731ae393d114243bcb",
+   "input_fingerprint": "4f9ce85c7c82b475",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": true,
+    "agreement_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 21
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 6,
+      "jobs_true": 15
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 21
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 17
+     }
+    ]
+   }
+  },
+  {
+   "id": "code16/checker-X-30",
+   "code": "code16",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 30; with even kernel weights (column degree 3, tested by checkInput) d_X >= 32",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "8972b119e7fb18d36e75d78ce3d588420b2f4112e0e317e83ac1bd5e2ff179eb",
+   "input_fingerprint": "a4a0a7a3846fa6af",
+   "audit": "code16/audit-checker-X-30",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "generation": 1,
+    "jobs": 1452,
+    "jobs_true": 1452
+   }
+  },
+  {
+   "id": "code16/checker-Z-30",
+   "code": "code16",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 30; with even kernel weights (column degree 3, tested by checkInput) d_Z >= 32",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "8972b119e7fb18d36e75d78ce3d588420b2f4112e0e317e83ac1bd5e2ff179eb",
+   "input_fingerprint": "a4a0a7a3846fa6af",
+   "audit": "code16/audit-checker-Z-30",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "generation": 1,
+    "jobs": 1452,
+    "jobs_true": 1452
+   }
+  },
+  {
+   "id": "code16/audit-checker-X-30",
+   "code": "code16",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "8972b119e7fb18d36e75d78ce3d588420b2f4112e0e317e83ac1bd5e2ff179eb",
+   "input_fingerprint": "a4a0a7a3846fa6af",
+   "numbers": {
+    "numJobs": 1452,
+    "jobs_covered": 1452,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code16/audit-checker-Z-30",
+   "code": "code16",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "8972b119e7fb18d36e75d78ce3d588420b2f4112e0e317e83ac1bd5e2ff179eb",
+   "input_fingerprint": "a4a0a7a3846fa6af",
+   "numbers": {
+    "numJobs": 1452,
+    "jobs_covered": 1452,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code16/checker-theorem",
+   "code": "code16",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06 (generation 1, frozen; one cyclic translation): checkInput = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "8972b119e7fb18d36e75d78ce3d588420b2f4112e0e317e83ac1bd5e2ff179eb",
+   "input_fingerprint": "a4a0a7a3846fa6af",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06.check06_sound",
+     "QEDVerify.Check06.check06_sound_parts",
+     "QEDVerify.Check06.check06_even",
+     "QEDVerify.Check06.check06_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "generation": 1
+   }
+  },
+  {
+   "id": "code16/exchange",
+   "code": "code16",
+   "kind": "input-facts",
+   "claim": "sector exchange tested on the file: exchangeOK = true (the block swap with negated coordinates is an involution of the qubits that maps the rows of hx onto the rows of hz and conversely); by the theorem exchange_sound an exclusion proved for the Z sector then holds for the X sector",
+   "result": "PASS",
+   "strength": "formal",
+   "input_sha256": "8972b119e7fb18d36e75d78ce3d588420b2f4112e0e317e83ac1bd5e2ff179eb",
+   "input_fingerprint": "a4a0a7a3846fa6af",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.exchange_sound",
+     "QEDVerify.Check06v2.check06v2_distance_exchange",
+     "QEDVerify.Check06v2.check06_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "altered_copy_exchangeOK": false,
+    "output": {
+     "exchangeOK": true,
+     "n": 558,
+     "shape": [
+      1,
+      279
+     ],
+     "checkInput2_Z": true,
+     "checkInput2_X": true
+    }
+   }
+  },
+  {
+   "id": "code16/checker-sanity",
+   "code": "code16",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code16 (generation 1): agreement with the solver's cycles.cpp at small cutoffs root by root, false jobs where a logical operator exists (planted controls; the known operator of weight 32), checkInput accepts the file and rejects altered copies",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "8972b119e7fb18d36e75d78ce3d588420b2f4112e0e317e83ac1bd5e2ff179eb",
+   "input_fingerprint": "a4a0a7a3846fa6af",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": true,
+    "agreement_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 21
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 17
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 21
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 6,
+      "jobs_true": 15
+     }
+    ]
+   }
+  },
+  {
+   "id": "code17/checker-X-30",
+   "code": "code17",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 30; with even kernel weights (column degree 3, tested by checkInput) d_X >= 32",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "547a79eccbd4e73d2915dda1231f73ee75ac8c0f16dac6efc73b12f21335fb14",
+   "input_fingerprint": "6d8dfe63e96e40f0",
+   "audit": "code17/audit-checker-X-30",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 1771,
+    "jobs_true": 1771
+   }
+  },
+  {
+   "id": "code17/checker-Z-30",
+   "code": "code17",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 30; with even kernel weights (column degree 3, tested by checkInput) d_Z >= 32",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "547a79eccbd4e73d2915dda1231f73ee75ac8c0f16dac6efc73b12f21335fb14",
+   "input_fingerprint": "6d8dfe63e96e40f0",
+   "audit": "code17/audit-checker-Z-30",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 1771,
+    "jobs_true": 1771
+   }
+  },
+  {
+   "id": "code17/audit-checker-X-30",
+   "code": "code17",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "547a79eccbd4e73d2915dda1231f73ee75ac8c0f16dac6efc73b12f21335fb14",
+   "input_fingerprint": "6d8dfe63e96e40f0",
+   "numbers": {
+    "numJobs": 1771,
+    "jobs_covered": 1771,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code17/audit-checker-Z-30",
+   "code": "code17",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "547a79eccbd4e73d2915dda1231f73ee75ac8c0f16dac6efc73b12f21335fb14",
+   "input_fingerprint": "6d8dfe63e96e40f0",
+   "numbers": {
+    "numJobs": 1771,
+    "jobs_covered": 1771,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code17/checker-theorem",
+   "code": "code17",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06v2 (generation 2: the root polygons are reduced by the torus translations generated by two commuting shifts, each tested on the file with its inverse): checkInput2 = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "547a79eccbd4e73d2915dda1231f73ee75ac8c0f16dac6efc73b12f21335fb14",
+   "input_fingerprint": "6d8dfe63e96e40f0",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.check06v2_sound",
+     "QEDVerify.Check06v2.check06v2_sound_parts",
+     "QEDVerify.Check06v2.check06v2_even",
+     "QEDVerify.Check06v2.check06v2_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "generation": 2
+   }
+  },
+  {
+   "id": "code17/exchange",
+   "code": "code17",
+   "kind": "input-facts",
+   "claim": "sector exchange tested on the file: exchangeOK = true (the block swap with negated coordinates is an involution of the qubits that maps the rows of hx onto the rows of hz and conversely); by the theorem exchange_sound an exclusion proved for the Z sector then holds for the X sector",
+   "result": "PASS",
+   "strength": "formal",
+   "input_sha256": "547a79eccbd4e73d2915dda1231f73ee75ac8c0f16dac6efc73b12f21335fb14",
+   "input_fingerprint": "6d8dfe63e96e40f0",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.exchange_sound",
+     "QEDVerify.Check06v2.check06v2_distance_exchange",
+     "QEDVerify.Check06v2.check06_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "altered_copy_exchangeOK": false,
+    "output": {
+     "exchangeOK": true,
+     "n": 540,
+     "shape": [
+      18,
+      15
+     ],
+     "checkInput2_Z": true,
+     "checkInput2_X": true
+    }
+   }
+  },
+  {
+   "id": "code17/checker-sanity",
+   "code": "code17",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code17 (generation 2): agreement with the solver's cycles.cpp at small cutoffs root by root, false jobs where a logical operator exists (planted controls; the known operator of weight 32), checkInput accepts the file and rejects altered copies",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "547a79eccbd4e73d2915dda1231f73ee75ac8c0f16dac6efc73b12f21335fb14",
+   "input_fingerprint": "6d8dfe63e96e40f0",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": true,
+    "agreement_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 270
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 266
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 270
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 6,
+      "jobs_true": 264
+     }
+    ]
+   }
+  },
+  {
+   "id": "code18/checker-X-34",
+   "code": "code18",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 34; with even kernel weights (column degree 3, tested by checkInput) d_X >= 36",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "b599d8c594578d7bb9e8654c9b3e88269bfa018a81598944f517c675277217ac",
+   "input_fingerprint": "2e7254ee701c60b9",
+   "audit": "code18/audit-checker-X-34",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 2490,
+    "jobs_true": 2490
+   }
+  },
+  {
+   "id": "code18/checker-Z-34",
+   "code": "code18",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 34; with even kernel weights (column degree 3, tested by checkInput) d_Z >= 36",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "b599d8c594578d7bb9e8654c9b3e88269bfa018a81598944f517c675277217ac",
+   "input_fingerprint": "2e7254ee701c60b9",
+   "audit": "code18/audit-checker-Z-34",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 2598,
+    "jobs_true": 2598
+   }
+  },
+  {
+   "id": "code18/audit-checker-X-34",
+   "code": "code18",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 34",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "b599d8c594578d7bb9e8654c9b3e88269bfa018a81598944f517c675277217ac",
+   "input_fingerprint": "2e7254ee701c60b9",
+   "numbers": {
+    "numJobs": 2490,
+    "jobs_covered": 2490,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code18/audit-checker-Z-34",
+   "code": "code18",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 34",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "b599d8c594578d7bb9e8654c9b3e88269bfa018a81598944f517c675277217ac",
+   "input_fingerprint": "2e7254ee701c60b9",
+   "numbers": {
+    "numJobs": 2598,
+    "jobs_covered": 2598,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code18/checker-theorem",
+   "code": "code18",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06v2 (generation 2: the root polygons are reduced by the torus translations generated by two commuting shifts, each tested on the file with its inverse): checkInput2 = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "b599d8c594578d7bb9e8654c9b3e88269bfa018a81598944f517c675277217ac",
+   "input_fingerprint": "2e7254ee701c60b9",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.check06v2_sound",
+     "QEDVerify.Check06v2.check06v2_sound_parts",
+     "QEDVerify.Check06v2.check06v2_even",
+     "QEDVerify.Check06v2.check06v2_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "generation": 2
+   }
+  },
+  {
+   "id": "code18/exchange",
+   "code": "code18",
+   "kind": "input-facts",
+   "claim": "sector exchange tested on the file: exchangeOK = true (the block swap with negated coordinates is an involution of the qubits that maps the rows of hx onto the rows of hz and conversely); by the theorem exchange_sound an exclusion proved for the Z sector then holds for the X sector",
+   "result": "PASS",
+   "strength": "formal",
+   "input_sha256": "b599d8c594578d7bb9e8654c9b3e88269bfa018a81598944f517c675277217ac",
+   "input_fingerprint": "2e7254ee701c60b9",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.exchange_sound",
+     "QEDVerify.Check06v2.check06v2_distance_exchange",
+     "QEDVerify.Check06v2.check06_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "altered_copy_exchangeOK": false,
+    "output": {
+     "exchangeOK": true,
+     "n": 1152,
+     "shape": [
+      24,
+      24
+     ],
+     "checkInput2_Z": true,
+     "checkInput2_X": true
+    }
+   }
+  },
+  {
+   "id": "code18/checker-sanity",
+   "code": "code18",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code18 (generation 2): agreement with the solver's cycles.cpp at small cutoffs root by root, false jobs where a logical operator exists (planted controls; the known operator of weight 36), checkInput accepts the file and rejects altered copies",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "b599d8c594578d7bb9e8654c9b3e88269bfa018a81598944f517c675277217ac",
+   "input_fingerprint": "2e7254ee701c60b9",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": true,
+    "agreement_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 384
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 380
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 384
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 380
+     }
+    ]
+   }
+  },
+  {
+   "id": "code19/checker-X-34",
+   "code": "code19",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 34; with even kernel weights (column degree 3, tested by checkInput) d_X >= 36",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "dcf88832ba58fdd1b98fb914cd01086e4afc2965ad058af69505171ebb95e619",
+   "input_fingerprint": "46d258edb3fe10fe",
+   "audit": "code19/audit-checker-X-34",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 3782,
+    "jobs_true": 3782
+   }
+  },
+  {
+   "id": "code19/checker-Z-34",
+   "code": "code19",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 34; with even kernel weights (column degree 3, tested by checkInput) d_Z >= 36",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "dcf88832ba58fdd1b98fb914cd01086e4afc2965ad058af69505171ebb95e619",
+   "input_fingerprint": "46d258edb3fe10fe",
+   "audit": "code19/audit-checker-Z-34",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 3850,
+    "jobs_true": 3850
+   }
+  },
+  {
+   "id": "code19/audit-checker-X-34",
+   "code": "code19",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 34",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "dcf88832ba58fdd1b98fb914cd01086e4afc2965ad058af69505171ebb95e619",
+   "input_fingerprint": "46d258edb3fe10fe",
+   "numbers": {
+    "numJobs": 3782,
+    "jobs_covered": 3782,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code19/audit-checker-Z-34",
+   "code": "code19",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 34",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "dcf88832ba58fdd1b98fb914cd01086e4afc2965ad058af69505171ebb95e619",
+   "input_fingerprint": "46d258edb3fe10fe",
+   "numbers": {
+    "numJobs": 3850,
+    "jobs_covered": 3850,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code19/checker-theorem",
+   "code": "code19",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06v2 (generation 2: the root polygons are reduced by the torus translations generated by two commuting shifts, each tested on the file with its inverse): checkInput2 = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "dcf88832ba58fdd1b98fb914cd01086e4afc2965ad058af69505171ebb95e619",
+   "input_fingerprint": "46d258edb3fe10fe",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.check06v2_sound",
+     "QEDVerify.Check06v2.check06v2_sound_parts",
+     "QEDVerify.Check06v2.check06v2_even",
+     "QEDVerify.Check06v2.check06v2_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "generation": 2
+   }
+  },
+  {
+   "id": "code19/exchange",
+   "code": "code19",
+   "kind": "input-facts",
+   "claim": "sector exchange tested on the file: exchangeOK = true (the block swap with negated coordinates is an involution of the qubits that maps the rows of hx onto the rows of hz and conversely); by the theorem exchange_sound an exclusion proved for the Z sector then holds for the X sector",
+   "result": "PASS",
+   "strength": "formal",
+   "input_sha256": "dcf88832ba58fdd1b98fb914cd01086e4afc2965ad058af69505171ebb95e619",
+   "input_fingerprint": "46d258edb3fe10fe",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.exchange_sound",
+     "QEDVerify.Check06v2.check06v2_distance_exchange",
+     "QEDVerify.Check06v2.check06_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "altered_copy_exchangeOK": false,
+    "output": {
+     "exchangeOK": true,
+     "n": 2592,
+     "shape": [
+      36,
+      36
+     ],
+     "checkInput2_Z": true,
+     "checkInput2_X": true
+    }
+   }
+  },
+  {
+   "id": "code19/checker-sanity",
+   "code": "code19",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code19 (generation 2): agreement with the solver's cycles.cpp at small cutoffs root by root, false jobs where a logical operator exists (planted controls; the known operator of weight 36), checkInput accepts the file and rejects altered copies",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "dcf88832ba58fdd1b98fb914cd01086e4afc2965ad058af69505171ebb95e619",
+   "input_fingerprint": "46d258edb3fe10fe",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": true,
+    "agreement_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 576
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 572
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 576
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 572
+     }
+    ]
+   }
+  },
+  {
+   "id": "code20/checker-X-38",
+   "code": "code20",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 38; with even kernel weights (column degree 3, tested by checkInput) d_X >= 40",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "df457cba36dcfc050c4f329c4627cc8abe84ae68af4a6a4256b93375dff01978",
+   "input_fingerprint": "0e2ab0498f2e4aa0",
+   "audit": "code20/audit-checker-X-38",
+   "numbers": {
+    "generation": 2
+   }
+  },
+  {
+   "id": "code20/checker-Z-38",
+   "code": "code20",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 38; with even kernel weights (column degree 3, tested by checkInput) d_Z >= 40",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "df457cba36dcfc050c4f329c4627cc8abe84ae68af4a6a4256b93375dff01978",
+   "input_fingerprint": "0e2ab0498f2e4aa0",
+   "audit": "code20/audit-checker-Z-38",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 1288
+   }
+  },
+  {
+   "id": "code20/audit-checker-X-38",
+   "code": "code20",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 38",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "df457cba36dcfc050c4f329c4627cc8abe84ae68af4a6a4256b93375dff01978",
+   "input_fingerprint": "0e2ab0498f2e4aa0",
+   "numbers": {
+    "numJobs": 1248,
+    "jobs_covered": 1248,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code20/audit-checker-Z-38",
+   "code": "code20",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 38",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "df457cba36dcfc050c4f329c4627cc8abe84ae68af4a6a4256b93375dff01978",
+   "input_fingerprint": "0e2ab0498f2e4aa0",
+   "numbers": {
+    "numJobs": 1288,
+    "jobs_covered": 1288,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code20/checker-theorem",
+   "code": "code20",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06v2 (generation 2: the root polygons are reduced by the torus translations generated by two commuting shifts, each tested on the file with its inverse): checkInput2 = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "df457cba36dcfc050c4f329c4627cc8abe84ae68af4a6a4256b93375dff01978",
+   "input_fingerprint": "0e2ab0498f2e4aa0",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.check06v2_sound",
+     "QEDVerify.Check06v2.check06v2_sound_parts",
+     "QEDVerify.Check06v2.check06v2_even",
+     "QEDVerify.Check06v2.check06v2_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "generation": 2
+   }
+  },
+  {
+   "id": "code20/exchange",
+   "code": "code20",
+   "kind": "input-facts",
+   "claim": "sector exchange tested on the file: exchangeOK = true (the block swap with negated coordinates is an involution of the qubits that maps the rows of hx onto the rows of hz and conversely); by the theorem exchange_sound an exclusion proved for the Z sector then holds for the X sector",
+   "result": "PASS",
+   "strength": "formal",
+   "input_sha256": "df457cba36dcfc050c4f329c4627cc8abe84ae68af4a6a4256b93375dff01978",
+   "input_fingerprint": "0e2ab0498f2e4aa0",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.exchange_sound",
+     "QEDVerify.Check06v2.check06v2_distance_exchange",
+     "QEDVerify.Check06v2.check06_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "altered_copy_exchangeOK": false,
+    "output": {
+     "exchangeOK": true,
+     "n": 864,
+     "shape": [
+      12,
+      36
+     ],
+     "checkInput2_Z": true,
+     "checkInput2_X": true
+    }
+   }
+  },
+  {
+   "id": "code20/checker-sanity",
+   "code": "code20",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code20 (generation 2): agreement with the solver's cycles.cpp at small cutoffs root by root, false jobs where a logical operator exists (planted controls; the known operator of weight 40), checkInput accepts the file and rejects altered copies",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "df457cba36dcfc050c4f329c4627cc8abe84ae68af4a6a4256b93375dff01978",
+   "input_fingerprint": "0e2ab0498f2e4aa0",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": true,
+    "agreement_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 192
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 188
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 192
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 188
+     }
+    ]
+   }
+  },
+  {
+   "id": "code21/checker-sanity",
+   "code": "code21",
+   "kind": "verified-checker",
+   "claim": "sanity tests of check21",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "numbers": {}
+  },
+  {
+   "id": "code21/checker-X-20",
+   "code": "code21",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 20",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "audit": "code21/audit-checker-X-20",
+   "numbers": {
+    "theorem": "QEDVerify.Check21.check21_sound",
+    "jobs": 94116,
+    "jobs_true": 94116
+   }
+  },
+  {
+   "id": "code21/checker-Z-20",
+   "code": "code21",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 20",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "audit": "code21/audit-checker-Z-20",
+   "numbers": {
+    "theorem": "QEDVerify.Check21.check21_sound",
+    "jobs": 94116,
+    "jobs_true": 94116
+   }
+  },
+  {
+   "id": "code21/checker-X-22",
+   "code": "code21",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 22",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "audit": "code21/audit-checker-X-22",
+   "numbers": {
+    "theorem": "QEDVerify.Check21.check21_sound",
+    "jobs": 94116,
+    "jobs_true": 94116
+   }
+  },
+  {
+   "id": "code21/checker-Z-22",
+   "code": "code21",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 22",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "audit": "code21/audit-checker-Z-22",
+   "numbers": {
+    "theorem": "QEDVerify.Check21.check21_sound",
+    "jobs": 94116,
+    "jobs_true": 94116
+   }
+  },
+  {
+   "id": "code21/checker-X-24",
+   "code": "code21",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 24",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "audit": "code21/audit-checker-X-24",
+   "numbers": {
+    "theorem": "QEDVerify.Check21.check21_sound",
+    "jobs": 94116,
+    "jobs_true": 94116
+   }
+  },
+  {
+   "id": "code21/checker-Z-24",
+   "code": "code21",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 24",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "audit": "code21/audit-checker-Z-24",
+   "numbers": {
+    "theorem": "QEDVerify.Check21.check21_sound",
+    "jobs": 94116,
+    "jobs_true": 94116
+   }
+  },
+  {
+   "id": "code21/audit-checker-X-20",
+   "code": "code21",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 20 in sector X",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "numbers": {
+    "numJobs": 94116,
+    "jobs_covered": 94116,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code21/audit-checker-Z-20",
+   "code": "code21",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 20 in sector Z",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "numbers": {
+    "numJobs": 94116,
+    "jobs_covered": 94116,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code21/audit-checker-X-22",
+   "code": "code21",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 22 in sector X",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "numbers": {
+    "numJobs": 94116,
+    "jobs_covered": 94116,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code21/audit-checker-Z-22",
+   "code": "code21",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 22 in sector Z",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "numbers": {
+    "numJobs": 94116,
+    "jobs_covered": 94116,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code21/audit-checker-X-24",
+   "code": "code21",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 24 in sector X",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "numbers": {
+    "numJobs": 94116,
+    "jobs_covered": 94116,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code21/audit-checker-Z-24",
+   "code": "code21",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 24 in sector Z",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "numbers": {
+    "numJobs": 94116,
+    "jobs_covered": 94116,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code21/checker-theorem",
+   "code": "code21",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check21 (affine-flat cover): W <= 28, checkInput and all jobs true => no logical operator of weight <= W in the sector",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "076a65529c3a3ec1c9053cd3cf38ba554fb98cae131b5142c80ee298b8374ed4",
+   "input_fingerprint": "7b86304fd64a8da1",
+   "numbers": {
+    "theorem": "QEDVerify.Check21.check21_sound",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0
+   }
+  },
+  {
+   "id": "code22/checker-X-6",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 6; with even kernel weights d_X >= 8",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-6",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 6; with even kernel weights d_Z >= 8",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-8",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 8; with even kernel weights d_X >= 10",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-8",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 8; with even kernel weights d_Z >= 10",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-10",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 10; with even kernel weights d_X >= 12",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-10",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 10; with even kernel weights d_Z >= 12",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-12",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 12; with even kernel weights d_X >= 14",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-12",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 12; with even kernel weights d_Z >= 14",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-14",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 14; with even kernel weights d_X >= 16",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-14",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 14; with even kernel weights d_Z >= 16",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-16",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 16; with even kernel weights d_X >= 18",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-16",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 16; with even kernel weights d_Z >= 18",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-18",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 18; with even kernel weights d_X >= 20",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-18",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 18; with even kernel weights d_Z >= 20",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-20",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 20; with even kernel weights d_X >= 22",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-20",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 20; with even kernel weights d_Z >= 22",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-22",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 22; with even kernel weights d_X >= 24",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-22",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 22; with even kernel weights d_Z >= 24",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-24",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 24; with even kernel weights d_X >= 26",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-24",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 24; with even kernel weights d_Z >= 26",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-26",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 26; with even kernel weights d_X >= 28",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-26",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 26; with even kernel weights d_Z >= 28",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-28",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 28; with even kernel weights d_X >= 30",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-28",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 28; with even kernel weights d_Z >= 30",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-30",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 30; with even kernel weights d_X >= 32",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "audit": "code22/audit-checker-X-30",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-30",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 30; with even kernel weights d_Z >= 32",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "audit": "code22/audit-checker-Z-30",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-32",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 32; with even kernel weights d_X >= 34",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "audit": "code22/audit-checker-X-32",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-32",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 32; with even kernel weights d_Z >= 34",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "audit": "code22/audit-checker-Z-32",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-34",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 34; with even kernel weights d_X >= 36",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "audit": "code22/audit-checker-X-34",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-34",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 34; with even kernel weights d_Z >= 36",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "audit": "code22/audit-checker-Z-34",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-X-36",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 36; with even kernel weights d_X >= 38",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "audit": "code22/audit-checker-X-36",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/checker-Z-36",
+   "code": "code22",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 36; with even kernel weights d_Z >= 38",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "audit": "code22/audit-checker-Z-36",
+   "numbers": {
+    "theorem": "QEDVerify.Check06.check06_sound_parts",
+    "jobs": 3375,
+    "jobs_true": 3375
+   }
+  },
+  {
+   "id": "code22/audit-checker-X-30",
+   "code": "code22",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "numJobs": 3375,
+    "jobs_covered": 3375,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code22/audit-checker-Z-30",
+   "code": "code22",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 30",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "numJobs": 3375,
+    "jobs_covered": 3375,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 20
+   }
+  },
+  {
+   "id": "code22/audit-checker-X-32",
+   "code": "code22",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 32",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "numJobs": 3375,
+    "jobs_covered": 3375,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code22/audit-checker-Z-32",
+   "code": "code22",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 32",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "numJobs": 3375,
+    "jobs_covered": 3375,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code22/audit-checker-X-34",
+   "code": "code22",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 34",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "numJobs": 3375,
+    "jobs_covered": 3375,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code22/audit-checker-Z-34",
+   "code": "code22",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 34",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "numJobs": 3375,
+    "jobs_covered": 3375,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code22/audit-checker-X-36",
+   "code": "code22",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 36",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "numJobs": 3375,
+    "jobs_covered": 3375,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code22/audit-checker-Z-36",
+   "code": "code22",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 36",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "numJobs": 3375,
+    "jobs_covered": 3375,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code22/checker-sanity",
+   "code": "code22",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code22: checkInput accepts the file and rejects altered copies; false jobs on planted controls (and, for code24, on the known weight-24 operators); for code24 also relabelOK true and false for a corrupted permutation",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "43a311707553b26777caea3c946660b9cc1bd6325648766351301348a9ef21f5",
+   "input_fingerprint": "4d7c5873cc4a6118",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": null,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 3375
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 900,
+      "jobs_true": 2475
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 3375
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 900,
+      "jobs_true": 2475
+     }
+    ]
+   }
+  },
+  {
+   "id": "code23/checker-X-19",
+   "code": "code23",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 19 (with the weight-20 operator: d_X = 20)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "4b984726e1610709e76b531cca6f8b233fa7141b7c689f7826bf954da81eccbc",
+   "input_fingerprint": "54bfb82441266718",
+   "audit": "code23/audit-checker-X-19",
+   "numbers": {
+    "theorem": "QEDVerify.Check23.check23_sound",
+    "jobs": 19200,
+    "jobs_true": 19200
+   }
+  },
+  {
+   "id": "code23/checker-Z-19",
+   "code": "code23",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 19 (with the weight-20 operator: d_Z = 20)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "4b984726e1610709e76b531cca6f8b233fa7141b7c689f7826bf954da81eccbc",
+   "input_fingerprint": "54bfb82441266718",
+   "audit": "code23/audit-checker-Z-19",
+   "numbers": {
+    "theorem": "QEDVerify.Check23.check23_sound",
+    "jobs": 19200,
+    "jobs_true": 19200
+   }
+  },
+  {
+   "id": "code23/audit-checker-X-19",
+   "code": "code23",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 19",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "4b984726e1610709e76b531cca6f8b233fa7141b7c689f7826bf954da81eccbc",
+   "input_fingerprint": "54bfb82441266718",
+   "numbers": {
+    "numJobs": 19200,
+    "jobs_covered": 19200,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 300
+   }
+  },
+  {
+   "id": "code23/audit-checker-Z-19",
+   "code": "code23",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 19",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "4b984726e1610709e76b531cca6f8b233fa7141b7c689f7826bf954da81eccbc",
+   "input_fingerprint": "54bfb82441266718",
+   "numbers": {
+    "numJobs": 19200,
+    "jobs_covered": 19200,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 300
+   }
+  },
+  {
+   "id": "code23/checker23-theorem",
+   "code": "code23",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check23 (a DPLL search after the reference engine qd_exact: unit propagation, weight / odd-row-count / packing bounds, branching, certified stabilizer leaves, root = smallest qubit): checkInput = true and every job true imply no logical operator of weight <= W in the sector",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "4b984726e1610709e76b531cca6f8b233fa7141b7c689f7826bf954da81eccbc",
+   "input_fingerprint": "54bfb82441266718",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check23.check23_sound",
+     "QEDVerify.Check23.check23_excluded",
+     "QEDVerify.Check23.check23_comm"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0
+   }
+  },
+  {
+   "id": "code23/lean-rules",
+   "code": "code23",
+   "kind": "lean-rules",
+   "claim": "d = 20",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "4b984726e1610709e76b531cca6f8b233fa7141b7c689f7826bf954da81eccbc",
+   "input_fingerprint": "54bfb82441266718",
+   "numbers": {
+    "theorems_in_namespace": 10,
+    "rules": "C23-R1..R12"
+   }
+  },
+  {
+   "id": "code23/checker23-sanity",
+   "code": "code23",
+   "kind": "known-answer",
+   "claim": "known-answer tests of check23 on code23: checkInput accepts the file in both sectors and rejects 3 altered copies; the harness planted controls (minimum weight 9) give all jobs true at W = 8 and false jobs at 9; the agent's weight-20 operators give false jobs at W = 20; agreement with qd_exact at W = 1..17 in both sectors in verdict, node count and stabilizer leaves; all jobs true at W = 12 and 15",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "4b984726e1610709e76b531cca6f8b233fa7141b7c689f7826bf954da81eccbc",
+   "input_fingerprint": "54bfb82441266718",
+   "numbers": {
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 8,
+      "jobs_true": 19200,
+      "jobs_false": 0
+     },
+     {
+      "sector": "Z",
+      "W": 9,
+      "jobs_true": 19196,
+      "jobs_false": 4
+     },
+     {
+      "sector": "X",
+      "W": 8,
+      "jobs_true": 19200,
+      "jobs_false": 0
+     },
+     {
+      "sector": "X",
+      "W": 9,
+      "jobs_true": 19196,
+      "jobs_false": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "code24/checker-X-6",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 6; with even kernel weights d_X >= 8",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-Z-6",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 6; with even kernel weights d_Z >= 8",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-X-8",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 8; with even kernel weights d_X >= 10",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-Z-8",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 8; with even kernel weights d_Z >= 10",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-X-10",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 10; with even kernel weights d_X >= 12",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-Z-10",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 10; with even kernel weights d_Z >= 12",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-X-12",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 12; with even kernel weights d_X >= 14",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-Z-12",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 12; with even kernel weights d_Z >= 14",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-X-14",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 14; with even kernel weights d_X >= 16",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-Z-14",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 14; with even kernel weights d_Z >= 16",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-X-16",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 16; with even kernel weights d_X >= 18",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "audit": "code24/audit-checker-X-16",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-Z-16",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 16; with even kernel weights d_Z >= 18",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "audit": "code24/audit-checker-Z-16",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-X-18",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 18; with even kernel weights d_X >= 20",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "audit": "code24/audit-checker-X-18",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-Z-18",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 18; with even kernel weights d_Z >= 20",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "audit": "code24/audit-checker-Z-18",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-X-20",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 20; with even kernel weights d_X >= 22",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "audit": "code24/audit-checker-X-20",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-Z-20",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 20; with even kernel weights d_Z >= 22",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "audit": "code24/audit-checker-Z-20",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-X-22",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 22; with even kernel weights d_X >= 24",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "audit": "code24/audit-checker-X-22",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/checker-Z-22",
+   "code": "code24",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 22; with even kernel weights d_Z >= 24",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "audit": "code24/audit-checker-Z-22",
+   "numbers": {
+    "theorem": "QEDVerify.Check24.check24_relabel",
+    "jobs": 9504,
+    "jobs_true": 9504
+   }
+  },
+  {
+   "id": "code24/audit-checker-X-16",
+   "code": "code24",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 16",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "numJobs": 9504,
+    "jobs_covered": 9504,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code24/audit-checker-Z-16",
+   "code": "code24",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 16",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "numJobs": 9504,
+    "jobs_covered": 9504,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code24/audit-checker-X-18",
+   "code": "code24",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 18",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "numJobs": 9504,
+    "jobs_covered": 9504,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code24/audit-checker-Z-18",
+   "code": "code24",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 18",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "numJobs": 9504,
+    "jobs_covered": 9504,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code24/audit-checker-X-20",
+   "code": "code24",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 20",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "numJobs": 9504,
+    "jobs_covered": 9504,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code24/audit-checker-Z-20",
+   "code": "code24",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 20",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "numJobs": 9504,
+    "jobs_covered": 9504,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code24/audit-checker-X-22",
+   "code": "code24",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 22",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "numJobs": 9504,
+    "jobs_covered": 9504,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code24/audit-checker-Z-22",
+   "code": "code24",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 22",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "numJobs": 9504,
+    "jobs_covered": 9504,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 60
+   }
+  },
+  {
+   "id": "code24/checker-theorem",
+   "code": "code24",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check24 (the trusted part of check06 unchanged, oracle tables for rows of weight <= 14) and of its use on a relabelled file: checkInput on the original and on the relabelled file, relabelOK of the relabelling, and every job of check24 on the relabelled file true imply that the sector of the ORIGINAL file has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check24.check24_sound_parts",
+     "QEDVerify.Check24.check24_sound",
+     "QEDVerify.Check24.check24_distance",
+     "QEDVerify.Check24.relabel_maps",
+     "QEDVerify.Check24.check24_relabel",
+     "QEDVerify.Check24.check24_relabel_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "native_decide": 0
+   }
+  },
+  {
+   "id": "code24/checker-sanity",
+   "code": "code24",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code24: checkInput accepts the file and rejects altered copies; false jobs on planted controls (and, for code24, on the known weight-24 operators); for code24 also relabelOK true and false for a corrupted permutation",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "a96b4f50f18424dc88ed94a80a018d1179831a399ef580a394cec1d08c79dbf2",
+   "input_fingerprint": "22f435ddc679bbe3",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 10,
+      "jobs_false": 0,
+      "jobs_true": 152064
+     },
+     {
+      "sector": "Z",
+      "W": 12,
+      "jobs_false": 13824,
+      "jobs_true": 138240
+     },
+     {
+      "sector": "X",
+      "W": 10,
+      "jobs_false": 0,
+      "jobs_true": 152064
+     },
+     {
+      "sector": "X",
+      "W": 12,
+      "jobs_false": 13824,
+      "jobs_true": 138240
+     }
+    ]
+   }
+  },
+  {
+   "id": "code25/checker-X-18",
+   "code": "code25",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 18 (with even weight from the odd column degree: d_X >= 20)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "3dde2da5bfd6d978f45822d665744e2e53e9b0886c5a1b6bf62a5f01d23558af",
+   "input_fingerprint": "d26e13ecc6fa63b5",
+   "audit": "code25/audit-checker-X-18",
+   "numbers": {
+    "theorem": "QEDVerify.Check07.G.check07g_sound_parts",
+    "jobs": 6552,
+    "jobs_true": 6552
+   }
+  },
+  {
+   "id": "code25/checker-Z-18",
+   "code": "code25",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 18 (with even weight from the odd column degree: d_Z >= 20)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "3dde2da5bfd6d978f45822d665744e2e53e9b0886c5a1b6bf62a5f01d23558af",
+   "input_fingerprint": "d26e13ecc6fa63b5",
+   "audit": "code25/audit-checker-Z-18",
+   "numbers": {
+    "theorem": "QEDVerify.Check07.G.check07g_sound_parts",
+    "jobs": 6328,
+    "jobs_true": 6328
+   }
+  },
+  {
+   "id": "code25/audit-checker-X-18",
+   "code": "code25",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 18",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "3dde2da5bfd6d978f45822d665744e2e53e9b0886c5a1b6bf62a5f01d23558af",
+   "input_fingerprint": "d26e13ecc6fa63b5",
+   "numbers": {
+    "numJobs": 6552,
+    "jobs_covered": 6552,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 6552
+   }
+  },
+  {
+   "id": "code25/audit-checker-Z-18",
+   "code": "code25",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 18",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "3dde2da5bfd6d978f45822d665744e2e53e9b0886c5a1b6bf62a5f01d23558af",
+   "input_fingerprint": "d26e13ecc6fa63b5",
+   "numbers": {
+    "numJobs": 6328,
+    "jobs_covered": 6328,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 6328
+   }
+  },
+  {
+   "id": "code25/checker07g-theorem",
+   "code": "code25",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check07g (the short-polygon checker check07 with the input test \"covering class or odd column degree\"): checkInputG = true and every job (or every part of every job) = true imply no logical operator of weight <= W in the sector; even W gives d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "3dde2da5bfd6d978f45822d665744e2e53e9b0886c5a1b6bf62a5f01d23558af",
+   "input_fingerprint": "d26e13ecc6fa63b5",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check07.G.check07g_sound",
+     "QEDVerify.Check07.G.check07g_sound_parts",
+     "QEDVerify.Check07.G.check07g_even",
+     "QEDVerify.Check07.G.check07g_distance",
+     "QEDVerify.Check07.G.check07g_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0
+   }
+  },
+  {
+   "id": "code25/lean-rules",
+   "code": "code25",
+   "kind": "lean-rules",
+   "claim": "d = 20",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "3dde2da5bfd6d978f45822d665744e2e53e9b0886c5a1b6bf62a5f01d23558af",
+   "input_fingerprint": "d26e13ecc6fa63b5",
+   "numbers": {
+    "theorems_in_namespace": 12,
+    "rules": "C25-R1..R9"
+   }
+  },
+  {
+   "id": "code25/checker07g-sanity",
+   "code": "code25",
+   "kind": "known-answer",
+   "claim": "known-answer tests of check07g on code25: checkInputG accepts the file in both sectors and rejects altered copies; planted controls (all stabilizer rows removed) give false jobs at W = 10 and none at 6, 8; the agent's weight-20 operators give a false job at W = 20; every job true at W = 6, 10, 14, where the agent's program also excludes",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "3dde2da5bfd6d978f45822d665744e2e53e9b0886c5a1b6bf62a5f01d23558af",
+   "input_fingerprint": "d26e13ecc6fa63b5",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_true": 280,
+      "jobs_false": 0
+     },
+     {
+      "sector": "Z",
+      "W": 8,
+      "jobs_true": 280,
+      "jobs_false": 0
+     },
+     {
+      "sector": "Z",
+      "W": 10,
+      "jobs_true": 6228,
+      "jobs_false": 100
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_true": 296,
+      "jobs_false": 0
+     },
+     {
+      "sector": "X",
+      "W": 8,
+      "jobs_true": 296,
+      "jobs_false": 0
+     },
+     {
+      "sector": "X",
+      "W": 10,
+      "jobs_true": 6452,
+      "jobs_false": 100
+     }
+    ]
+   }
+  },
+  {
+   "id": "code26/checker-X-22",
+   "code": "code26",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 22; with even kernel weights (column degree 3, tested by checkInput) d_X >= 24",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "2678bbc1914bebd69e4af382a2009dcd8469cd9a719e8221628ed47f737d486c",
+   "input_fingerprint": "5f0ba0549558eb03",
+   "audit": "code26/audit-checker-X-22",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 2886,
+    "jobs_true": 2886
+   }
+  },
+  {
+   "id": "code26/checker-Z-22",
+   "code": "code26",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 22; with even kernel weights (column degree 3, tested by checkInput) d_Z >= 24",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "2678bbc1914bebd69e4af382a2009dcd8469cd9a719e8221628ed47f737d486c",
+   "input_fingerprint": "5f0ba0549558eb03",
+   "audit": "code26/audit-checker-Z-22",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 3018,
+    "jobs_true": 3018
+   }
+  },
+  {
+   "id": "code26/checker-X-23",
+   "code": "code26",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 23, hence d_X >= 24, by jobs alone (redundant with the run at 22 and the even-weight theorem)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "2678bbc1914bebd69e4af382a2009dcd8469cd9a719e8221628ed47f737d486c",
+   "input_fingerprint": "5f0ba0549558eb03",
+   "audit": "code26/audit-checker-X-23",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 2886,
+    "jobs_true": 2886
+   }
+  },
+  {
+   "id": "code26/checker-Z-23",
+   "code": "code26",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 23, hence d_Z >= 24, by jobs alone (redundant with the run at 22 and the even-weight theorem)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "2678bbc1914bebd69e4af382a2009dcd8469cd9a719e8221628ed47f737d486c",
+   "input_fingerprint": "5f0ba0549558eb03",
+   "audit": "code26/audit-checker-Z-23",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 3018,
+    "jobs_true": 3018
+   }
+  },
+  {
+   "id": "code26/audit-checker-X-22",
+   "code": "code26",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 22",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "2678bbc1914bebd69e4af382a2009dcd8469cd9a719e8221628ed47f737d486c",
+   "input_fingerprint": "5f0ba0549558eb03",
+   "numbers": {
+    "numJobs": 2886,
+    "jobs_covered": 2886,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code26/audit-checker-Z-22",
+   "code": "code26",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 22",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "2678bbc1914bebd69e4af382a2009dcd8469cd9a719e8221628ed47f737d486c",
+   "input_fingerprint": "5f0ba0549558eb03",
+   "numbers": {
+    "numJobs": 3018,
+    "jobs_covered": 3018,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code26/audit-checker-X-23",
+   "code": "code26",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 23",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "2678bbc1914bebd69e4af382a2009dcd8469cd9a719e8221628ed47f737d486c",
+   "input_fingerprint": "5f0ba0549558eb03",
+   "numbers": {
+    "numJobs": 2886,
+    "jobs_covered": 2886,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code26/audit-checker-Z-23",
+   "code": "code26",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 23",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "2678bbc1914bebd69e4af382a2009dcd8469cd9a719e8221628ed47f737d486c",
+   "input_fingerprint": "5f0ba0549558eb03",
+   "numbers": {
+    "numJobs": 3018,
+    "jobs_covered": 3018,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code26/checker-theorem",
+   "code": "code26",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06v2 (generation 2: the root polygons are reduced by the torus translations generated by two commuting shifts, each tested on the file with its inverse): checkInput2 = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "2678bbc1914bebd69e4af382a2009dcd8469cd9a719e8221628ed47f737d486c",
+   "input_fingerprint": "5f0ba0549558eb03",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.check06v2_sound",
+     "QEDVerify.Check06v2.check06v2_sound_parts",
+     "QEDVerify.Check06v2.check06v2_even",
+     "QEDVerify.Check06v2.check06v2_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "generation": 2
+   }
+  },
+  {
+   "id": "code26/exchange",
+   "code": "code26",
+   "kind": "input-facts",
+   "claim": "sector exchange tested on the file: exchangeOK = true (the block swap with negated coordinates is an involution of the qubits that maps the rows of hx onto the rows of hz and conversely); by the theorem exchange_sound an exclusion proved for the Z sector then holds for the X sector",
+   "result": "PASS",
+   "strength": "formal",
+   "input_sha256": "2678bbc1914bebd69e4af382a2009dcd8469cd9a719e8221628ed47f737d486c",
+   "input_fingerprint": "5f0ba0549558eb03",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.exchange_sound",
+     "QEDVerify.Check06v2.check06v2_distance_exchange",
+     "QEDVerify.Check06v2.check06_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "altered_copy_exchangeOK": false,
+    "output": {
+     "exchangeOK": true,
+     "n": 784,
+     "shape": [
+      28,
+      14
+     ],
+     "checkInput2_Z": true,
+     "checkInput2_X": true
+    }
+   }
+  },
+  {
+   "id": "code26/checker-sanity",
+   "code": "code26",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code26 (generation 2): agreement with the solver's cycles.cpp at small cutoffs root by root, false jobs where a logical operator exists (planted controls; the known operator of weight 24), checkInput accepts the file and rejects altered copies",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "2678bbc1914bebd69e4af382a2009dcd8469cd9a719e8221628ed47f737d486c",
+   "input_fingerprint": "5f0ba0549558eb03",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": true,
+    "agreement_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 448
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 6,
+      "jobs_true": 442
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 448
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 444
+     }
+    ]
+   }
+  },
+  {
+   "id": "code27/checker-X-26",
+   "code": "code27",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 26; with even kernel weights (column degree 3, tested by checkInput) d_X >= 28",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "1c19583118fec01f685329b1c2c42972bae31ada53cc749a09aaaf5dd38ce33d",
+   "input_fingerprint": "887f709a5ab2acd6",
+   "audit": "code27/audit-checker-X-26",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 2492,
+    "jobs_true": 2492
+   }
+  },
+  {
+   "id": "code27/checker-Z-26",
+   "code": "code27",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 26; with even kernel weights (column degree 3, tested by checkInput) d_Z >= 28",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "1c19583118fec01f685329b1c2c42972bae31ada53cc749a09aaaf5dd38ce33d",
+   "input_fingerprint": "887f709a5ab2acd6",
+   "audit": "code27/audit-checker-Z-26",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 2600,
+    "jobs_true": 2600
+   }
+  },
+  {
+   "id": "code27/checker-X-27",
+   "code": "code27",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 27, hence d_X >= 28, by jobs alone (redundant with the run at 26 and the even-weight theorem)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "1c19583118fec01f685329b1c2c42972bae31ada53cc749a09aaaf5dd38ce33d",
+   "input_fingerprint": "887f709a5ab2acd6",
+   "audit": "code27/audit-checker-X-27",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 2492,
+    "jobs_true": 2492
+   }
+  },
+  {
+   "id": "code27/checker-Z-27",
+   "code": "code27",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 27, hence d_Z >= 28, by jobs alone (redundant with the run at 26 and the even-weight theorem)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "1c19583118fec01f685329b1c2c42972bae31ada53cc749a09aaaf5dd38ce33d",
+   "input_fingerprint": "887f709a5ab2acd6",
+   "audit": "code27/audit-checker-Z-27",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 2600,
+    "jobs_true": 2600
+   }
+  },
+  {
+   "id": "code27/audit-checker-X-26",
+   "code": "code27",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 26",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "1c19583118fec01f685329b1c2c42972bae31ada53cc749a09aaaf5dd38ce33d",
+   "input_fingerprint": "887f709a5ab2acd6",
+   "numbers": {
+    "numJobs": 2492,
+    "jobs_covered": 2492,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code27/audit-checker-Z-26",
+   "code": "code27",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 26",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "1c19583118fec01f685329b1c2c42972bae31ada53cc749a09aaaf5dd38ce33d",
+   "input_fingerprint": "887f709a5ab2acd6",
+   "numbers": {
+    "numJobs": 2600,
+    "jobs_covered": 2600,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code27/audit-checker-X-27",
+   "code": "code27",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 27",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "1c19583118fec01f685329b1c2c42972bae31ada53cc749a09aaaf5dd38ce33d",
+   "input_fingerprint": "887f709a5ab2acd6",
+   "numbers": {
+    "numJobs": 2492,
+    "jobs_covered": 2492,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code27/audit-checker-Z-27",
+   "code": "code27",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 27",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "1c19583118fec01f685329b1c2c42972bae31ada53cc749a09aaaf5dd38ce33d",
+   "input_fingerprint": "887f709a5ab2acd6",
+   "numbers": {
+    "numJobs": 2600,
+    "jobs_covered": 2600,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code27/checker-theorem",
+   "code": "code27",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06v2 (generation 2: the root polygons are reduced by the torus translations generated by two commuting shifts, each tested on the file with its inverse): checkInput2 = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "1c19583118fec01f685329b1c2c42972bae31ada53cc749a09aaaf5dd38ce33d",
+   "input_fingerprint": "887f709a5ab2acd6",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.check06v2_sound",
+     "QEDVerify.Check06v2.check06v2_sound_parts",
+     "QEDVerify.Check06v2.check06v2_even",
+     "QEDVerify.Check06v2.check06v2_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "generation": 2
+   }
+  },
+  {
+   "id": "code27/exchange",
+   "code": "code27",
+   "kind": "input-facts",
+   "claim": "sector exchange tested on the file: exchangeOK = true (the block swap with negated coordinates is an involution of the qubits that maps the rows of hx onto the rows of hz and conversely); by the theorem exchange_sound an exclusion proved for the Z sector then holds for the X sector",
+   "result": "PASS",
+   "strength": "formal",
+   "input_sha256": "1c19583118fec01f685329b1c2c42972bae31ada53cc749a09aaaf5dd38ce33d",
+   "input_fingerprint": "887f709a5ab2acd6",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.exchange_sound",
+     "QEDVerify.Check06v2.check06v2_distance_exchange",
+     "QEDVerify.Check06v2.check06_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "altered_copy_exchangeOK": false,
+    "output": {
+     "exchangeOK": true,
+     "n": 576,
+     "shape": [
+      24,
+      12
+     ],
+     "checkInput2_Z": true,
+     "checkInput2_X": true
+    }
+   }
+  },
+  {
+   "id": "code27/checker-sanity",
+   "code": "code27",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code27 (generation 2): agreement with the solver's cycles.cpp at small cutoffs root by root, false jobs where a logical operator exists (planted controls; the known operator of weight 28), checkInput accepts the file and rejects altered copies",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "1c19583118fec01f685329b1c2c42972bae31ada53cc749a09aaaf5dd38ce33d",
+   "input_fingerprint": "887f709a5ab2acd6",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": true,
+    "agreement_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 384
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 380
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 384
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 4,
+      "jobs_true": 380
+     }
+    ]
+   }
+  },
+  {
+   "id": "code28/checker-X-28",
+   "code": "code28",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 28; with even kernel weights (column degree 3, tested by checkInput) d_X >= 30",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "d2a335f71ebf02fc9728be94401140b90fea207700e73c6a38e7cfc88172cf6b",
+   "input_fingerprint": "f66deab422af8de9",
+   "audit": "code28/audit-checker-X-28",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 1755,
+    "jobs_true": 1755
+   }
+  },
+  {
+   "id": "code28/checker-Z-28",
+   "code": "code28",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 28; with even kernel weights (column degree 3, tested by checkInput) d_Z >= 30",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "d2a335f71ebf02fc9728be94401140b90fea207700e73c6a38e7cfc88172cf6b",
+   "input_fingerprint": "f66deab422af8de9",
+   "audit": "code28/audit-checker-Z-28",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 1755,
+    "jobs_true": 1755
+   }
+  },
+  {
+   "id": "code28/checker-X-29",
+   "code": "code28",
+   "kind": "verified-checker",
+   "claim": "sector X: no logical operator of weight <= 29, hence d_X >= 30, by jobs alone (redundant with the run at 28 and the even-weight theorem)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "d2a335f71ebf02fc9728be94401140b90fea207700e73c6a38e7cfc88172cf6b",
+   "input_fingerprint": "f66deab422af8de9",
+   "audit": "code28/audit-checker-X-29",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 1755,
+    "jobs_true": 1755
+   }
+  },
+  {
+   "id": "code28/checker-Z-29",
+   "code": "code28",
+   "kind": "verified-checker",
+   "claim": "sector Z: no logical operator of weight <= 29, hence d_Z >= 30, by jobs alone (redundant with the run at 28 and the even-weight theorem)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "d2a335f71ebf02fc9728be94401140b90fea207700e73c6a38e7cfc88172cf6b",
+   "input_fingerprint": "f66deab422af8de9",
+   "audit": "code28/audit-checker-Z-29",
+   "numbers": {
+    "theorem": "QEDVerify.Check06v2.check06v2_sound_parts",
+    "generation": 2,
+    "jobs": 1755,
+    "jobs_true": 1755
+   }
+  },
+  {
+   "id": "code28/audit-checker-X-28",
+   "code": "code28",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 28",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "d2a335f71ebf02fc9728be94401140b90fea207700e73c6a38e7cfc88172cf6b",
+   "input_fingerprint": "f66deab422af8de9",
+   "numbers": {
+    "numJobs": 1755,
+    "jobs_covered": 1755,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code28/audit-checker-Z-28",
+   "code": "code28",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 28",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "d2a335f71ebf02fc9728be94401140b90fea207700e73c6a38e7cfc88172cf6b",
+   "input_fingerprint": "f66deab422af8de9",
+   "numbers": {
+    "numJobs": 1755,
+    "jobs_covered": 1755,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code28/audit-checker-X-29",
+   "code": "code28",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 29",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "d2a335f71ebf02fc9728be94401140b90fea207700e73c6a38e7cfc88172cf6b",
+   "input_fingerprint": "f66deab422af8de9",
+   "numbers": {
+    "numJobs": 1755,
+    "jobs_covered": 1755,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code28/audit-checker-Z-29",
+   "code": "code28",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 29",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "d2a335f71ebf02fc9728be94401140b90fea207700e73c6a38e7cfc88172cf6b",
+   "input_fingerprint": "f66deab422af8de9",
+   "numbers": {
+    "numJobs": 1755,
+    "jobs_covered": 1755,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 80
+   }
+  },
+  {
+   "id": "code28/checker-theorem",
+   "code": "code28",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check06v2 (generation 2: the root polygons are reduced by the torus translations generated by two commuting shifts, each tested on the file with its inverse): checkInput2 = true and every job (or every part of every job) = true imply that the sector has no logical operator of weight <= W; with even W, d >= W + 2",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "d2a335f71ebf02fc9728be94401140b90fea207700e73c6a38e7cfc88172cf6b",
+   "input_fingerprint": "f66deab422af8de9",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.check06v2_sound",
+     "QEDVerify.Check06v2.check06v2_sound_parts",
+     "QEDVerify.Check06v2.check06v2_even",
+     "QEDVerify.Check06v2.check06v2_distance"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "generation": 2
+   }
+  },
+  {
+   "id": "code28/exchange",
+   "code": "code28",
+   "kind": "input-facts",
+   "claim": "sector exchange tested on the file: exchangeOK = true (the block swap with negated coordinates is an involution of the qubits that maps the rows of hx onto the rows of hz and conversely); by the theorem exchange_sound an exclusion proved for the Z sector then holds for the X sector",
+   "result": "PASS",
+   "strength": "formal",
+   "input_sha256": "d2a335f71ebf02fc9728be94401140b90fea207700e73c6a38e7cfc88172cf6b",
+   "input_fingerprint": "f66deab422af8de9",
+   "numbers": {
+    "theorems": [
+     "QEDVerify.Check06v2.exchange_sound",
+     "QEDVerify.Check06v2.check06v2_distance_exchange",
+     "QEDVerify.Check06v2.check06_distance_exchange"
+    ],
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "altered_copy_exchangeOK": false,
+    "output": {
+     "exchangeOK": true,
+     "n": 648,
+     "shape": [
+      18,
+      18
+     ],
+     "checkInput2_Z": true,
+     "checkInput2_X": true
+    }
+   }
+  },
+  {
+   "id": "code28/checker-sanity",
+   "code": "code28",
+   "kind": "known-answer",
+   "claim": "sanity tests of the checker used for code28 (generation 2): agreement with the solver's cycles.cpp at small cutoffs root by root, false jobs where a logical operator exists (planted controls; the known operator of weight 30), checkInput accepts the file and rejects altered copies",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "d2a335f71ebf02fc9728be94401140b90fea207700e73c6a38e7cfc88172cf6b",
+   "input_fingerprint": "f66deab422af8de9",
+   "numbers": {
+    "input_tests_ok": true,
+    "planted_controls_ok": true,
+    "known_operator_ok": true,
+    "agreement_ok": true,
+    "planted_controls": [
+     {
+      "sector": "Z",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 270
+     },
+     {
+      "sector": "Z",
+      "W": 6,
+      "jobs_false": 6,
+      "jobs_true": 264
+     },
+     {
+      "sector": "X",
+      "W": 4,
+      "jobs_false": 0,
+      "jobs_true": 270
+     },
+     {
+      "sector": "X",
+      "W": 6,
+      "jobs_false": 6,
+      "jobs_true": 264
+     }
+    ]
+   }
+  },
+  {
+   "id": "code29/checker-X-29",
+   "code": "code29",
+   "kind": "verified-checker",
+   "claim": "no X logical of weight <= 29 (d_X >= 30)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "db3e507c9d13635142b4d96e3500cd583021a0e3890785a304c3da8334fc5681",
+   "input_fingerprint": "bed4bb04af01a889",
+   "audit": "code29/audit-checker-X-29",
+   "numbers": {
+    "theorem": "QEDVerify.Check29.check29_sound",
+    "jobs": 27168,
+    "jobs_true": 27168
+   }
+  },
+  {
+   "id": "code29/checker-Z-29",
+   "code": "code29",
+   "kind": "verified-checker",
+   "claim": "no Z logical of weight <= 29 (d_Z >= 30)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "db3e507c9d13635142b4d96e3500cd583021a0e3890785a304c3da8334fc5681",
+   "input_fingerprint": "bed4bb04af01a889",
+   "audit": "code29/audit-checker-Z-29",
+   "numbers": {
+    "theorem": "QEDVerify.Check29.check29_sound",
+    "jobs": 27168,
+    "jobs_true": 27168
+   }
+  },
+  {
+   "id": "code29/audit-checker-X-29",
+   "code": "code29",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 29",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "db3e507c9d13635142b4d96e3500cd583021a0e3890785a304c3da8334fc5681",
+   "input_fingerprint": "bed4bb04af01a889",
+   "numbers": {
+    "numJobs": 27168,
+    "jobs_covered": 27168,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code29/audit-checker-Z-29",
+   "code": "code29",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 29",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "db3e507c9d13635142b4d96e3500cd583021a0e3890785a304c3da8334fc5681",
+   "input_fingerprint": "bed4bb04af01a889",
+   "numbers": {
+    "numJobs": 27168,
+    "jobs_covered": 27168,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code29/checker-theorem",
+   "code": "code29",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check29 (patch cover): checkInput and all jobs true => no logical operator of weight <= W in the sector",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "db3e507c9d13635142b4d96e3500cd583021a0e3890785a304c3da8334fc5681",
+   "input_fingerprint": "bed4bb04af01a889",
+   "numbers": {
+    "theorem": "QEDVerify.Check29.check29_sound",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "theorems_in_proof_modules": 154
+   }
+  },
+  {
+   "id": "code29/checker-sanity",
+   "code": "code29",
+   "kind": "known-answer",
+   "claim": "the checker check29 refuses where a logical operator is known, rejects altered input, and agrees with the solver's patches program below the claim",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "db3e507c9d13635142b4d96e3500cd583021a0e3890785a304c3da8334fc5681",
+   "input_fingerprint": "bed4bb04af01a889",
+   "numbers": {
+    "agreement_all": true,
+    "altered_inputs_rejected": 6,
+    "endpoint_jobs_false": 4,
+    "endpoint_jobs_true": 0
+   }
+  },
+  {
+   "id": "code30/checker-X-23",
+   "code": "code30",
+   "kind": "verified-checker",
+   "claim": "no X logical of weight <= 23 (d_X >= 24)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "5a5871bcb1a7a0b7b158c7b183089788754aadc2e44af514aaecf63a999965dd",
+   "input_fingerprint": "a58a2bacab91213e",
+   "audit": "code30/audit-checker-X-23",
+   "numbers": {
+    "theorem": "QEDVerify.Check29.check29_sound",
+    "jobs": 2199,
+    "jobs_true": 2199
+   }
+  },
+  {
+   "id": "code30/checker-Z-23",
+   "code": "code30",
+   "kind": "verified-checker",
+   "claim": "no Z logical of weight <= 23 (d_Z >= 24)",
+   "result": "ACCEPTED",
+   "strength": "formal",
+   "input_sha256": "5a5871bcb1a7a0b7b158c7b183089788754aadc2e44af514aaecf63a999965dd",
+   "input_fingerprint": "a58a2bacab91213e",
+   "audit": "code30/audit-checker-Z-23",
+   "numbers": {
+    "theorem": "QEDVerify.Check29.check29_sound",
+    "jobs": 2199,
+    "jobs_true": 2199
+   }
+  },
+  {
+   "id": "code30/audit-checker-X-23",
+   "code": "code30",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 23",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "5a5871bcb1a7a0b7b158c7b183089788754aadc2e44af514aaecf63a999965dd",
+   "input_fingerprint": "a58a2bacab91213e",
+   "numbers": {
+    "numJobs": 2199,
+    "jobs_covered": 2199,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code30/audit-checker-Z-23",
+   "code": "code30",
+   "kind": "audit",
+   "claim": "no logical operator of weight <= 23",
+   "result": "PASS",
+   "strength": "audit",
+   "input_sha256": "5a5871bcb1a7a0b7b158c7b183089788754aadc2e44af514aaecf63a999965dd",
+   "input_fingerprint": "a58a2bacab91213e",
+   "numbers": {
+    "numJobs": 2199,
+    "jobs_covered": 2199,
+    "not_true": 0,
+    "rerun_mismatches": 0,
+    "jobs_rerun": 150
+   }
+  },
+  {
+   "id": "code30/checker-theorem",
+   "code": "code30",
+   "kind": "lean-rules",
+   "claim": "soundness of the verified checker check29 (patch cover): checkInput and all jobs true => no logical operator of weight <= W in the sector",
+   "result": "PASS",
+   "strength": "formal-rules",
+   "input_sha256": "5a5871bcb1a7a0b7b158c7b183089788754aadc2e44af514aaecf63a999965dd",
+   "input_fingerprint": "a58a2bacab91213e",
+   "numbers": {
+    "theorem": "QEDVerify.Check29.check29_sound",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorry": 0,
+    "theorems_in_proof_modules": 154
+   }
+  },
+  {
+   "id": "code30/checker-sanity",
+   "code": "code30",
+   "kind": "known-answer",
+   "claim": "the checker check29 refuses where a logical operator is known, rejects altered input, and agrees with the solver's patches program below the claim",
+   "result": "PASS",
+   "strength": "independent-agreement",
+   "input_sha256": "5a5871bcb1a7a0b7b158c7b183089788754aadc2e44af514aaecf63a999965dd",
+   "input_fingerprint": "a58a2bacab91213e",
+   "numbers": {
+    "agreement_all": true,
+    "altered_inputs_rejected": 6,
+    "endpoint_jobs_false": 4,
+    "endpoint_jobs_true": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "label": "code30",
+ "n": 576,
+ "k": 28,
+ "family": "Quantum Tanner code over C4 : C4 (Leverrier, Rozendaal and Zemor)",
+ "published": {
+  "d_lower": null,
+  "d_upper": 24,
+  "note": "sampled upper bound, no lower bound published"
+ },
+ "agent_result": {
+  "d_lower": 24,
+  "d_upper": 24,
+  "exact": true
+ },
+ "witness": {
+  "sector": "X",
+  "weight": 24,
+  "support": [3, 4, 55, 57, 126, 127, 162, 163, 216, 220, 252, 256, 305, 323, 341, 359, 363, 364, 410, 428, 446, 464, 487, 489]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 24
+ },
+ "paper": {
+  "d_lower": 24,
+  "d_upper": 24
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "label": "code21",
+ "n": 1068,
+ "k": 362,
+ "family": "Kasai pair-partition code, circulant size 89",
+ "published": {
+  "d_lower": 26,
+  "d_upper": 84
+ },
+ "agent_result": {
+  "d_lower": 32,
+  "d_upper": 34,
+  "exact": false
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 34,
+  "support": [
+   4,
+   5,
+   26,
+   134,
+   135,
+   144,
+   191,
+   197,
+   219,
+   277,
+   302,
+   325,
+   351,
+   401,
+   438,
+   471,
+   501,
+   579,
+   595,
+   601,
+   611,
+   613,
+   622,
+   636,
+   639,
+   648,
+   667,
+   733,
+   825,
+   852,
+   909,
+   967,
+   1050,
+   1059
+  ]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 2,
+  "lower_bound_confirmed_by_verified_checker": 26,
+  "program_validated_to_weight": 24
+ },
+ "paper": {
+  "d_lower": 32,
+  "d_upper": 34
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "label": "code14",
+ "n": 630,
+ "k": 12,
+ "family": "Generalized bicycle code on Z_315 (QEC Challenge)",
+ "published": {
+  "d_lower": 30,
+  "d_upper": 34,
+  "note": "lower bound as listed in QECdb; the challenge submission's own certificate gives d >= 26 (the value handed to the agent)"
+ },
+ "agent_result": {
+  "d_lower": 34,
+  "d_upper": 34,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 34,
+  "support": [49, 50, 57, 117, 118, 119, 120, 121, 122, 123, 125, 127, 131, 132, 139, 147, 181, 293, 359, 366, 380, 405, 411, 439, 445, 450, 491, 504, 530, 543, 556, 582, 588, 616]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 34
+ },
+ "paper": {
+  "d_lower": 34,
+  "d_upper": 34
+ }
+}

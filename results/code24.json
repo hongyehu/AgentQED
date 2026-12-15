@@ -1,0 +1,29 @@
+{
+ "label": "code24",
+ "n": 9216,
+ "k": 4612,
+ "family": "Kasai affine-permutation code, P = 768",
+ "published": {
+  "d_lower": 18,
+  "d_upper": 24
+ },
+ "agent_result": {
+  "d_lower": 24,
+  "d_upper": 24,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 24,
+  "support": [4660, 4716, 4972, 5240, 5304, 5348, 5436, 5684, 5752, 5756, 5896, 6132, 6404, 6460, 6476, 6664, 6744, 6852, 6940, 7124, 7188, 7364, 7500, 7636]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 24
+ },
+ "paper": {
+  "d_lower": 24,
+  "d_upper": 24
+ }
+}

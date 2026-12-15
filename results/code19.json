@@ -1,0 +1,30 @@
+{
+ "label": "code19",
+ "n": 2592,
+ "k": 8,
+ "family": "Bivariate bicycle code on Z_36 x Z_36 (Webster-Jacob-Higgott benchmark)",
+ "published": {
+  "d_lower": 27,
+  "d_upper": 36,
+  "note": "published for the Z-type distance; X and Z are exchanged by a qubit permutation"
+ },
+ "agent_result": {
+  "d_lower": 36,
+  "d_upper": 36,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 36,
+  "support": [0, 14, 18, 32, 159, 177, 440, 444, 458, 462, 585, 603, 866, 870, 884, 888, 1011, 1029, 1298, 1316, 1515, 1533, 1665, 1683, 1742, 1760, 1959, 1977, 2091, 2109, 2168, 2186, 2385, 2403, 2535, 2553]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 36
+ },
+ "paper": {
+  "d_lower": 36,
+  "d_upper": 36
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "label": "code13",
+ "n": 4350,
+ "k": 1200,
+ "family": "Logical-spectroscopy lifted product P^75_{3,7}",
+ "published": {
+  "d_lower": 19,
+  "d_upper": 25
+ },
+ "agent_result": {
+  "d_lower": 25,
+  "d_upper": 25,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 25,
+  "support": [1575, 1578, 1581, 1584, 1587, 1590, 1593, 1596, 1599, 1602, 1605, 1608, 1611, 1614, 1617, 1620, 1623, 1626, 1629, 1632, 1635, 1638, 1641, 1644, 1647]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 25
+ },
+ "paper": {
+  "d_lower": 25,
+  "d_upper": 25
+ }
+}

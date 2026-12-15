@@ -1,0 +1,60 @@
+{
+ "id": "0028_code23",
+ "code": {
+  "name": "code23",
+  "id": "54bfb82441266718",
+  "n": 1200,
+  "x_checks": 480,
+  "z_checks": 480,
+  "check_weights": [
+   9
+  ]
+ },
+ "result": {
+  "d": 20,
+  "d_lower": 20,
+  "d_upper": 20,
+  "exact": true
+ },
+ "witness_verified": true,
+ "trust": "verified",
+ "agent": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh"
+ },
+ "library_entries_seen": [
+  "0001_kasai-P32-paper",
+  "0002_code1",
+  "0003_code2",
+  "0004_code3",
+  "0005_code4",
+  "0006_code5",
+  "0008_code6",
+  "0009_code7",
+  "0010_code8",
+  "0011_code9",
+  "0014_code10",
+  "0015_code11",
+  "0016_code12",
+  "0017_code13",
+  "0018_code14",
+  "0019_code15",
+  "0020_code16",
+  "0021_code17",
+  "0022_code18",
+  "0023_code19",
+  "0024_code20",
+  "0025_code21",
+  "0026_code22"
+ ],
+ "note_written_by": "agent",
+ "tools": [
+  "certify.sh",
+  "generic.py",
+  "layer_search.cpp",
+  "prepare.py",
+  "pure_upper.py",
+  "pureupper.cpp",
+  "validate.py"
+ ]
+}

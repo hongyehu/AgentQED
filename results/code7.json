@@ -1,0 +1,80 @@
+{
+ "label": "code7",
+ "n": 1270,
+ "k": 260,
+ "family": "Kasai pair-partition extension, circulant size 127",
+ "published": {
+  "d_lower": 34,
+  "d_upper": 70,
+  "note": "arXiv:2611.28847 states 34 <= d <= 70; the authors' data file gives d >= 32 (the value handed to the agent)"
+ },
+ "agent_result": {
+  "d_lower": 32,
+  "d_upper": 48,
+  "exact": false
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 48,
+  "support": [
+   30,
+   44,
+   63,
+   78,
+   81,
+   111,
+   123,
+   142,
+   159,
+   219,
+   220,
+   238,
+   239,
+   249,
+   301,
+   313,
+   331,
+   381,
+   396,
+   444,
+   474,
+   504,
+   540,
+   567,
+   584,
+   585,
+   600,
+   614,
+   630,
+   635,
+   637,
+   682,
+   762,
+   840,
+   843,
+   859,
+   873,
+   933,
+   935,
+   995,
+   1018,
+   1113,
+   1127,
+   1143,
+   1173,
+   1189,
+   1219,
+   1255
+  ]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 32,
+  "note": "d >= 32 is machine-checked: the verified checker accepted sector Z at weight 30; the sector exchange and even weight are proved."
+ },
+ "paper": {
+  "d_lower": 32,
+  "d_upper": 48
+ }
+}

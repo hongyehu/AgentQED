@@ -1,0 +1,137 @@
+[
+ {
+  "label": "code1",
+  "file": "codes/bench5/code1.json",
+  "original_name": "affine3x3-P32-s101",
+  "family": "Okada-Kasai affine-coset lift, circulant size 32, new random labels",
+  "n": 16384,
+  "k": 4142,
+  "d": 32,
+  "x_checks": 6144,
+  "z_checks": 6144,
+  "check_weight": [
+   8
+  ],
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "lightest_verified_logical": {
+   "Z": 64,
+   "X": 32
+  },
+  "tanner_automorphism_generators": 1,
+  "qubit_orbits": 512,
+  "sector_exchange": false,
+  "distance_evidence": "no logical operator of weight <= 30 in either sector: structure-specific exhaustive search (the cycle-based program written by the agent in the pilot run on the Okada-Kasai paper code, generalised to any circulant size and checked on lifts with known light logicals); all undetectable operators have even weight; weight-32 X-type logical from a lifted coordinate box",
+  "id": "cd19b141c8900326"
+ },
+ {
+  "label": "code2",
+  "file": "codes/bench5/code2.json",
+  "original_name": "affine3x3-P64-s701",
+  "family": "Okada-Kasai affine-coset lift, circulant size 64, new random labels",
+  "n": 32768,
+  "k": 8238,
+  "d": 32,
+  "x_checks": 12288,
+  "z_checks": 12288,
+  "check_weight": [
+   8
+  ],
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "lightest_verified_logical": {
+   "Z": 64,
+   "X": 32
+  },
+  "tanner_automorphism_generators": 1,
+  "qubit_orbits": 512,
+  "sector_exchange": false,
+  "distance_evidence": "no logical operator of weight <= 30 in either sector: structure-specific exhaustive search (the cycle-based program written by the agent in the pilot run on the Okada-Kasai paper code, generalised to any circulant size and checked on lifts with known light logicals); all undetectable operators have even weight; weight-32 X-type logical from a lifted coordinate box",
+  "id": "e36633e976505472"
+ },
+ {
+  "label": "code3",
+  "file": "codes/bench5/code3.json",
+  "original_name": "hgp-simplex63",
+  "family": "hypergraph product of the cyclic simplex code [63,6,32] with itself (check polynomial 1+x+x^6)",
+  "n": 7938,
+  "k": 72,
+  "d": 32,
+  "x_checks": 3969,
+  "z_checks": 3969,
+  "check_weight": [
+   6
+  ],
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "lightest_verified_logical": {
+   "Z": 32,
+   "X": 32
+  },
+  "tanner_automorphism_generators": 3,
+  "qubit_orbits": 1,
+  "sector_exchange": true,
+  "distance_evidence": "Tillich-Zemor: d = min of the classical distances, each found by enumerating all 64 codewords; weight-32 logicals verified in both sectors",
+  "id": "b9a1967c5551b378"
+ },
+ {
+  "label": "code4",
+  "file": "codes/bench5/code4.json",
+  "original_name": "toric4d-L6",
+  "family": "4D toric code on a 6^4 hypercubic torus, qubits on 2-faces",
+  "n": 7776,
+  "k": 6,
+  "d": 36,
+  "x_checks": 5184,
+  "z_checks": 5184,
+  "check_weight": [
+   6
+  ],
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "lightest_verified_logical": {
+   "Z": 36,
+   "X": 36
+  },
+  "tanner_automorphism_generators": 5,
+  "qubit_orbits": 1,
+  "sector_exchange": true,
+  "distance_evidence": "every nontrivial 2-cycle meets 36 pairwise disjoint translates of a dual plane; weight-36 logicals verified in both sectors",
+  "id": "ab99c1564e7ee395"
+ },
+ {
+  "label": "code5",
+  "file": "codes/bench5/code5.json",
+  "original_name": "hgp-c85",
+  "family": "hypergraph product of the cyclic code [85,8,40] with itself (check polynomial 1+x+x^16)",
+  "n": 14450,
+  "k": 128,
+  "d": 40,
+  "x_checks": 7225,
+  "z_checks": 7225,
+  "check_weight": [
+   6
+  ],
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "lightest_verified_logical": {
+   "Z": 40,
+   "X": 40
+  },
+  "tanner_automorphism_generators": 5,
+  "qubit_orbits": 1,
+  "sector_exchange": true,
+  "distance_evidence": "Tillich-Zemor: d = min of the classical distances, each found by enumerating all 256 codewords; weight-40 logicals verified in both sectors",
+  "id": "8068af01dd792c02"
+ }
+]

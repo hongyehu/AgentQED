@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you find AgentQED useful in your research, please consider citing our paper."
+title: "AgentQED: code and data for Agent Is All You Need: An Adaptive Learner for Code Distance Certification at Scale"
+authors:
+  - family-names: Hu
+    given-names: Hong-Ye
+  - family-names: Zhang
+    given-names: Shi-Xin
+license: MIT
+preferred-citation:
+  type: article
+  title: "Agent Is All You Need: An Adaptive Learner for Code Distance Certification at Scale"
+  authors:
+    - family-names: Hu
+      given-names: Hong-Ye
+    - family-names: Zhang
+      given-names: Shi-Xin
+  journal: "arXiv preprint arXiv:2612.06857"
+  year: 2026
+  doi: "10.48550/arXiv.2612.06857"
+  url: "https://arxiv.org/abs/2612.06857"

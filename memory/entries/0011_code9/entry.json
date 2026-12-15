@@ -1,0 +1,46 @@
+{
+ "id": "0011_code9",
+ "code": {
+  "name": "code9",
+  "id": "71d3011b143d0c9b",
+  "n": 861,
+  "x_checks": 420,
+  "z_checks": 420,
+  "check_weights": [
+   9
+  ]
+ },
+ "result": {
+  "d": 26,
+  "d_lower": 26,
+  "d_upper": 26,
+  "exact": true
+ },
+ "witness_verified": true,
+ "trust": "self-certified",
+ "agent": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh"
+ },
+ "library_entries_seen": [
+  "0001_kasai-P32-paper",
+  "0002_code1",
+  "0003_code2",
+  "0004_code3",
+  "0005_code4",
+  "0006_code5",
+  "0008_code6",
+  "0009_code7",
+  "0010_code8"
+ ],
+ "note_written_by": "agent",
+ "tools": [
+  "certify.sh",
+  "factor_upper.py",
+  "filters.hpp",
+  "generic.py",
+  "prepare.py",
+  "slices.cpp",
+  "validate.py"
+ ]
+}

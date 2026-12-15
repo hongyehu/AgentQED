@@ -1,0 +1,59 @@
+{
+ "id": "0015_code11",
+ "code": {
+  "name": "code11",
+  "id": "12c8d8480505e08e",
+  "n": 4770,
+  "x_checks": 2025,
+  "z_checks": 2025,
+  "check_weights": [
+   14
+  ]
+ },
+ "result": {
+  "d": 46,
+  "d_lower": 46,
+  "d_upper": 46,
+  "exact": true
+ },
+ "witness_verified": true,
+ "trust": "self-certified",
+ "agent": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh"
+ },
+ "library_entries_seen": [
+  "0001_kasai-P32-paper",
+  "0002_code1",
+  "0003_code2",
+  "0004_code3",
+  "0005_code4",
+  "0006_code5",
+  "0008_code6",
+  "0009_code7",
+  "0010_code8",
+  "0011_code9",
+  "0014_code10"
+ ],
+ "note_written_by": "agent",
+ "tools": [
+  "audit_bounds.cpp",
+  "audit_catalog.cpp",
+  "audit_design.py",
+  "certify.sh",
+  "common.hpp",
+  "covering.py",
+  "coverpure.cpp",
+  "generic.py",
+  "geometry.py",
+  "local2.hpp",
+  "mixed.cpp",
+  "odd_pairs.hpp",
+  "periodic.py",
+  "prepare.py",
+  "pure.cpp",
+  "small_catalog.hpp",
+  "upper.cpp",
+  "validate.py"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "label": "code11",
+ "n": 4770,
+ "k": 784,
+ "family": "Logical-spectroscopy lifted product M^45_{5,9}",
+ "published": {
+  "d_lower": 22,
+  "d_upper": 50
+ },
+ "agent_result": {
+  "d_lower": 46,
+  "d_upper": 46,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 46,
+  "support": [4, 7, 10, 422, 424, 814, 836, 843, 844, 851, 1232, 1244, 1248, 1623, 1632, 1636, 1640, 1646, 1652, 1661, 1664, 2030, 2034, 2037, 2044, 2057, 2439, 2440, 2446, 2448, 2449, 2464, 2838, 2842, 2852, 2855, 2861, 2864, 2868, 2879, 3245, 3257, 3258, 3259, 3266, 3273]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 2,
+  "lower_bound_confirmed_by_verified_checker": 22,
+  "program_validated_to_weight": 20
+ },
+ "paper": {
+  "d_lower": 46,
+  "d_upper": 46
+ }
+}

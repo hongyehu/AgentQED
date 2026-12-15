@@ -1,0 +1,37 @@
+{
+ "id": "0005_code4",
+ "code": {
+  "name": "code4",
+  "id": "ab99c1564e7ee395",
+  "n": 7776,
+  "x_checks": 5184,
+  "z_checks": 5184,
+  "check_weights": [
+   6
+  ]
+ },
+ "result": {
+  "d": 36,
+  "d_lower": 36,
+  "d_upper": 36,
+  "exact": true
+ },
+ "witness_verified": true,
+ "trust": "self-certified",
+ "agent": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh"
+ },
+ "library_entries_seen": [
+  "0001_kasai-P32-paper",
+  "0002_code1",
+  "0003_code2",
+  "0004_code3"
+ ],
+ "note_written_by": "agent",
+ "tools": [
+  "certify.sh",
+  "generic.py",
+  "torus.py"
+ ]
+}

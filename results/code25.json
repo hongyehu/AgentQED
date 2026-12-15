@@ -1,0 +1,29 @@
+{
+ "label": "code25",
+ "n": 254,
+ "k": 28,
+ "family": "Panteleev-Kalachev A1 generalized bicycle code",
+ "published": {
+  "d_lower": 14,
+  "d_upper": 20
+ },
+ "agent_result": {
+  "d_lower": 20,
+  "d_upper": 20,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 20,
+  "support": [9, 19, 36, 70, 83, 88, 89, 95, 97, 102, 142, 177, 184, 194, 202, 208, 215, 216, 242, 246]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 20
+ },
+ "paper": {
+  "d_lower": 20,
+  "d_upper": 20
+ }
+}

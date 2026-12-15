@@ -1,0 +1,30 @@
+{
+ "label": "code17",
+ "n": 540,
+ "k": 8,
+ "family": "Bivariate bicycle code on Z_18 x Z_15 (QEC Challenge)",
+ "published": {
+  "d_lower": 28,
+  "d_upper": 32,
+  "note": "lower bound as listed in QECdb; the challenge submission's own certificate gives d >= 26 (the value handed to the agent)"
+ },
+ "agent_result": {
+  "d_lower": 32,
+  "d_upper": 32,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 32,
+  "support": [16, 57, 60, 79, 121, 159, 161, 162, 184, 187, 201, 224, 226, 267, 287, 296, 302, 318, 328, 338, 339, 362, 383, 403, 409, 429, 435, 450, 461, 482, 487, 531]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 32
+ },
+ "paper": {
+  "d_lower": 32,
+  "d_upper": 32
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "label": "code5",
+ "n": 14450,
+ "k": 128,
+ "family": "hypergraph product of cyclic codes (La-cross type)",
+ "reference_d": 40,
+ "agent_result": {
+  "d_lower": 40,
+  "d_upper": 40,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 40,
+  "support": [0, 680, 850, 935, 1105, 1360, 1955, 2040, 2125, 2295, 2380, 2465, 2635, 2720, 3230, 3485, 3570, 3825, 3910, 4080, 4505, 4590, 4760, 4930, 5100, 5270, 5355, 5440, 5780, 5950, 6035, 6120, 6205, 6290, 6375, 6460, 6545, 6800, 7055, 7140]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 40
+ },
+ "paper": {
+  "d_lower": 40,
+  "d_upper": 40
+ }
+}

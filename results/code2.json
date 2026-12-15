@@ -1,0 +1,26 @@
+{
+ "label": "code2",
+ "n": 32768,
+ "k": 8238,
+ "family": "affine-coset CPM lift (Okada-Kasai style)",
+ "reference_d": 32,
+ "agent_result": {
+  "d_lower": 32,
+  "d_upper": 32,
+  "exact": true
+ },
+ "witness": {
+  "sector": "X",
+  "weight": 32,
+  "support": [8512, 8528, 8544, 8560, 9033, 9049, 9065, 9081, 9545, 9561, 9577, 9593, 10055, 10071, 10087, 10103, 24905, 24921, 24937, 24953, 25421, 25437, 25453, 25469, 25933, 25949, 25965, 25981, 26440, 26456, 26472, 26488]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 32
+ },
+ "paper": {
+  "d_lower": 32,
+  "d_upper": 32
+ }
+}

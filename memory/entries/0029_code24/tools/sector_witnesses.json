@@ -1,0 +1,72 @@
+{
+  "X": {
+    "support": [
+      44,
+      300,
+      456,
+      520,
+      572,
+      604,
+      828,
+      976,
+      1020,
+      1324,
+      1368,
+      1476,
+      1548,
+      1596,
+      2044,
+      2080,
+      2244,
+      2280,
+      2316,
+      2452,
+      2588,
+      2764,
+      2828,
+      3012
+    ],
+    "verification": {
+      "sector": "X",
+      "weight": 24,
+      "zero_syndrome": true,
+      "in_stabilizer_span": false,
+      "nontrivial_logical": true
+    }
+  },
+  "Z": {
+    "support": [
+      4660,
+      4716,
+      4972,
+      5240,
+      5304,
+      5348,
+      5436,
+      5684,
+      5752,
+      5756,
+      5896,
+      6132,
+      6404,
+      6460,
+      6476,
+      6664,
+      6744,
+      6852,
+      6940,
+      7124,
+      7188,
+      7364,
+      7500,
+      7636
+    ],
+    "verification": {
+      "sector": "Z",
+      "weight": 24,
+      "zero_syndrome": true,
+      "in_stabilizer_span": false,
+      "nontrivial_logical": true
+    }
+  }
+}

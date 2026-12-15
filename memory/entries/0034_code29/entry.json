@@ -1,0 +1,73 @@
+{
+ "id": "0034_code29",
+ "code": {
+  "name": "code29",
+  "id": "bed4bb04af01a889",
+  "n": 720,
+  "x_checks": 360,
+  "z_checks": 360,
+  "check_weights": [
+   9
+  ]
+ },
+ "result": {
+  "d": 30,
+  "d_lower": 30,
+  "d_upper": 30,
+  "exact": true
+ },
+ "witness_verified": true,
+ "trust": "self-certified",
+ "agent": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh"
+ },
+ "library_entries_seen": [
+  "0001_kasai-P32-paper",
+  "0002_code1",
+  "0003_code2",
+  "0004_code3",
+  "0005_code4",
+  "0006_code5",
+  "0008_code6",
+  "0009_code7",
+  "0010_code8",
+  "0011_code9",
+  "0014_code10",
+  "0015_code11",
+  "0016_code12",
+  "0017_code13",
+  "0018_code14",
+  "0019_code15",
+  "0020_code16",
+  "0021_code17",
+  "0022_code18",
+  "0023_code19",
+  "0024_code20",
+  "0025_code21",
+  "0026_code22",
+  "0028_code23",
+  "0029_code24",
+  "0030_code25",
+  "0031_code26",
+  "0032_code27",
+  "0033_code28"
+ ],
+ "note_written_by": "agent",
+ "tools": [
+  "algebra.py",
+  "audit.py",
+  "certify.sh",
+  "cover.hpp",
+  "decode.hpp",
+  "generic.py",
+  "geometry.py",
+  "metric.hpp",
+  "patches.cpp",
+  "prepare.py",
+  "proof.md",
+  "sector_witnesses.json",
+  "upper.py",
+  "wide.py"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "label": "code29",
+ "n": 720,
+ "k": 6,
+ "family": "Quantum Tanner code over C5 : C4 (Mian et al.)",
+ "published": {
+  "d_lower": null,
+  "d_upper": 30,
+  "note": "sampled upper bound, no lower bound published"
+ },
+ "agent_result": {
+  "d_lower": 30,
+  "d_upper": 30,
+  "exact": true
+ },
+ "witness": {
+  "sector": "X",
+  "weight": 30,
+  "support": [20, 25, 30, 35, 36, 80, 85, 90, 95, 96, 162, 167, 168, 173, 178, 222, 227, 228, 233, 238, 260, 265, 270, 275, 276, 320, 325, 330, 335, 336]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 30
+ },
+ "paper": {
+  "d_lower": 30,
+  "d_upper": 30
+ }
+}

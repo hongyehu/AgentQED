@@ -1,0 +1,29 @@
+{
+ "label": "code10",
+ "n": 10240,
+ "k": 4108,
+ "family": "Okada-Kasai two-branch coset code, 64-fold lift",
+ "published": {
+  "d_lower": 18,
+  "d_upper": 32
+ },
+ "agent_result": {
+  "d_lower": 32,
+  "d_upper": 32,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 32,
+  "support": [192, 208, 224, 240, 1152, 1168, 1184, 1200, 2758, 2774, 2790, 2806, 3720, 3736, 3752, 3768, 6535, 6551, 6567, 6583, 7495, 7511, 7527, 7543, 9090, 9106, 9122, 9138, 10059, 10075, 10091, 10107]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 32
+ },
+ "paper": {
+  "d_lower": 32,
+  "d_upper": 32
+ }
+}

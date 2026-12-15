@@ -1,0 +1,24 @@
+## Recognise it by
+- 875 qubits and 420 independent checks per sector give 35 logical qubits. Row weights are 12/13, column degrees 5/6/7. The girth is four with 700 squares on either side. There is no exact covering class.
+- Consecutive length-35 fibres form a row-major 4-by-4 array U followed by a row-major 3-by-3 array V. Translation has order 35 and 25 orbits. Transposing both arrays at fixed fibre position exchanges the exact generator sets.
+- The 12 blocks of 35 X-checks are indexed by (r,j). Each reads only U column j and V row r. Within a cell, qubits contribute monomials or binomials. The 3-by-4 polynomial matrix has monomials on its diagonal and binomials elsewhere.
+## What worked
+- Both sector distances are exactly 35. The supplied support 525 through 559 verifies in each. The length-140 classical factor also has minimum 35. The mixed search is necessary for the quantum lower bound.
+- A logical on just one side contains a logical slice because those slices have disjoint syndrome coordinates. Enumerate each pure slice kernel in binary Gray order. Reuse a traversal only for identical column maps.
+- For mixed words enumerate the nonempty slice set. When translation preserves the input row sets, translate a bit of the first slice's first occupied fibre to zero. Partition root jobs by their first two selected positions, including a singleton case.
+- A fixed slice prescribes one 35-bit mask on each opposite neighbor. Enumerate whole slices matching every known mask. Branch on the first unused edge at an odd vertex. At zero local syndrome, a further cycle begins at its least unused edge. An exact three-edge dictionary and small affine kernel enumeration finish a list.
+- If n odd positions have i isolated in the induced graph, 2w-i >= n since each isolated position costs an edge touching no other odd. For the whole-slice bound, permit a monomial everywhere. The relaxed cost is n minus the maximum matching size on the odd positions. A leaf may be paired with its neighbor. The implementation uses this stronger bound on masks up to 16 odds.
+- For two known cells, enumerate nonempty supports through five modulo translation. Hash cyclic cross- and autocorrelations and keep the smallest weight per bucket. Joint rotation preserves the index and collisions can only decrease the lower bound. The all-zero pair is tracked separately. Disjoint slice costs add.
+- At remaining budget R and floors l, merge the possible weight events in lexicographic order (weight+priority, slice index). A completion attains one of the first R-sum(l)+1 events, since each skipped event costs one extra qubit. Propagate the selected event's exact weight to its competitors. Favor slices with more known cells, especially when an affine solve almost determines the slice.
+- Select a minimum logical minimizing U-weight. Flipping a stabilizer cannot improve (total weight,U-weight), so discard its strict majorities and the corresponding ties. Keep incremental overlap counts and distinguish the actual stabilizer row space by binary elimination at a leaf.
+- Both planted weight-12 controls, and both original weight-35 endpoints, verify in the core with positive proposals disabled. The complete and generic searches agree at 3 and 5 on originals and controls in both sectors. The supplied transpose was checked in both directions.
+## What did not work
+- Product-distance arguments from library 0004 use independent cyclic coordinates. Here the factors share one coordinate. Library 0008 suggested cyclic shortening and supplied generic.py. The local rectangular product and its matching search are new.
+- Choosing several unconstrained U columns consecutively produced a large search. A whole-cell cycle catalogue already had 1.9 to 5.0 million orbits per cell at weight eight. Pair-syndrome cost filters were cheaper.
+- Quotients of periods five and seven have no logical through four and six respectively, so these periodic pullbacks cannot improve 35.
+## How to run the tools
+- Run bash certify.sh code.json Z 34. Run bash certify.sh code.json X 35 for a positive decision. QD_THREADS sets the worker count. The last stdout line is the decision.
+- Run python3 validate.py code.json to regenerate and verify both controls, compare generic decisions and check core positives. Run python3 inspect_product.py code.json for exact structural checks. Run python3 generic.py code.json Z 5 for the small independent search.
+## Limits
+- The loader checks this length-35 product presentation. The search uses four-by-four and three-by-three arrays, degree-one/two entries in each cell, at most 420 stabilizers, and pure kernels of dimension at most 35. Translation reduction is conditional on the actual supplied row sets, including deletions.
+- The compiler uses native x86 carryless multiplication for cyclic correlations. No publication lower bound enters the certificate.

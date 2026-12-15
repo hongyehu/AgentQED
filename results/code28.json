@@ -1,0 +1,30 @@
+{
+ "label": "code28",
+ "n": 648,
+ "k": 12,
+ "family": "Bivariate bicycle code on Z_18 x Z_18 (Symons, Rajput and Browne)",
+ "published": {
+  "d_lower": null,
+  "d_upper": 36,
+  "note": "sampled upper bound, no lower bound published"
+ },
+ "agent_result": {
+  "d_lower": 30,
+  "d_upper": 30,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 30,
+  "support": [0, 14, 16, 39, 55, 59, 117, 118, 130, 178, 249, 278, 302, 343, 381, 390, 403, 432, 447, 459, 478, 488, 516, 519, 528, 547, 579, 585, 595, 639]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 30
+ },
+ "paper": {
+  "d_lower": 30,
+  "d_upper": 30
+ }
+}

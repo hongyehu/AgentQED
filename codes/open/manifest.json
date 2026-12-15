@@ -1,0 +1,830 @@
+[
+ {
+  "label": "code6",
+  "file": "codes/open/code6.json",
+  "family": "Panteleev-Kalachev B3 generalized hypergraph product",
+  "n": 1270,
+  "k": 28,
+  "x_checks": 635,
+  "z_checks": 635,
+  "rank_hx": 621,
+  "rank_hz": 621,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": 24,
+   "d_upper": 46,
+   "source": "16 <= d <= 46 in arXiv:1904.02703 (Appendix B, Table 1); lower bound 24 reported in arXiv:2611.21709 (exclusion through weight 23)"
+  },
+  "lightest_verified_logical": {
+   "X": 256,
+   "Z": 64
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 127,
+  "sector_exchange": false,
+  "id": "10c7327e6fdda86a",
+  "source_url": "https://raw.githubusercontent.com/yeon-lee/QEDist/main/examples/catalogue/paper/PK-B3-1270.json",
+  "source_sha256": "08275d37471d5e2fbefbe9b83d77383b8816794b3924540fea4bfee3fe9413cd"
+ },
+ {
+  "label": "code7",
+  "file": "codes/open/code7.json",
+  "family": "Kasai pair-partition extension, circulant size 127",
+  "n": 1270,
+  "k": 260,
+  "x_checks": 508,
+  "z_checks": 508,
+  "rank_hx": 505,
+  "rank_hz": 505,
+  "check_weights": [
+   10
+  ],
+  "published": {
+   "d_lower": 32,
+   "d_upper": 70,
+   "source": "repository file: completed cutoff-30 audit (d >= 32) and a weight-70 logical; the paper arXiv:2611.28847 states 34 <= d <= 70"
+  },
+  "lightest_verified_logical": {
+   "X": 70,
+   "Z": null
+  },
+  "published_upper_bound_backed_by_supplied_logical": true,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 127,
+  "sector_exchange": false,
+  "id": "7098dd10765256e3",
+  "source_url": "https://raw.githubusercontent.com/kasaikenta/apm-pp-distance-extensions/main/data/codes/cpm-P127.json",
+  "source_sha256": "a0b3657138b9619e3e2927d9b449b61fc0f0a28872a9c3e2f4f289ea4be62580"
+ },
+ {
+  "label": "code8",
+  "file": "codes/open/code8.json",
+  "family": "Logical-spectroscopy lifted product P^35_{3,4}",
+  "n": 875,
+  "k": 35,
+  "x_checks": 420,
+  "z_checks": 420,
+  "rank_hx": 420,
+  "rank_hz": 420,
+  "check_weights": [
+   12,
+   13
+  ],
+  "published": {
+   "d_lower": 21,
+   "d_upper": 35,
+   "source": "upper bound 35 published in arXiv:2607.05386 (Appendix C); lower bound 21 from the catalogue of arXiv:2611.21709 (exclusion through weight 20)"
+  },
+  "lightest_verified_logical": {
+   "X": 35,
+   "Z": 35
+  },
+  "published_upper_bound_backed_by_supplied_logical": true,
+  "even_weight_only": {
+   "Z": false,
+   "X": false
+  },
+  "cyclic_period": 35,
+  "sector_exchange": true,
+  "id": "252a0bf41aae1a82",
+  "source_url": "https://raw.githubusercontent.com/yeon-lee/QEDist/main/examples/catalogue/paper/LS-P35-3X4.json",
+  "source_sha256": "44605a416772142f21c6b91c240b2f2cbb2395dfb96cad751204e7ad8f7b176c"
+ },
+ {
+  "label": "code9",
+  "file": "codes/open/code9.json",
+  "family": "Logical-spectroscopy lifted product R^21_{4,5}",
+  "n": 861,
+  "k": 45,
+  "x_checks": 420,
+  "z_checks": 420,
+  "rank_hx": 408,
+  "rank_hz": 408,
+  "check_weights": [
+   9
+  ],
+  "published": {
+   "d_lower": 23,
+   "d_upper": 26,
+   "source": "upper bound 26 published in arXiv:2607.05386; lower bound 23 from the catalogue of arXiv:2611.21709 (exclusion through weight 22)"
+  },
+  "lightest_verified_logical": {
+   "X": 26,
+   "Z": 26
+  },
+  "published_upper_bound_backed_by_supplied_logical": true,
+  "even_weight_only": {
+   "Z": false,
+   "X": false
+  },
+  "cyclic_period": 21,
+  "sector_exchange": true,
+  "id": "71d3011b143d0c9b",
+  "source_url": "https://raw.githubusercontent.com/yeon-lee/QEDist/main/examples/catalogue/paper/LS-R21-4X5.json",
+  "source_sha256": "a0707a2b99cf61b6d11e2c6722c46ace315dba68b610074a23cb61e3924eff22"
+ },
+ {
+  "label": "code10",
+  "file": "codes/open/code10.json",
+  "family": "Okada-Kasai two-branch coset code, 64-fold lift",
+  "n": 10240,
+  "k": 4108,
+  "x_checks": 3072,
+  "z_checks": 3072,
+  "rank_hx": 3066,
+  "rank_hz": 3066,
+  "check_weights": [
+   10
+  ],
+  "published": {
+   "d_lower": 18,
+   "d_upper": 32,
+   "source": "arXiv:2605.23894 v3 ancillary README: complete searches through weight 16 on both sides (d >= 18 with the even-weight property) and explicit weight-32 logicals"
+  },
+  "lightest_verified_logical": {
+   "X": 32,
+   "Z": 32
+  },
+  "published_upper_bound_backed_by_supplied_logical": true,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 64,
+  "sector_exchange": false,
+  "id": "bd1a474302be4e6a",
+  "source_url": "https://arxiv.org/e-print/2605.23894 (ancillary files, anc/fer_distance/)",
+  "source_sha256": "85f783ce6296d2e2541fa0afd36194dfebfbbe599891911afbbeeb70ddaf1141"
+ },
+ {
+  "label": "code11",
+  "file": "codes/open/code11.json",
+  "family": "Logical-spectroscopy lifted product M^45_{5,9}",
+  "n": 4770,
+  "k": 784,
+  "x_checks": 2025,
+  "z_checks": 2025,
+  "rank_hx": 1993,
+  "rank_hz": 1993,
+  "check_weights": [
+   14
+  ],
+  "published": {
+   "d_lower": 22,
+   "d_upper": 50,
+   "source": "upper bound 50 published in arXiv:2607.05386 (no operator of that weight is supplied with the input; the lightest supplied one weighs 68); lower bound 22 from the catalogue of arXiv:2611.21709"
+  },
+  "lightest_verified_logical": {
+   "X": 68,
+   "Z": 68
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 45,
+  "sector_exchange": true,
+  "id": "12c8d8480505e08e",
+  "source_url": "https://raw.githubusercontent.com/yeon-lee/QEDist/main/examples/catalogue/paper/LS-M45-5X9.json",
+  "source_sha256": "bf399e6578070328696f742457e6c24eba07d9534696338d9d056497088800e8"
+ },
+ {
+  "label": "code12",
+  "file": "codes/open/code12.json",
+  "family": "Logical-spectroscopy lifted product P^91_{3,7}",
+  "n": 5278,
+  "k": 1456,
+  "x_checks": 1911,
+  "z_checks": 1911,
+  "rank_hx": 1911,
+  "rank_hz": 1911,
+  "check_weights": [
+   18,
+   19
+  ],
+  "published": {
+   "d_lower": 19,
+   "d_upper": 70,
+   "source": "upper bound 70 published in arXiv:2607.05386 (lightest supplied operator weighs 90); lower bound 19 from the catalogue of arXiv:2611.21709"
+  },
+  "lightest_verified_logical": {
+   "X": 90,
+   "Z": 90
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": false,
+   "X": false
+  },
+  "cyclic_period": 91,
+  "sector_exchange": true,
+  "id": "a907562767b34a21",
+  "source_url": "https://raw.githubusercontent.com/yeon-lee/QEDist/main/examples/catalogue/paper/LS-P91-3X7.json",
+  "source_sha256": "d4a03f42650f44dc130d2d9997aecb0d2adcac28bf609bd8649725b2eabc0afd"
+ },
+ {
+  "label": "code13",
+  "file": "codes/open/code13.json",
+  "family": "Logical-spectroscopy lifted product P^75_{3,7}",
+  "n": 4350,
+  "k": 1200,
+  "x_checks": 1575,
+  "z_checks": 1575,
+  "rank_hx": 1575,
+  "rank_hz": 1575,
+  "check_weights": [
+   18,
+   19
+  ],
+  "published": {
+   "d_lower": 19,
+   "d_upper": 25,
+   "source": "upper bound 25 published in arXiv:2607.05386; lower bound 19 from the catalogue of arXiv:2611.21709"
+  },
+  "lightest_verified_logical": {
+   "X": 25,
+   "Z": 25
+  },
+  "published_upper_bound_backed_by_supplied_logical": true,
+  "even_weight_only": {
+   "Z": false,
+   "X": false
+  },
+  "cyclic_period": 75,
+  "sector_exchange": true,
+  "id": "1ce4f792c15ff953",
+  "source_url": "https://raw.githubusercontent.com/yeon-lee/QEDist/main/examples/catalogue/paper/LS-P75-3X7.json",
+  "source_sha256": "d3451582c1f37710980cffed867cc12bea6f2e1b5a11f747650dcc96e234b1e3"
+ },
+ {
+  "label": "code14",
+  "file": "codes/open/code14.json",
+  "family": "Generalized bicycle code on Z_315 (QEC Challenge)",
+  "n": 630,
+  "k": 12,
+  "x_checks": 315,
+  "z_checks": 315,
+  "rank_hx": 309,
+  "rank_hz": 309,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": 26,
+   "d_upper": 34,
+   "source": "challenge certificate: exhaustive lower bound 26 (time-limited), weight-34 logicals from random information-set search; the QECdb database lists 30 <= d <= 34"
+  },
+  "lightest_verified_logical": {
+   "X": 34,
+   "Z": 34
+  },
+  "published_upper_bound_backed_by_supplied_logical": true,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 315,
+  "sector_exchange": false,
+  "id": "897e346af008d6b5",
+  "source_url": "https://raw.githubusercontent.com/unitaryfoundation/qldpc-challenge/main/codes/630-12-34.json",
+  "source_sha256": "9b178b11d2d5766db140ce2a9e9bd04822ff46b44a266bf4f46805a4c6be1d64"
+ },
+ {
+  "label": "code15",
+  "file": "codes/open/code15.json",
+  "family": "Generalized bicycle code on Z_465 (QEC Challenge)",
+  "n": 930,
+  "k": 18,
+  "x_checks": 465,
+  "z_checks": 465,
+  "rank_hx": 456,
+  "rank_hz": 456,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": 26,
+   "d_upper": 36,
+   "source": "challenge certificate: exhaustive lower bound 26 (time-limited), weight-36 logicals from random information-set search; the QECdb database lists 30 <= d <= 36"
+  },
+  "lightest_verified_logical": {
+   "X": 36,
+   "Z": 36
+  },
+  "published_upper_bound_backed_by_supplied_logical": true,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 465,
+  "sector_exchange": false,
+  "id": "4f9ce85c7c82b475",
+  "source_url": "https://raw.githubusercontent.com/unitaryfoundation/qldpc-challenge/main/codes/930-18-36.json",
+  "source_sha256": "fd39072cd09a56254f2919d99b877a9b291433fbb50d1b5618eb193c46f316f2"
+ },
+ {
+  "label": "code16",
+  "file": "codes/open/code16.json",
+  "family": "Generalized bicycle code on Z_279 (QEC Challenge)",
+  "n": 558,
+  "k": 10,
+  "x_checks": 279,
+  "z_checks": 279,
+  "rank_hx": 274,
+  "rank_hz": 274,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": 24,
+   "d_upper": 32,
+   "source": "challenge certificate: exhaustive lower bound 24 (time-limited), weight-32 logicals from random sampling; the QECdb database lists 29 <= d <= 32"
+  },
+  "lightest_verified_logical": {
+   "X": 32,
+   "Z": 32
+  },
+  "published_upper_bound_backed_by_supplied_logical": true,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 279,
+  "sector_exchange": false,
+  "id": "a4a0a7a3846fa6af",
+  "source_url": "https://raw.githubusercontent.com/unitaryfoundation/qldpc-challenge/main/codes/558-10-32.json",
+  "source_sha256": "5d01baa2c7dfe9664507025894a9e794c56210b641ef66d8420076464d6f17bb"
+ },
+ {
+  "label": "code17",
+  "file": "codes/open/code17.json",
+  "family": "Bivariate bicycle code on Z_18 x Z_15 (QEC Challenge)",
+  "n": 540,
+  "k": 8,
+  "x_checks": 270,
+  "z_checks": 270,
+  "rank_hx": 266,
+  "rank_hz": 266,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": 26,
+   "d_upper": 32,
+   "source": "challenge certificate: exhaustive lower bound 26 (time-limited), weight-32 logicals from random sampling; the QECdb database lists 28 <= d <= 32"
+  },
+  "lightest_verified_logical": {
+   "X": 32,
+   "Z": 32
+  },
+  "published_upper_bound_backed_by_supplied_logical": true,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 15,
+  "sector_exchange": false,
+  "id": "6d8dfe63e96e40f0",
+  "source_url": "https://raw.githubusercontent.com/unitaryfoundation/qldpc-challenge/main/codes/540-8-32.json",
+  "source_sha256": "23774260376ff28e314738abaaa390423a5c2d0efaf8235e69176e4dfbbf908d"
+ },
+ {
+  "label": "code18",
+  "file": "codes/open/code18.json",
+  "family": "Bivariate bicycle code on Z_24 x Z_24 (Webster-Jacob-Higgott benchmark)",
+  "n": 1152,
+  "k": 4,
+  "x_checks": 576,
+  "z_checks": 576,
+  "rank_hx": 574,
+  "rank_hz": 574,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": 27,
+   "d_upper": 36,
+   "source": "Z-type distance only: upper bound from the benchmark of arXiv:2603.22532 (best heuristic value, no operator published); lower bound from the certified runs of arXiv:2611.08247 (docs/BENCHMARK.md of github.com/Fanerst/tropidist)"
+  },
+  "lightest_verified_logical": {
+   "X": null,
+   "Z": null
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 24,
+  "sector_exchange": false,
+  "id": "2e7254ee701c60b9",
+  "source_url": "https://raw.githubusercontent.com/m-webster/codeDistancePYPI/HEAD/examples/bivariate_bicycle.py",
+  "source_sha256": "4f1a3303fd3620456e23822bb6f0e785fecdd0698f1f62780f8ae649a04abde2"
+ },
+ {
+  "label": "code19",
+  "file": "codes/open/code19.json",
+  "family": "Bivariate bicycle code on Z_36 x Z_36 (Webster-Jacob-Higgott benchmark)",
+  "n": 2592,
+  "k": 8,
+  "x_checks": 1296,
+  "z_checks": 1296,
+  "rank_hx": 1292,
+  "rank_hz": 1292,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": 27,
+   "d_upper": 36,
+   "source": "Z-type distance only: upper bound from the benchmark of arXiv:2603.22532 (best heuristic value, no operator published); lower bound from the certified runs of arXiv:2611.08247 (docs/BENCHMARK.md of github.com/Fanerst/tropidist)"
+  },
+  "lightest_verified_logical": {
+   "X": null,
+   "Z": null
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 36,
+  "sector_exchange": false,
+  "id": "46d258edb3fe10fe",
+  "source_url": "https://raw.githubusercontent.com/m-webster/codeDistancePYPI/HEAD/examples/bivariate_bicycle.py",
+  "source_sha256": "4f1a3303fd3620456e23822bb6f0e785fecdd0698f1f62780f8ae649a04abde2"
+ },
+ {
+  "label": "code20",
+  "file": "codes/open/code20.json",
+  "family": "Bivariate bicycle code on Z_12 x Z_36 (Webster-Jacob-Higgott benchmark)",
+  "n": 864,
+  "k": 4,
+  "x_checks": 432,
+  "z_checks": 432,
+  "rank_hx": 430,
+  "rank_hz": 430,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": 27,
+   "d_upper": 40,
+   "source": "Z-type distance only: upper bound from the benchmark of arXiv:2603.22532 (best heuristic value, no operator published); lower bound from the certified runs of arXiv:2611.08247 (docs/BENCHMARK.md of github.com/Fanerst/tropidist)"
+  },
+  "lightest_verified_logical": {
+   "X": null,
+   "Z": null
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 36,
+  "sector_exchange": false,
+  "id": "0e2ab0498f2e4aa0",
+  "source_url": "https://raw.githubusercontent.com/m-webster/codeDistancePYPI/HEAD/examples/bivariate_bicycle.py",
+  "source_sha256": "4f1a3303fd3620456e23822bb6f0e785fecdd0698f1f62780f8ae649a04abde2"
+ },
+ {
+  "label": "code21",
+  "file": "codes/open/code21.json",
+  "family": "Kasai pair-partition code, circulant size 89",
+  "n": 1068,
+  "k": 362,
+  "x_checks": 356,
+  "z_checks": 356,
+  "rank_hx": 353,
+  "rank_hz": 353,
+  "check_weights": [
+   12
+  ],
+  "published": {
+   "d_lower": 26,
+   "d_upper": 84,
+   "source": "authors' data page (family in arXiv:2607.14091): complete exclusion through weight 24 on the X side, an even-weight certificate and a verified X/Z isomorphism give d >= 26; verified weight-84 logicals"
+  },
+  "lightest_verified_logical": {
+   "X": 84,
+   "Z": 84
+  },
+  "published_upper_bound_backed_by_supplied_logical": true,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 89,
+  "sector_exchange": false,
+  "id": "7b86304fd64a8da1",
+  "source_url": "https://kasai.ict.eng.isct.ac.jp/pair_partition_cpm_css_codes_data/distance_records/qc_1068_362_ge26/candidate.cpm",
+  "source_sha256": "396fe42c56e97e8bb3996155e77efc8be45ca6c329d05ba54b7f834125ae9604"
+ },
+ {
+  "label": "code22",
+  "file": "codes/open/code22.json",
+  "family": "Okada-Kasai hypergraph-product lift, 64-fold",
+  "n": 28800,
+  "k": 62,
+  "x_checks": 14400,
+  "z_checks": 14400,
+  "rank_hx": 14369,
+  "rank_hz": 14369,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": 18,
+   "d_upper": 192,
+   "source": "arXiv:2604.27817 ancillary files: complete enumeration through weight 16 on both sides (d >= 18, all weights even) and explicit weight-192 logicals"
+  },
+  "lightest_verified_logical": {
+   "X": 192,
+   "Z": 192
+  },
+  "published_upper_bound_backed_by_supplied_logical": true,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 64,
+  "sector_exchange": false,
+  "id": "4d7c5873cc4a6118",
+  "source_url": "https://arxiv.org/e-print/2604.27817 (ancillary files, anc/distance_certificate/)",
+  "source_sha256": "ca7bb1a581caa62b0dd957fcf01cb21b3fd5ad4508d655771a691f385a320d1e"
+ },
+ {
+  "label": "code23",
+  "file": "codes/open/code23.json",
+  "family": "Structured mitten code (non-abelian lifted product)",
+  "n": 1200,
+  "k": 240,
+  "x_checks": 480,
+  "z_checks": 480,
+  "rank_hx": 480,
+  "rank_hz": 480,
+  "check_weights": [
+   9
+  ],
+  "published": {
+   "d_lower": 15,
+   "d_upper": 20,
+   "source": "upper bound 20: nominal distance in the authors' repository of arXiv:2607.28795; lower bound 15 in both sectors from the audit of arXiv:2611.08247 (docs/AUDIT.md of github.com/Fanerst/tropidist)"
+  },
+  "lightest_verified_logical": {
+   "X": 40,
+   "Z": 40
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": false,
+   "X": false
+  },
+  "cyclic_period": null,
+  "sector_exchange": false,
+  "id": "54bfb82441266718",
+  "source_url": "https://github.com/a7b/yarn (processor_codes/structured_mitten/[[1200,240,20]]/)",
+  "source_sha256": "8a6a8818ccade84e7943df84f10f0be2e29cad585d7f2cbf96c968a4d8072255"
+ },
+ {
+  "label": "code24",
+  "file": "codes/open/code24.json",
+  "family": "Kasai affine-permutation code, P = 768",
+  "n": 9216,
+  "k": 4612,
+  "x_checks": 2304,
+  "z_checks": 2304,
+  "rank_hx": 2302,
+  "rank_hz": 2302,
+  "check_weights": [
+   12
+  ],
+  "published": {
+   "d_lower": 18,
+   "d_upper": 24,
+   "source": "author's catalogue (kasai.ict.eng.isct.ac.jp/kasai-code-catalog.html): 18 <= d <= 24, basis of the lower bound not documented; arXiv:2604.15307 (code C9) reports a weight-24 operator that is not available as a file; the parameter file supplies one of weight 32"
+  },
+  "lightest_verified_logical": {
+   "X": 32,
+   "Z": null
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": null,
+  "sector_exchange": false,
+  "id": "22f435ddc679bbe3",
+  "source_url": "https://kasai.ict.eng.isct.ac.jp/files/2601.08824_codes/H_P768_J3_L12_dmax3_nc0-3_paper_table1_ub32.txt",
+  "source_sha256": "a3137ecc63a96bf4b5a2129bb9c8fbb753f21c5c7026dc035a3a9e8ad3e06d69"
+ },
+ {
+  "label": "code25",
+  "file": "codes/open/code25.json",
+  "family": "Panteleev-Kalachev A1 generalized bicycle code",
+  "n": 254,
+  "k": 28,
+  "x_checks": 127,
+  "z_checks": 127,
+  "rank_hx": 113,
+  "rank_hz": 113,
+  "check_weights": [
+   10
+  ],
+  "published": {
+   "d_lower": 14,
+   "d_upper": 20,
+   "source": "arXiv:1904.02703 (Appendix B): 14 <= d <= 20"
+  },
+  "lightest_verified_logical": {
+   "X": null,
+   "Z": null
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 127,
+  "sector_exchange": false,
+  "id": "d26e13ecc6fa63b5",
+  "source_url": "https://arxiv.org/e-print/1904.02703 (matrices/gbc55-254_28_14.tex)",
+  "source_sha256": "bea31ed28c376b9e41f2b5825900934c749e4f767673a09de09e2e86018b1fc5"
+ },
+ {
+  "label": "code26",
+  "file": "codes/open/code26.json",
+  "family": "Bivariate bicycle code on Z_28 x Z_14 (Bravyi et al.)",
+  "n": 784,
+  "k": 24,
+  "x_checks": 392,
+  "z_checks": 392,
+  "rank_hx": 380,
+  "rank_hz": 380,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": null,
+   "d_upper": 24,
+   "source": "arXiv:2308.07915: d <= 24, no lower bound"
+  },
+  "lightest_verified_logical": {
+   "X": null,
+   "Z": null
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 14,
+  "sector_exchange": false,
+  "id": "5f0ba0549558eb03",
+  "source_url": "https://arxiv.org/e-print/2308.07915",
+  "source_sha256": "c22f3c34c9e9510796c3dd3f8bfe147a2405f13fa421de267c864c95e33eb09a"
+ },
+ {
+  "label": "code27",
+  "file": "codes/open/code27.json",
+  "family": "Bivariate bicycle code on Z_24 x Z_12 (Symons, Rajput and Browne)",
+  "n": 576,
+  "k": 12,
+  "x_checks": 288,
+  "z_checks": 288,
+  "rank_hx": 282,
+  "rank_hz": 282,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": null,
+   "d_upper": 32,
+   "source": "arXiv:2511.13560: d <= 32 from sampling, no lower bound"
+  },
+  "lightest_verified_logical": {
+   "X": null,
+   "Z": null
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 12,
+  "sector_exchange": false,
+  "id": "887f709a5ab2acd6",
+  "source_url": "https://arxiv.org/e-print/2511.13560",
+  "source_sha256": "a4671a2483e41b0c9ccb0430cfd559c56e45d6bbeef2e4b8db48aff487937f4e"
+ },
+ {
+  "label": "code28",
+  "file": "codes/open/code28.json",
+  "family": "Bivariate bicycle code on Z_18 x Z_18 (Symons, Rajput and Browne)",
+  "n": 648,
+  "k": 12,
+  "x_checks": 324,
+  "z_checks": 324,
+  "rank_hx": 318,
+  "rank_hz": 318,
+  "check_weights": [
+   6
+  ],
+  "published": {
+   "d_lower": null,
+   "d_upper": 36,
+   "source": "arXiv:2511.13560: d <= 36 from sampling, no lower bound"
+  },
+  "lightest_verified_logical": {
+   "X": null,
+   "Z": null
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": true,
+   "X": true
+  },
+  "cyclic_period": 18,
+  "sector_exchange": false,
+  "id": "f66deab422af8de9",
+  "source_url": "https://arxiv.org/e-print/2511.13560",
+  "source_sha256": "a4671a2483e41b0c9ccb0430cfd559c56e45d6bbeef2e4b8db48aff487937f4e"
+ },
+ {
+  "label": "code29",
+  "file": "codes/open/code29.json",
+  "family": "Quantum Tanner code over C5 : C4 (Mian et al.)",
+  "n": 720,
+  "k": 6,
+  "x_checks": 360,
+  "z_checks": 360,
+  "rank_hx": 357,
+  "rank_hz": 357,
+  "check_weights": [
+   9
+  ],
+  "published": {
+   "d_lower": null,
+   "d_upper": 30,
+   "source": "arXiv:2608.12509: sampled upper bounds d_X <= 30 and d_Z <= 30, no lower bound"
+  },
+  "lightest_verified_logical": {
+   "X": null,
+   "Z": null
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": false,
+   "X": false
+  },
+  "cyclic_period": null,
+  "sector_exchange": false,
+  "id": "bed4bb04af01a889",
+  "source_url": "https://github.com/QuantumSavory/QuantumExpanders.jl (test/test_lifted_quantum_tanner_table2.jl)",
+  "source_sha256": "987fa879352a5872e96259d1a083a53cbcdc5d7bcba1ed7fd82a131edc1483be"
+ },
+ {
+  "label": "code30",
+  "file": "codes/open/code30.json",
+  "family": "Quantum Tanner code over C4 : C4 (Leverrier, Rozendaal and Zemor)",
+  "n": 576,
+  "k": 28,
+  "x_checks": 288,
+  "z_checks": 288,
+  "rank_hx": 274,
+  "rank_hz": 274,
+  "check_weights": [
+   9
+  ],
+  "published": {
+   "d_lower": null,
+   "d_upper": 24,
+   "source": "arXiv:2512.20532 (ancillary files): d <= 24 from sampling, no lower bound"
+  },
+  "lightest_verified_logical": {
+   "X": null,
+   "Z": null
+  },
+  "published_upper_bound_backed_by_supplied_logical": false,
+  "even_weight_only": {
+   "Z": false,
+   "X": false
+  },
+  "cyclic_period": null,
+  "sector_exchange": false,
+  "id": "a58a2bacab91213e",
+  "source_url": "https://arxiv.org/e-print/2512.20532 (633x633/HX_C4rC4_576_28_24.mtx)",
+  "source_sha256": "96d3b0764a2862e4cdd92ec1ac710bd3deeee8095bf771e55e684b947ee12e29"
+ }
+]

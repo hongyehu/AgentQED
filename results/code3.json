@@ -1,0 +1,26 @@
+{
+ "label": "code3",
+ "n": 7938,
+ "k": 72,
+ "family": "hypergraph product of cyclic codes (La-cross type)",
+ "reference_d": 32,
+ "agent_result": {
+  "d_lower": 32,
+  "d_upper": 32,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 32,
+  "support": [0, 378, 693, 756, 1008, 1134, 1323, 1386, 1449, 1512, 1638, 1890, 1953, 2016, 2205, 2394, 2520, 2583, 2709, 2772, 2835, 2961, 3024, 3213, 3276, 3402, 3528, 3654, 3717, 3780, 3843, 3906]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 32
+ },
+ "paper": {
+  "d_lower": 32,
+  "d_upper": 32
+ }
+}

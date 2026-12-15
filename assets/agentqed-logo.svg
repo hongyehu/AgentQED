@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="AgentQED logo">
+  <title>AgentQED</title>
+    <rect x="20" y="20" width="160" height="160" rx="22" fill="#2F4BDB"/>
+    <line x1="44" y1="44" x2="156" y2="44" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+    <line x1="44" y1="44" x2="44" y2="156" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+    <line x1="44" y1="72" x2="156" y2="72" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+    <line x1="72" y1="44" x2="72" y2="156" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+    <line x1="44" y1="100" x2="156" y2="100" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+    <line x1="100" y1="44" x2="100" y2="156" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+    <line x1="44" y1="128" x2="156" y2="128" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+    <line x1="128" y1="44" x2="128" y2="156" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+    <line x1="44" y1="156" x2="156" y2="156" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+    <line x1="156" y1="44" x2="156" y2="156" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+    <line x1="44" y1="100" x2="156" y2="100" stroke="#FFB000" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="44" cy="44" r="6.5" fill="#FFFFFF"/>
+    <circle cx="72" cy="44" r="6.5" fill="#FFFFFF"/>
+    <circle cx="100" cy="44" r="6.5" fill="#FFFFFF"/>
+    <circle cx="128" cy="44" r="6.5" fill="#FFFFFF"/>
+    <circle cx="156" cy="44" r="6.5" fill="#FFFFFF"/>
+    <circle cx="44" cy="72" r="6.5" fill="#FFFFFF"/>
+    <circle cx="72" cy="72" r="6.5" fill="#FFFFFF"/>
+    <circle cx="100" cy="72" r="6.5" fill="#FFFFFF"/>
+    <circle cx="128" cy="72" r="6.5" fill="#FFFFFF"/>
+    <circle cx="156" cy="72" r="6.5" fill="#FFFFFF"/>
+    <circle cx="44" cy="100" r="8.5" fill="#FFB000"/>
+    <circle cx="72" cy="100" r="8.5" fill="#FFB000"/>
+    <circle cx="100" cy="100" r="8.5" fill="#FFB000"/>
+    <circle cx="128" cy="100" r="8.5" fill="#FFB000"/>
+    <circle cx="156" cy="100" r="8.5" fill="#FFB000"/>
+    <circle cx="44" cy="128" r="6.5" fill="#FFFFFF"/>
+    <circle cx="72" cy="128" r="6.5" fill="#FFFFFF"/>
+    <circle cx="100" cy="128" r="6.5" fill="#FFFFFF"/>
+    <circle cx="128" cy="128" r="6.5" fill="#FFFFFF"/>
+    <circle cx="156" cy="128" r="6.5" fill="#FFFFFF"/>
+    <circle cx="44" cy="156" r="6.5" fill="#FFFFFF"/>
+    <circle cx="72" cy="156" r="6.5" fill="#FFFFFF"/>
+    <circle cx="100" cy="156" r="6.5" fill="#FFFFFF"/>
+    <circle cx="128" cy="156" r="6.5" fill="#FFFFFF"/>
+    <circle cx="156" cy="156" r="6.5" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,46 @@
+{
+ "id": "0009_code7",
+ "code": {
+  "name": "code7",
+  "id": "7098dd10765256e3",
+  "n": 1270,
+  "x_checks": 508,
+  "z_checks": 508,
+  "check_weights": [
+   10
+  ]
+ },
+ "result": {
+  "d": null,
+  "d_lower": 32,
+  "d_upper": 48,
+  "exact": false
+ },
+ "witness_verified": true,
+ "trust": "self-certified",
+ "agent": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh"
+ },
+ "library_entries_seen": [
+  "0001_kasai-P32-paper",
+  "0002_code1",
+  "0003_code2",
+  "0004_code3",
+  "0005_code4",
+  "0006_code5",
+  "0008_code6"
+ ],
+ "note_written_by": "agent",
+ "tools": [
+  "certify.sh",
+  "cylinder.py",
+  "generic.py",
+  "polygon.cpp",
+  "prep_cert.py",
+  "quick.py",
+  "solver.cpp",
+  "upper.py",
+  "validate.py"
+ ]
+}

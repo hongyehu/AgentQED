@@ -1,0 +1,29 @@
+{
+ "label": "code6",
+ "n": 1270,
+ "k": 28,
+ "family": "Panteleev-Kalachev B3 generalized hypergraph product",
+ "published": {
+  "d_lower": 24,
+  "d_upper": 46
+ },
+ "agent_result": {
+  "d_lower": 42,
+  "d_upper": 42,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 42,
+  "support": [7, 22, 34, 47, 82, 89, 129, 168, 181, 208, 242, 290, 303, 330, 364, 378, 383, 411, 436, 457, 478, 635, 682, 722, 723, 729, 735, 762, 763, 769, 801, 802, 808, 815, 875, 876, 882, 909, 910, 916, 970, 977]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 42
+ },
+ "paper": {
+  "d_lower": 42,
+  "d_upper": 42
+ }
+}

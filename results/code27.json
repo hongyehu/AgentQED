@@ -1,0 +1,30 @@
+{
+ "label": "code27",
+ "n": 576,
+ "k": 12,
+ "family": "Bivariate bicycle code on Z_24 x Z_12 (Symons, Rajput and Browne)",
+ "published": {
+  "d_lower": null,
+  "d_upper": 32,
+  "note": "sampled upper bound, no lower bound published"
+ },
+ "agent_result": {
+  "d_lower": 28,
+  "d_upper": 28,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 28,
+  "support": [0, 2, 3, 5, 7, 10, 41, 43, 45, 72, 76, 81, 110, 112, 117, 148, 298, 310, 322, 409, 433, 451, 469, 538, 550, 562, 568, 574]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 28
+ },
+ "paper": {
+  "d_lower": 28,
+  "d_upper": 28
+ }
+}

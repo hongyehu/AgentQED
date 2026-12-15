@@ -1,0 +1,67 @@
+{
+ "id": "0026_code22",
+ "code": {
+  "name": "code22",
+  "id": "4d7c5873cc4a6118",
+  "n": 28800,
+  "x_checks": 14400,
+  "z_checks": 14400,
+  "check_weights": [
+   6
+  ]
+ },
+ "result": {
+  "d": null,
+  "d_lower": 54,
+  "d_upper": 144,
+  "exact": false
+ },
+ "witness_verified": true,
+ "trust": "self-certified",
+ "agent": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh"
+ },
+ "library_entries_seen": [
+  "0001_kasai-P32-paper",
+  "0002_code1",
+  "0003_code2",
+  "0004_code3",
+  "0005_code4",
+  "0006_code5",
+  "0008_code6",
+  "0009_code7",
+  "0010_code8",
+  "0011_code9",
+  "0014_code10",
+  "0015_code11",
+  "0016_code12",
+  "0017_code13",
+  "0018_code14",
+  "0019_code15",
+  "0020_code16",
+  "0021_code17",
+  "0022_code18",
+  "0023_code19",
+  "0024_code20",
+  "0025_code21"
+ ],
+ "note_written_by": "agent",
+ "tools": [
+  "certify.sh",
+  "covers.py",
+  "gauge.py",
+  "generic.py",
+  "metric.cpp",
+  "metricjob.py",
+  "moore.hpp",
+  "positive.py",
+  "prep_cert.py",
+  "qcomplement.cpp",
+  "qpool.py",
+  "quotient_positive.py",
+  "search.cpp",
+  "tags.cpp",
+  "upper.py"
+ ]
+}

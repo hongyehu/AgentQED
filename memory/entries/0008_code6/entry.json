@@ -1,0 +1,45 @@
+{
+ "id": "0008_code6",
+ "code": {
+  "name": "code6",
+  "id": "10c7327e6fdda86a",
+  "n": 1270,
+  "x_checks": 635,
+  "z_checks": 635,
+  "check_weights": [
+   6
+  ]
+ },
+ "result": {
+  "d": 42,
+  "d_lower": 42,
+  "d_upper": 42,
+  "exact": true
+ },
+ "witness_verified": true,
+ "trust": "self-certified",
+ "agent": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh"
+ },
+ "library_entries_seen": [
+  "0001_kasai-P32-paper",
+  "0002_code1",
+  "0003_code2",
+  "0004_code3",
+  "0005_code4",
+  "0006_code5"
+ ],
+ "note_written_by": "agent",
+ "tools": [
+  "certify.sh",
+  "cycles.cpp",
+  "generic.py",
+  "lift_upper.py",
+  "prep_cert.py",
+  "quick_witness.py",
+  "shorten.py",
+  "shortsearch.cpp",
+  "validate.py"
+ ]
+}

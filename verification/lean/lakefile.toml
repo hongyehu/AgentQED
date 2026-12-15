@@ -1,0 +1,78 @@
+name = "QEDVerify"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["QEDVerify"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "QEDVerify"
+
+# Verified checkers.  Each executable is built from a module that imports only Lean core / Std
+# (never Mathlib), so that it compiles natively; its soundness theorem lives in a separate
+# module `CheckNNSound` that imports the same definitions together with Mathlib.
+[[lean_exe]]
+name = "check08"
+root = "QEDVerify.Check08Main"
+
+[[lean_exe]]
+name = "check06"
+root = "QEDVerify.Check06Main"
+
+[[lean_exe]]
+name = "check01"
+root = "QEDVerify.Check01Main"
+
+[[lean_exe]]
+name = "check07"
+root = "QEDVerify.Check07Main"
+
+# Second generation of the family-08 checker (more pruning rules, for code8).  The first
+# generation is frozen: the code9 evidence refers to its sources and binary.
+[[lean_exe]]
+name = "check08v2"
+root = "QEDVerify.Check08v2Main"
+
+# Further checker generations and families (code11-code30).  Earlier targets stay frozen.
+[[lean_exe]]
+name = "check06v2"
+root = "QEDVerify.Check06v2Main"
+
+[[lean_exe]]
+name = "check11"
+root = "QEDVerify.Check11Main"
+
+[[lean_exe]]
+name = "check29"
+root = "QEDVerify.Check29Main"
+
+[[lean_exe]]
+name = "check24"
+root = "QEDVerify.Check24Main"
+
+[[lean_exe]]
+name = "check24r"
+root = "QEDVerify.Check24RMain"
+
+[[lean_exe]]
+name = "check21"
+root = "QEDVerify.Check21Main"
+
+# check07 with the input test "covering class or odd column degree" (code25); check07 stays frozen.
+[[lean_exe]]
+name = "check07g"
+root = "QEDVerify.Check07GMain"
+
+# DPLL checker after the reference engine qd_exact (code23); earlier targets stay frozen.
+[[lean_exe]]
+name = "check23"
+root = "QEDVerify.Check23Main"

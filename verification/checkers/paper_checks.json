@@ -1,0 +1,88 @@
+{
+  "about": "The verified-checker runs behind the paper's machine-checked lower bounds, one entry per code. Paths are relative to the release root. 'D' is the job depth of the short-polygon checkers; 'budget' the node limit of a whole-job attempt in phase 1 (0 = none); 'split' = [E, R]: jobs that hit the budget, and the jobs in 'parts_jobs' or 'parts', are run in R parts at split depth E. These options change only how the work is cut, never what the theorem concludes. Run one with: python3 verification/checkers/run_check.py paper CODE --out DIR",
+  "code1": {"input": "codes/bench5/code1.json", "checks": [
+    {"checker": "check01", "sector": "X", "W": 30},
+    {"checker": "check01", "sector": "Z", "W": 30}]},
+  "code2": {"input": "codes/bench5/code2.json", "checks": [
+    {"checker": "check01", "sector": "X", "W": 30},
+    {"checker": "check01", "sector": "Z", "W": 30}]},
+  "code3": {"certificate": "QEDVerify.Cert03 (verification/lean/QEDVerify/Cert03.lean): code3_dZ_ge, code3_dX_ge, code3_attained", "checks": []},
+  "code4": {"certificate": "QEDVerify.Cert04 (verification/lean/QEDVerify/Cert04.lean): code4_dZ_ge, code4_dX_ge, code4_attained", "checks": []},
+  "code5": {"certificate": "QEDVerify.Cert03 (verification/lean/QEDVerify/Cert03.lean): code5_dZ_ge, code5_dX_ge, code5_attained", "checks": []},
+  "code6": {"input": "codes/open/code6.json", "checks": [
+    {"checker": "check06", "sector": "Z", "W": 40, "D": 3, "budget": 0, "split": [8, 1024], "parts_jobs": [3985, 4045, 4105, 4165, 4225]},
+    {"checker": "check06", "sector": "X", "W": 40, "D": 3, "budget": 0, "split": [8, 1024], "parts_jobs": [48, 1473, 2706, 3660, 4338]}]},
+  "code7": {"input": "codes/open/code7.json", "checks": [
+    {"checker": "check07", "sector": "Z", "W": 30, "D": 3, "budget": 0,
+     "parts": [[414, 4, 16], [646, 4, 16], [1537, 4, 16], [1957, 4, 16], [2165, 4, 16], [3609, 4, 16], [6454, 4, 16], [6610, 4, 16], [7372, 4, 16], [7951, 4, 16], [8208, 4, 16], [8869, 4, 16], [9835, 4, 16], [12207, 4, 16], [12467, 4, 16], [12647, 4, 16], [13355, 4, 16], [14924, 4, 16], [15604, 4, 16], [18160, 4, 16], [18679, 4, 16], [19755, 4, 16], [24573, 4, 16], [29025, 4, 16], [29493, 4, 16], [31169, 4, 16], [33886, 4, 16], [33887, 4, 16], [34631, 4, 16], [36423, 4, 16], [37263, 4, 16], [37941, 4, 16], [38129, 4, 16], [38317, 4, 16], [39252, 4, 16], [39438, 4, 16], [39600, 4, 16], [41752, 4, 16], [42407, 4, 16], [43389, 4, 16], [44385, 4, 16], [44839, 4, 16], [45007, 4, 16], [45152, 4, 16], [45846, 4, 16], [51233, 4, 16], [53712, 4, 16], [54326, 4, 16], [54972, 4, 16], [56288, 4, 16], [59866, 4, 16], [60905, 4, 16], [63880, 4, 16], [64819, 4, 16], [65518, 4, 16], [65566, 4, 16], [66392, 4, 16], [67017, 4, 16], [67209, 4, 16], [67968, 4, 16]],
+     "exchange": "verification/checkers/inputs/code7_exchange.txt",
+     "note": "sector X follows from the sector-Z run by check07_distance_exchange (checkExchange on the permutation); with even weight, d >= 32"}]},
+  "code8": {"input": "codes/open/code8.json", "checks": [
+    {"checker": "check08v2", "sector": "Z", "W": 34},
+    {"checker": "check08v2", "sector": "X", "W": 34}]},
+  "code9": {"input": "codes/open/code9.json", "checks": [
+    {"checker": "check08", "sector": "Z", "W": 25},
+    {"checker": "check08", "sector": "X", "W": 25}]},
+  "code10": {"input": "codes/open/code10.json", "checks": [
+    {"checker": "check06", "sector": "Z", "W": 30, "D": 2, "budget": 0},
+    {"checker": "check06", "sector": "X", "W": 30, "D": 2, "budget": 0}]},
+  "code11": {"input": "codes/open/code11.json", "checks": [
+    {"checker": "check11", "sector": "Z", "W": 20, "note": "level 2 (W' = 20); sector X follows by check11_exchange; every qubit lies in an odd number of checks of each type, so even_wt_of_odd_degrees (Code11.lean, a separate lemma) gives d >= 22"}]},
+  "code12": {"input": "codes/open/code12.json", "checks": [
+    {"checker": "check11", "sector": "Z", "W": 18, "note": "level 2 (W' = 18); sector X follows by check11_exchange"}]},
+  "code13": {"input": "codes/open/code13.json", "checks": [
+    {"checker": "check11", "sector": "Z", "W": 24, "note": "sector X follows by check11_exchange"}]},
+  "code14": {"input": "codes/open/code14.json", "checks": [
+    {"checker": "check06", "sector": "Z", "W": 32, "D": 3, "budget": 5000000, "split": [8, 1024]},
+    {"checker": "check06", "sector": "X", "W": 32, "D": 3, "budget": 5000000, "split": [8, 1024]}]},
+  "code15": {"input": "codes/open/code15.json", "checks": [
+    {"checker": "check06", "sector": "Z", "W": 34, "D": 3, "budget": 5000000, "split": [8, 1024]},
+    {"checker": "check06", "sector": "X", "W": 34, "D": 3, "budget": 5000000, "split": [8, 1024]}]},
+  "code16": {"input": "codes/open/code16.json", "checks": [
+    {"checker": "check06", "sector": "Z", "W": 30, "D": 3, "budget": 20000000, "split": [8, 1024]},
+    {"checker": "check06", "sector": "X", "W": 30, "D": 3, "budget": 5000000, "split": [8, 1024]}]},
+  "code17": {"input": "codes/open/code17.json", "checks": [
+    {"checker": "check06v2", "sector": "Z", "W": 30, "D": 2, "budget": 5000000, "split": [8, 1024]},
+    {"checker": "check06v2", "sector": "X", "W": 30, "D": 2, "budget": 5000000, "split": [8, 1024]}]},
+  "code18": {"input": "codes/open/code18.json", "checks": [
+    {"checker": "check06v2", "sector": "Z", "W": 34, "D": 2, "budget": 5000000, "split": [8, 1024]},
+    {"checker": "check06v2", "sector": "X", "W": 34, "D": 2, "budget": 5000000, "split": [8, 1024]}]},
+  "code19": {"input": "codes/open/code19.json", "checks": [
+    {"checker": "check06v2", "sector": "Z", "W": 34, "D": 2, "budget": 5000000, "split": [8, 1024]},
+    {"checker": "check06v2", "sector": "X", "W": 34, "D": 2, "budget": 5000000, "split": [8, 1024]}]},
+  "code20": {"input": "codes/open/code20.json", "checks": [
+    {"checker": "check06v2", "sector": "Z", "W": 38, "D": 2, "budget": 0, "split": [8, 1024], "parts_jobs": [55, 1198]},
+    {"checker": "check06v2", "sector": "X", "W": 38, "D": 2, "budget": 0, "split": [8, 1024], "parts_jobs": [100, 1124]}]},
+  "code21": {"input": "codes/open/code21.json", "checks": [
+    {"checker": "check21", "sector": "Z", "W": 24, "note": "level 2 (W' = 24); the primary rows partition the qubits (tested by checkInput), so even_wt_of_ones_check (Cuts.lean, a separate lemma) gives d >= 26"},
+    {"checker": "check21", "sector": "X", "W": 24, "note": "level 2 (W' = 24); even weight as in sector Z, d >= 26"}]},
+  "code22": {"input": "codes/open/code22.json", "checks": [
+    {"checker": "check06", "sector": "Z", "W": 36, "D": 1, "budget": 0, "note": "level 2 (W' = 36); machine-checked d >= 38"},
+    {"checker": "check06", "sector": "X", "W": 36, "D": 1, "budget": 0, "note": "level 2 (W' = 36); machine-checked d >= 38"}]},
+  "code23": {"input": "codes/open/code23.json", "checks": [
+    {"checker": "check23", "sector": "Z", "W": 19},
+    {"checker": "check23", "sector": "X", "W": 19}]},
+  "code24": {"input": "verification/lean/data/code24r.json", "checks": [
+    {"checker": "check24", "sector": "Z", "W": 22, "D": 1, "budget": 0,
+     "relabel": {"original": "codes/open/code24.json", "pi": "verification/lean/data/code24r_pi.txt"}},
+    {"checker": "check24", "sector": "X", "W": 22, "D": 1, "budget": 0,
+     "relabel": {"original": "codes/open/code24.json", "pi": "verification/lean/data/code24r_pi.txt"}}]},
+  "code25": {"input": "codes/open/code25.json", "checks": [
+    {"checker": "check07g", "sector": "Z", "W": 18, "D": 3, "budget": 0},
+    {"checker": "check07g", "sector": "X", "W": 18, "D": 3, "budget": 0}]},
+  "code26": {"input": "codes/open/code26.json", "checks": [
+    {"checker": "check06v2", "sector": "Z", "W": 22, "D": 2, "budget": 20000000, "split": [8, 1024]},
+    {"checker": "check06v2", "sector": "X", "W": 22, "D": 2, "budget": 20000000, "split": [8, 1024]}]},
+  "code27": {"input": "codes/open/code27.json", "checks": [
+    {"checker": "check06v2", "sector": "Z", "W": 26, "D": 2, "budget": 20000000, "split": [8, 1024]},
+    {"checker": "check06v2", "sector": "X", "W": 26, "D": 2, "budget": 20000000, "split": [8, 1024]}]},
+  "code28": {"input": "codes/open/code28.json", "checks": [
+    {"checker": "check06v2", "sector": "Z", "W": 28, "D": 2, "budget": 20000000, "split": [8, 1024]},
+    {"checker": "check06v2", "sector": "X", "W": 28, "D": 2, "budget": 20000000, "split": [8, 1024]}]},
+  "code29": {"input": "codes/open/code29.json", "checks": [
+    {"checker": "check29", "sector": "Z", "W": 29},
+    {"checker": "check29", "sector": "X", "W": 29}]},
+  "code30": {"input": "codes/open/code30.json", "checks": [
+    {"checker": "check29", "sector": "Z", "W": 23},
+    {"checker": "check29", "sector": "X", "W": 23}]}
+}

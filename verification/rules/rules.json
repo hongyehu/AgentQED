@@ -1,0 +1,2623 @@
+{
+ "about": "Pruning lemmas used by the agent's search programs for code1-code30 and afterwards proved in Lean 4 (files verification/lean/QEDVerify/<file>). `statement` is the simplest form that covers the uses; `needs` are facts about the input that a program must test; `lean` names the theorems and their files; `found_when_formalized` paraphrases what the proving corrected or sharpened; `not_formalized` says what no theorem covers; `rule_ids` are the labels of the individual rules of the agent's programs (as numbered in the independent review) that the lemma covers; `codes` are the codes whose program uses the lemma and `programs` the corresponding folders of the agent's memory. A lemma is proved as a statement: an implementation of it is not thereby verified. RULES.md is the same catalogue as text.",
+ "sources": [
+  "paper appendix 'Catalogue of the agent's pruning lemmas'",
+  "independent per-rule reviews of the agent's final programs",
+  "verification/lean/QEDVerify/*.lean"
+ ],
+ "groups": {
+  "input": "Facts about the input (tested, not proved)",
+  "target": "Choosing the target: normal forms",
+  "complete": "Completeness of the enumeration",
+  "bound": "Lower bounds on the qubits still needed",
+  "reformulate": "Reformulations: enumerating special objects",
+  "cover": "Covers and linear algebra"
+ },
+ "lemmas": [
+  {
+   "id": "P1",
+   "name": "Input facts",
+   "group": "input",
+   "brief": "every rule assumes facts about the matrices (hx·hzᵀ = 0, no repeated qubit in a row, the claimed structure): test them on the file",
+   "statement": "The rules below assume facts about the check matrices: hx·hzᵀ = 0 over GF(2); no row lists a qubit twice and every entry is in range; and, per rule, structural facts (row and column weights, a class of checks partitions the qubits, a permutation is a symmetry or exchanges the sectors, the matrices have a product, lift or torus form). These are not theorems. They are tested on each input file.",
+   "needs": [],
+   "use": "Put the tests in the program that certify.sh runs, at start-up, on whatever file it is given, and make a failed test either switch the rule off or stop with an error. certify.sh is also run on control files in which stabilizer rows are missing, so a fact that held on code.json can fail there. Test set equality of rows where a rule needs it (a permutation maps the row set of hx onto itself), not only inclusion.",
+   "status": "tested on each file, not proved",
+   "lean": [
+    {
+     "theorem": "squareFree_of_union_card",
+     "file": "Code06.lean",
+     "proves": "The square-free test of prep_cert.py is sound: rows of weight ω, column degree c, and the rows through every qubit covering 1 + c(ω−1) qubits imply that no two qubits share two rows (H3)."
+    },
+    {
+     "theorem": "rowsOnto_of_into",
+     "file": "Code08.lean",
+     "proves": "For a finite row list, a translation that maps stabilizer rows into stabilizer rows maps them onto them, so the one-sided test of prepare.py (H4) suffices."
+    },
+    {
+     "theorem": "rows_eq_of_subset_of_card",
+     "file": "Code11.lean",
+     "proves": "Inclusion of the transposed row set plus equal row counts gives equality of row sets (what the one-sided (H8) exchange test is missing)."
+    },
+    {
+     "theorem": "lifted_product_comm",
+     "file": "Code11.lean",
+     "proves": "hx·hzᵀ = 0 holds for any lifted-product presentation (arbitrary offset sets, any abelian group of positions), discharging (H5) for code11–13 from the presentation."
+    },
+    {
+     "theorem": "affine_commute",
+     "file": "Code24.lean",
+     "proves": "Algebraic part of the code24 symmetry test H4: (a−1)·o_jb = (a_jb−1)·o makes the affine maps commute."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "Facts about the input that rules need and no program tested: hx·hzᵀ = 0 (stabilizer-majority rules on code1, code2, code6, code8, code9, code10) and, for code8, that transposing both fibre arrays exchanges the X and Z row sets (the X sector was never searched at weight 34). Both now checked on the input files by the independent input-fact test (verification/checkers/)."
+    },
+    {
+     "text": "hx·hzᵀ = 0, rows without repeats and in range: confirmed for all thirty input files by the independent input-fact test (verification/checkers/)."
+    },
+    {
+     "text": "C6-R1: H5 (commutation) is not checked by the pipeline; in Lean it is a hypothesis. Only the direction used for soundness is proved: the test of prep_cert.py:39 implies H3 (given H1, H2)."
+    },
+    {
+     "text": "(H8) for code11/code12: only the inclusion is asserted by the decisive commands; rows_eq_of_subset_of_card shows what is missing (a row count). (H9), the selector bank of code12 has dimension D = 31, is checked by no program. (H7) is not checked for code12."
+    },
+    {
+     "text": "C23-R1: H7, H8, H9 are not asserted by the program (reviewer's finding)."
+    },
+    {
+     "text": "C24-R12 provenance: the binary of the decisive run had gmin = 4 hard-coded and did not run the hexagon test; H9 for the two inputs rests on the archived source and on scripts."
+    },
+    {
+     "text": "C7: S7 (G ⊆ ker H) is not checked by prep_cert.py or the C++; the tie-break half being τ-invariant is not checked by the C++ (true because m divides n/2); step 56 being a unit mod 127 is not asserted."
+    },
+    {
+     "text": "C1-R8: the runtime check covers one shift, the proof uses all its multiples (prep.py:50–51 tests σ^step only; shiftPerm_isAut_mul derives the multiples)."
+    }
+   ],
+   "not_formalized": "By design these facts are not proved but tested on each input file: by the agent's own scripts (prep.py, prep_cert.py, prepare.py, product.py, torus.py, ...) and independently for all thirty files by the input-fact test in verification/checkers/. In Lean they appear as hypotheses (e.g. the field S_le_K of Sector, IsProductModel / IsToricModel, MapsRows); the verified checkers re-test them with checkInput. The theorems listed only justify individual input tests.",
+   "rule_ids": [
+    "C1-R1",
+    "C6-R1",
+    "C10-R1",
+    "C22-R1",
+    "C24-R1",
+    "C21-R1",
+    "C21-R5",
+    "C25-R1",
+    "C23-R1",
+    "C29-R1",
+    "C30-R1"
+   ],
+   "codes": [
+    "code1",
+    "code2",
+    "code3",
+    "code4",
+    "code5",
+    "code6",
+    "code7",
+    "code8",
+    "code9",
+    "code10",
+    "code11",
+    "code12",
+    "code13",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code21",
+    "code22",
+    "code23",
+    "code24",
+    "code25",
+    "code26",
+    "code27",
+    "code28",
+    "code29",
+    "code30"
+   ],
+   "programs": [
+    "memory/entries/0002_code1/tools/",
+    "memory/entries/0003_code2/tools/",
+    "memory/entries/0004_code3/tools/",
+    "memory/entries/0005_code4/tools/",
+    "memory/entries/0006_code5/tools/",
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0014_code10/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0025_code21/tools/",
+    "memory/entries/0026_code22/tools/",
+    "memory/entries/0028_code23/tools/",
+    "memory/entries/0029_code24/tools/",
+    "memory/entries/0030_code25/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/",
+    "memory/entries/0034_code29/tools/",
+    "memory/entries/0035_code30/tools/"
+   ]
+  },
+  {
+   "id": "P2",
+   "name": "Closed subsets",
+   "group": "target",
+   "brief": "a minimum-weight logical contains no proper nonempty zero-syndrome subset, so a node with zero syndrome is a leaf",
+   "statement": "A logical operator of minimum weight contains no proper nonempty subset with zero syndrome. So a search node whose selected set S has zero syndrome is a leaf: either S is a logical operator (decide with the row-space test) or no minimum-weight logical lies below it.",
+   "needs": [
+    "the object searched for is a logical operator of minimum weight (the target), not any logical of weight <= W"
+   ],
+   "use": "Stop extending as soon as the syndrome vanishes. Do not combine with a rule that needs a different target unless one target satisfies both (see the symmetry normal form).",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "IsMinLogical.eq_zero_or_eq_of_supp_subset",
+     "file": "Minimality.lean",
+     "proves": "A zero-syndrome vector whose support lies inside a minimum-weight logical is either 0 or the logical itself (no proper nonempty closed subset)."
+    },
+    {
+     "theorem": "oddPos_nonempty_of_proper",
+     "file": "Code01.lean",
+     "proves": "code1/2: a nonempty proper partial support T of the target has an odd position (uses the closed-subset lemma, with T ≠ ∅ as hypothesis)."
+    },
+    {
+     "theorem": "no_private_piece",
+     "file": "Code25.lean",
+     "proves": "code23: no minimal piece of the cheap projection lies entirely in a private layer, by the closed-subset lemma."
+    },
+    {
+     "theorem": "search_complete",
+     "file": "Code03.lean",
+     "proves": "generic.py: the model search that stops at zero syndrome is complete (assumes stabilizers have zero syndrome)."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "G-R5 is about a model and carries one extra hypothesis. search_complete assumes S ≤ kerOf H (stabilizers have zero syndrome, i.e. hx·hzᵀ = 0), because the shared closed-subset lemma is stated for a Sector, which bundles that inclusion. The reviewer's proof of G-R2 does not use it and generic.py does not check it."
+    },
+    {
+     "text": "R16, first claim, needs T ≠ ∅: 'If O(T) = ∅ then T ∈ K and T = S by R6' uses R6, which requires a nonempty T; oddPos_nonempty_of_proper has it as a hypothesis."
+    }
+   ],
+   "not_formalized": "Nothing beyond the program's test that the syndrome is zero (part of the search loops).",
+   "rule_ids": [
+    "C1-R6",
+    "C6-R7",
+    "C10-R6",
+    "C7-R6",
+    "G-R2",
+    "C22-R7",
+    "C24-R6",
+    "C23-R9",
+    "C23-R12"
+   ],
+   "codes": [
+    "code1",
+    "code2",
+    "code6",
+    "code7",
+    "code8",
+    "code9",
+    "code10",
+    "code11",
+    "code12",
+    "code13",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code22",
+    "code23",
+    "code24",
+    "code26",
+    "code27",
+    "code28"
+   ],
+   "programs": [
+    "memory/entries/0002_code1/tools/",
+    "memory/entries/0003_code2/tools/",
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0014_code10/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0026_code22/tools/",
+    "memory/entries/0028_code23/tools/",
+    "memory/entries/0029_code24/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/"
+   ]
+  },
+  {
+   "id": "P3",
+   "name": "Stabilizer majority",
+   "group": "target",
+   "brief": "a minimum-weight logical meets every stabilizer s in at most wt(s)/2 qubits; ties are decided by a secondary order",
+   "statement": "A minimum-weight logical v meets every stabilizer s (every sum of rows of the same-sector stabilizer matrix, in particular every generator row) in at most wt(s)/2 qubits; otherwise v + s is a lighter logical of the same class. If ties are broken by a secondary order (the weight on a fixed subset H, or lexicographic order), a target that meets s in exactly wt(s)/2 qubits also satisfies |v ∩ s ∩ H| <= |s ∩ H|/2. Monotone form: a node is discarded as soon as S together with the next qubit violates the inequality for some generator.",
+   "needs": [
+    "hx·hzᵀ = 0 (so that v + s still has zero syndrome); no earlier program tested this",
+    "for the tie rule: the subset H used for tie-breaking is preserved by every symmetry used in the normal form"
+   ],
+   "use": "Keep a counter per generator and discard on overflow. For Z-type logicals the stabilizers are the rows of hz; for X-type, the rows of hx.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "IsMinLogical.two_mul_inter_le",
+     "file": "Minimality.lean",
+     "proves": "A minimum-weight logical v meets every stabilizer s in at most wt(s)/2 qubits: 2|v ∩ s| ≤ wt(s)."
+    },
+    {
+     "theorem": "IsCostMin.block_tie",
+     "file": "Minimality.lean",
+     "proves": "Tie rule: a (weight, weight on B) lexicographic minimum meeting s in exactly half also meets s ∩ B in at most half."
+    },
+    {
+     "theorem": "monotone_majority",
+     "file": "Code06.lean",
+     "proves": "Monotone form: if a partial support plus the next qubit already violates the majority/tie inequality for a generator, no target extends it."
+    },
+    {
+     "theorem": "eq_zero_of_forbidden",
+     "file": "Code06.lean",
+     "proves": "The forbidden-pattern test of the programs (blockRule tables, any stabilizer weight) never fires on the target."
+    },
+    {
+     "theorem": "packed_majority",
+     "file": "Code08.lean",
+     "proves": "The packed comparison 2·overlap ≤ threshold of slices.cpp implements the majority and tie rule (needs at most 32 U qubits per generator)."
+    },
+    {
+     "theorem": "pair_rule",
+     "file": "Code22.lean",
+     "proves": "Pair rule for two overlapping generators a, b: 2u ≤ |a| + |b| − 2, with the tie case."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "hx·hzᵀ = 0 (stabilizer-majority rules on code1, code2, code6, code8, code9, code10) was a fact about the input that rules need and no program tested; now checked by the independent input-fact test (verification/checkers/)."
+    },
+    {
+     "text": "C1-R7: Hypothesis hx·hzᵀ = 0 is the field S_le_K of Sector; on the input it is not checked by prep.py/fast.cpp (only by kit info)."
+    },
+    {
+     "text": "C8-R4, L4: (H6) can be relaxed from 31 to 32 U qubits per generator (packed_le). (H6) is not asserted by the program."
+    },
+    {
+     "text": "C7-R5 (b) proved for a stabilizer of any weight (2|T| > wt g, or = wt g with more than half of g ∩ B); S7 and 'first half is τ-invariant' are hypotheses that the C++ does not check."
+    },
+    {
+     "text": "C22-R16 stated for generator rows of any weight: 2u ≤ |a| + |b| − 2, and the tie case; for weight 6 this is u ≤ 5 and the tie at u = 5."
+    }
+   ],
+   "not_formalized": "That the programs' tables and counters (blockRule, change, ban in cycles.cpp; search.cpp tables; ban counters under add/undo) implement the test is an implementation detail, not formalized.",
+   "rule_ids": [
+    "C1-R7",
+    "C6-R6",
+    "C10-R5",
+    "C7-R5",
+    "C8-R4",
+    "C9-R4",
+    "C11-R5",
+    "C12-R4",
+    "C13-R4",
+    "C22-R6",
+    "C22-R16",
+    "C23-R8",
+    "C24-R5"
+   ],
+   "codes": [
+    "code1",
+    "code2",
+    "code6",
+    "code7",
+    "code8",
+    "code9",
+    "code10",
+    "code11",
+    "code12",
+    "code13",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code22",
+    "code23",
+    "code24",
+    "code26",
+    "code27",
+    "code28"
+   ],
+   "programs": [
+    "memory/entries/0002_code1/tools/",
+    "memory/entries/0003_code2/tools/",
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0014_code10/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0026_code22/tools/",
+    "memory/entries/0028_code23/tools/",
+    "memory/entries/0029_code24/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/"
+   ]
+  },
+  {
+   "id": "P4",
+   "name": "Even weight",
+   "group": "target",
+   "brief": "if a class of X-checks partitions the qubits (or all column degrees are odd), every Z-logical has even weight: cutoff W even gives d >= W + 2",
+   "statement": "If the all-ones vector is a sum of X-checks, every Z-type operator with zero syndrome has even weight, and excluding every weight <= W for even W proves d_Z >= W + 2. The all-ones vector is such a sum when a class of X-checks partitions the qubits, or when every qubit lies in an odd number of X-checks (then it is the sum of all of them). Variants: every undetectable set is a union of even cycles; all words of a slice have a common parity.",
+   "needs": [
+    "a class of X-checks partitions the qubits, or every qubit has odd column degree in hx: test on the file",
+    "the same on the other side for X-type logicals"
+   ],
+   "use": "Use it to skip odd weights and to gain one step at the end. It fails on a control file from which a row of the covering class was deleted, so test it on the file given.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "even_wt_of_ones_check",
+     "file": "Cuts.lean",
+     "proves": "If the all-ones vector is a check (sum of rows), every zero-syndrome vector has even weight."
+    },
+    {
+     "theorem": "Sector.Excluded.succ_of_even",
+     "file": "Cuts.lean",
+     "proves": "With even weight, excluding all logicals of weight ≤ W for even W excludes weight W + 1, so d ≥ W + 2."
+    },
+    {
+     "theorem": "isCheck_ones_of_partition",
+     "file": "Code06.lean",
+     "proves": "If a class of checks partitions the qubits, the all-ones vector is a check."
+    },
+    {
+     "theorem": "isCheck_ones_of_odd_cover",
+     "file": "Code06.lean",
+     "proves": "If every qubit lies in an odd number of checks, the sum of all checks is the all-ones vector."
+    },
+    {
+     "theorem": "even_card_inter_of_degree_parity",
+     "file": "Code11.lean",
+     "proves": "A zero-syndrome word has an even number of qubits on the set of odd-degree qubits (code11 even weight and code12/13 fibre parity)."
+    },
+    {
+     "theorem": "common_parity",
+     "file": "Code08.lean",
+     "proves": "code9/11 variant: all slice weights of a zero-syndrome word have a common parity."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C9-R14: 'A mixed word has weight ≥ 4' needs at least four slices in the odd case, where all slices are active (mixed_weight_ge_four). The common parity itself needs at least one U-slice and one V-slice. Both hold for code9 (nine slices); the catalogue leaves them implicit."
+    },
+    {
+     "text": "C11-R4 / N9 proved in a stronger form that is also C12-R13 / N17: a zero-syndrome word has an even number of qubits on the set of odd-degree qubits; distinctness of the rows is not needed."
+    },
+    {
+     "text": "code25 has no covering class, but its column degree is odd, so the sum of all checks is the all-ones vector; the verified checker check07g replaces the input test coverOK by coverOK || oddDegOK."
+    },
+    {
+     "text": "C7-R18 checks the covering class at runtime in prep_cert.py:41–42."
+    }
+   ],
+   "not_formalized": null,
+   "rule_ids": [
+    "C1-R4",
+    "C6-R2",
+    "C10-R2",
+    "C7-R18",
+    "C5-R14",
+    "C9-R14",
+    "C11-R4",
+    "C11-R6",
+    "C11-R20",
+    "C12-R13",
+    "C13-R13",
+    "C21-R2",
+    "C22-R2",
+    "C24-R2",
+    "C25-R2"
+   ],
+   "codes": [
+    "code1",
+    "code2",
+    "code3",
+    "code5",
+    "code6",
+    "code7",
+    "code8",
+    "code9",
+    "code10",
+    "code11",
+    "code12",
+    "code13",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code21",
+    "code22",
+    "code24",
+    "code25",
+    "code26",
+    "code27",
+    "code28"
+   ],
+   "programs": [
+    "memory/entries/0002_code1/tools/",
+    "memory/entries/0003_code2/tools/",
+    "memory/entries/0004_code3/tools/",
+    "memory/entries/0006_code5/tools/",
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0014_code10/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0025_code21/tools/",
+    "memory/entries/0026_code22/tools/",
+    "memory/entries/0029_code24/tools/",
+    "memory/entries/0030_code25/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/"
+   ]
+  },
+  {
+   "id": "P5",
+   "name": "Symmetry normal form",
+   "group": "target",
+   "brief": "a group of qubit permutations preserving both row sets lets the search fix one root per orbit",
+   "statement": "If a group G of qubit permutations maps the row space of hx onto itself and the row space of hz onto itself, the image of a minimum-weight logical is one. So the target can be moved by an element of G such that a chosen feature of it (its least qubit, its least slice, its shortest polygon, its root pattern) is the least representative of its orbit, and the search enumerates one root per orbit.",
+   "needs": [
+    "each generator of G maps the set of rows of hx onto itself and the set of rows of hz onto itself: test set equality on the file",
+    "G is nonempty and closed under composition (a group), and each symmetry acts on the rows through a permutation of the row indices",
+    "if a secondary cost is used for tie-breaking, G preserves it"
+   ],
+   "use": "One target must satisfy all the normal-form choices at once (closed subsets, majority with its tie-break, symmetry, shortest root). That composition is proved for the short-polygon search, with the hypotheses listed here; for a new combination, argue it: choose the target as the least element of one total order that every rule respects.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "exists_lexMin_normalized",
+     "file": "Symmetry.lean",
+     "proves": "Some lexicographic (weight, secondary cost) minimum logical satisfies a normal form reachable by symmetries."
+    },
+    {
+     "theorem": "IsCostMin.permute",
+     "file": "Symmetry.lean",
+     "proves": "The image of a cost-minimal logical under a cost-preserving automorphism is cost-minimal."
+    },
+    {
+     "theorem": "exists_lexMin_rooted",
+     "file": "Code06.lean",
+     "proves": "Composition for the polygon codes: one logical that is at once a lexicographic minimum and contains an enumerated root polygon of size k(L) (nonempty symmetry set acting through a row permutation)."
+    },
+    {
+     "theorem": "isAut_of_mapsRows",
+     "file": "Code06.lean",
+     "proves": "A qubit permutation mapping check rows and stabilizer rows to rows is an automorphism of the sector."
+    },
+    {
+     "theorem": "exists_lexMin_translate_normal'",
+     "file": "Code08.lean",
+     "proves": "code8/9/11–13: translation normalisation of the root slice composed with the least-U-weight minimum (root slice a function of slice weights)."
+    },
+    {
+     "theorem": "exists_shift_anchored",
+     "file": "Code01.lean",
+     "proves": "code1/2: a given minimum logical has a fibre-shift image with its least position anchored (per-operator form)."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "code6/code10 composition of the normal-form choices: two hypotheses were missing from the written argument (a nonempty symmetry set, and symmetries acting through a permutation of the rows); both follow from facts the programs check."
+    },
+    {
+     "text": "Composition of the normal forms, code6/code10 (exists_lexMin_rooted): the symmetry set must be nonempty (the case 'weight above W' needs some element of G), and every symmetry must act on the rows through a permutation of the row indices (PermutesRows); the second follows from the set equality tested by the scripts under H1 and H3 (rows_injective_of_squareFree, permutesRows_of_mapsRows)."
+    },
+    {
+     "text": "The composition of the WLOG choices for code1/code2 needed a per-operator form of the shift: the shared Sector.exists_lexMin_normalized returns some least-cost logical in normal form, not a shift of the operator one started with; exists_shift_anchored and exists_shift_anchored_decomposition are stated for a given minimum logical."
+    },
+    {
+     "text": "C8-R7 with C8-R4: the composition (exists_lexMin_translate_normal') needs the root slice to be a function of the slice weights alone (argument rootOf)."
+    },
+    {
+     "text": "C7-R4 (a) needs the set of translations closed under composition."
+    }
+   ],
+   "not_formalized": "The canonical-form routines and root enumerations of the C++ (canonical in cycles.cpp, canonical() in search.cpp, polygons/makeSeeds, the BFS distance tables) are proved only for a Lean model (Reach/Emitted); that the code behaves like the model, that canonical returns a translate, and that the tables bound distances are hypotheses (hdist, hcanon, hRoots). C23-R10 normalisation by least residue and the code25 relabelling of the row order are not formalized. The verified checkers re-prove the enumeration for their own code (e.g. exists_autG_trQ in Check06v2Torus.lean for torus translations).",
+   "rule_ids": [
+    "C1-R8",
+    "C1-R10",
+    "C1-R14",
+    "C6-R5",
+    "C6-R12",
+    "C10-R4",
+    "C10-R11",
+    "C7-R3",
+    "C7-R4",
+    "C7-R5",
+    "C8-R2",
+    "C8-R7",
+    "C8-R8",
+    "C9-R2",
+    "C9-R7",
+    "C9-R8",
+    "C11-R2",
+    "C11-R11",
+    "C12-R2",
+    "C12-R7",
+    "C13-R2",
+    "C13-R7",
+    "C21-R4",
+    "C22-R4",
+    "C22-R5",
+    "C22-R12",
+    "C23-R10",
+    "C24-R4",
+    "C24-R13",
+    "G-R1"
+   ],
+   "codes": [
+    "code1",
+    "code2",
+    "code6",
+    "code7",
+    "code8",
+    "code9",
+    "code10",
+    "code11",
+    "code12",
+    "code13",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code21",
+    "code22",
+    "code23",
+    "code24",
+    "code26",
+    "code27",
+    "code28"
+   ],
+   "programs": [
+    "memory/entries/0002_code1/tools/",
+    "memory/entries/0003_code2/tools/",
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0014_code10/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0025_code21/tools/",
+    "memory/entries/0026_code22/tools/",
+    "memory/entries/0028_code23/tools/",
+    "memory/entries/0029_code24/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/"
+   ]
+  },
+  {
+   "id": "P6",
+   "name": "Sector exchange",
+   "group": "target",
+   "brief": "a permutation that swaps the row spaces of hx and hz gives d_X = d_Z: search one sector",
+   "statement": "If a qubit permutation π maps the row space of hx onto that of hz and that of hz onto that of hx, then d_X = d_Z and only one sector needs to be searched. For lifted and bicycle codes π is a transposition of the fibre arrays; for products and tori a relabelling of cells.",
+   "needs": [
+    "π maps the row set of hx onto the row set of hz and the row set of hz onto the row set of hx: test both set equalities on the file (inclusion alone is not enough without a row count)",
+    "hx·hzᵀ = 0"
+   ],
+   "use": "State the exchange in answer.json's method. It does not survive on control files (rows are deleted from one side), so certify.sh must search the sector it is asked for.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "Excluded.of_exchange",
+     "file": "Symmetry.lean",
+     "proves": "If a qubit permutation carries the sector (H_X, H_Z) onto (H_Z, H_X), an exclusion in one sector holds in the other."
+    },
+    {
+     "theorem": "excluded_of_row_exchange",
+     "file": "Code06.lean",
+     "proves": "Row-set form: a permutation exchanging the two row sets (as tested by record.py and code7’s validate.py) gives the hypotheses of Excluded.of_exchange."
+    },
+    {
+     "theorem": "excluded_exchange",
+     "file": "Code08.lean",
+     "proves": "code8/11/12: transposition of the fibre arrays exchanges the sectors, so d_X = d_Z (needs hz·hxᵀ = 0 and the two row-set equalities)."
+    },
+    {
+     "theorem": "excluded_transport",
+     "file": "Code08.lean",
+     "proves": "code9/13: the X sector as a relabelled copy, exclusions transported."
+    },
+    {
+     "theorem": "bound_of_relabelled",
+     "file": "Code03.lean",
+     "proves": "code3/5 (and copy in Code04): a bound on a relabelled code along a bijection between qubit types gives the bound on the original."
+    },
+    {
+     "theorem": "check07_distance_exchange",
+     "file": "Check07Sound.lean",
+     "proves": "Verified checker for code7: the Z-sector run plus the verified exchange test gives the X-sector bound."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "For code8, that transposing both fibre arrays exchanges the X and Z row sets was never tested by a program (the X sector was never searched at weight 34); now checked on the input files."
+    },
+    {
+     "text": "C8-R3: To state the X sector at all one needs hz·hxᵀ = 0, the transpose of (H5). It is a hypothesis of excluded_exchange. Its hypothesis (the two row-set equalities) is a fact about the input that the decisive command does not check."
+    },
+    {
+     "text": "(H8): only the inclusion is asserted by the decisive commands; rows_eq_of_subset_of_card shows what is missing (a row count)."
+    },
+    {
+     "text": "C7-R19 stated with set equality of the row sets in both directions, as the script checks it."
+    },
+    {
+     "text": "code6: the solver searched the X sector only to weight 32; its d_X ≥ 42 rests on the sector exchange (the verified checker later ran X at 40 directly)."
+    }
+   ],
+   "not_formalized": "The scripts test the concrete permutation at runtime (record.py and, for code7, validate.py:10–12). Lean proves the code4 duality and the code3/5 transpose relabelling (toric_lower_bound_X, tauN_val).",
+   "rule_ids": [
+    "C6-R4",
+    "C7-R19",
+    "C8-R3",
+    "C9-R3",
+    "C11-R3",
+    "C12-R3",
+    "C13-R3",
+    "C21-R3",
+    "C3-R3",
+    "C5-R3",
+    "C4-R3"
+   ],
+   "codes": [
+    "code3",
+    "code4",
+    "code5",
+    "code6",
+    "code7",
+    "code8",
+    "code9",
+    "code11",
+    "code12",
+    "code13",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code21",
+    "code26",
+    "code27",
+    "code28"
+   ],
+   "programs": [
+    "memory/entries/0004_code3/tools/",
+    "memory/entries/0005_code4/tools/",
+    "memory/entries/0006_code5/tools/",
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0025_code21/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/"
+   ]
+  },
+  {
+   "id": "P7",
+   "name": "Growth along an odd check",
+   "group": "complete",
+   "brief": "branch on the available qubits of one odd check, banning the earlier ones: every target is reached, none twice",
+   "statement": "Let S be the selected qubits, B the banned ones and A the rest. A check is odd if it meets S in an odd number of qubits. Every zero-syndrome set that contains S and avoids B contains an available qubit of every odd check. Branching on the available qubits q_1..q_t of one odd check, the j-th child selecting q_j and banning q_1..q_{j-1}, reaches every such set.",
+   "needs": [],
+   "use": "This is the generic enumeration; choose the odd check with the fewest available qubits. An odd check with no available qubit kills the node.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "exists_new_qubit_of_odd_check",
+     "file": "Cuts.lean",
+     "proves": "If a check is odd on the partial support S ⊆ supp v and v has zero syndrome, then v contains another qubit of that check outside S."
+    },
+    {
+     "theorem": "exists_first_candidate",
+     "file": "Cuts.lean",
+     "proves": "Among an ordered list of candidates some first one lies in v, and all earlier ones are outside v (sibling exclusion)."
+    },
+    {
+     "theorem": "exists_child",
+     "file": "Code01.lean",
+     "proves": "code1/2: branching at an odd vertex has a child that still contains the target with its bans respected."
+    },
+    {
+     "theorem": "listing_complete",
+     "file": "Code08.lean",
+     "proves": "code8/9/11–13: the model of the local listing rec emits every solution (odd-vertex branching with sibling bans)."
+    },
+    {
+     "theorem": "visit_complete",
+     "file": "Code03.lean",
+     "proves": "generic.py: the model search branching on an odd check reaches every logical containing the node."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C8-R10, L14: Lean proves the inclusion that completeness needs: every solution is emitted (listing_complete). The reverse inclusion is not a property of the program. 'Exactly once' was not formalized; it affects only the running time. The hypothesis w ⊆ ban is not needed, and neither is the order of the extension loop."
+    }
+   ],
+   "not_formalized": "'Generates every support at most once' is not formalized. The completeness of the whole growth phase as one theorem needs a model of grow and is not formalized for the solvers' programs (proved for the verified checkers and for the models of code1/2 two-slice search, code3/5 generic search and code8/9 listing).",
+   "rule_ids": [
+    "C1-R13",
+    "C6-R13",
+    "C6-R14",
+    "C10-R12",
+    "C10-R13",
+    "C7-R10",
+    "C7-R11",
+    "C8-R10",
+    "C9-R10",
+    "C11-R13",
+    "C12-R9",
+    "C13-R9",
+    "G-R3",
+    "G-R5",
+    "C22-R19",
+    "C24-R14",
+    "C23-R5"
+   ],
+   "codes": [
+    "code1",
+    "code2",
+    "code6",
+    "code7",
+    "code8",
+    "code9",
+    "code10",
+    "code11",
+    "code12",
+    "code13",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code22",
+    "code23",
+    "code24",
+    "code26",
+    "code27",
+    "code28"
+   ],
+   "programs": [
+    "memory/entries/0002_code1/tools/",
+    "memory/entries/0003_code2/tools/",
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0014_code10/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0026_code22/tools/",
+    "memory/entries/0028_code23/tools/",
+    "memory/entries/0029_code24/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/"
+   ]
+  },
+  {
+   "id": "P8",
+   "name": "Row-space test",
+   "group": "complete",
+   "brief": "a zero-syndrome set is a logical iff it is not in the row space of the stabilizers (elimination, or an exact linear label)",
+   "statement": "A set S with zero syndrome on hx is a nontrivial Z-type logical iff it is not in the row space of hz. Decide it by Gaussian elimination against an echelon basis of the rows of hz, or by a precomputed linear functional (label) that vanishes exactly on that row space.",
+   "needs": [
+    "the echelon basis or the label is built from the stabilizer rows of the file given"
+   ],
+   "use": "Needed at every leaf. A hashed label is not a proof of membership: confirm by exact reduction.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "lowest_coord_mem_pivots",
+     "file": "Code06.lean",
+     "proves": "A nonzero element of the span of vectors with distinct lowest coordinates has its lowest coordinate at a pivot."
+    },
+    {
+     "theorem": "rowspace_test",
+     "file": "Code06.lean",
+     "proves": "The echelon reduction test reports nontrivial iff the vector is outside the stabilizer span."
+    },
+    {
+     "theorem": "candidate_correct",
+     "file": "Code01.lean",
+     "proves": "code1/2: candidate reports iff the vector is outside the stabilizer span (echelon basis)."
+    },
+    {
+     "theorem": "nontrivial_iff_notMem_span",
+     "file": "Code07.lean",
+     "proves": "code7: the lowest-bit echelon table test is equivalent to non-membership in the span."
+    },
+    {
+     "theorem": "mem_of_reduces_to_zero",
+     "file": "Code08.lean",
+     "proves": "A word that reduces to zero by the echelon basis is in the span."
+    },
+    {
+     "theorem": "label_sound",
+     "file": "Check29Sound.lean",
+     "proves": "code29/30 checker: a kernel word with label zero is a stabilizer (labels tested on the file by labelOK)."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C6-R3 (T13): the criterion is stated for a set of pivots Piv and vectors b p with lowest coordinate p; that the program's echelon has this shape is not formalized."
+    },
+    {
+     "text": "C29-R7 replaced in the checker: labelOK runs the elimination on all n rows once and reduces every output to zero by an echelon basis of the stabilizer rows. Only 'kernel and label zero ⇒ stabilizer' is needed, and no property of the labels is assumed (instead of the dimension count H4)."
+    }
+   ],
+   "not_formalized": "The Gaussian-elimination loops themselves (fast.cpp, cycles.cpp, search.cpp, Linear::build, 64-bit packing) and the tag map of code25's prepare.py (C25-R7) are not formalized; only the criterion is proved.",
+   "rule_ids": [
+    "C1-R5",
+    "C6-R3",
+    "C10-R3",
+    "C7-R7",
+    "C8-R19",
+    "C9-R18",
+    "C11-R23",
+    "C12-R18",
+    "C13-R17",
+    "C21-R15",
+    "C22-R3",
+    "C23-R12",
+    "C24-R3",
+    "C25-R7",
+    "C25-R9",
+    "C29-R7"
+   ],
+   "codes": [
+    "code1",
+    "code2",
+    "code6",
+    "code7",
+    "code8",
+    "code9",
+    "code10",
+    "code11",
+    "code12",
+    "code13",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code21",
+    "code22",
+    "code23",
+    "code24",
+    "code25",
+    "code26",
+    "code27",
+    "code28",
+    "code29",
+    "code30"
+   ],
+   "programs": [
+    "memory/entries/0002_code1/tools/",
+    "memory/entries/0003_code2/tools/",
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0014_code10/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0025_code21/tools/",
+    "memory/entries/0026_code22/tools/",
+    "memory/entries/0028_code23/tools/",
+    "memory/entries/0029_code24/tools/",
+    "memory/entries/0030_code25/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/",
+    "memory/entries/0034_code29/tools/",
+    "memory/entries/0035_code30/tools/"
+   ]
+  },
+  {
+   "id": "P9",
+   "name": "Counting bound",
+   "group": "bound",
+   "brief": "o odd checks and column degree c need at least ceil(o/c) more qubits; with covering classes, at least the largest number of odd checks in one class",
+   "statement": "If every qubit lies in at most c X-checks, one more qubit changes the parity of at most c checks, so a node with o odd checks needs at least ceil(o/c) more qubits. Class refinement: if the checks fall into classes that each partition the qubits, a new qubit flips at most one check per class, so at least as many qubits are needed as the largest number of odd checks in one class.",
+   "needs": [
+    "c is the maximum column degree of hx computed from the file",
+    "for the refinement: the checks of a class are pairwise disjoint (only the odd rows of the class need to be)"
+   ],
+   "use": "Discard a node when |S| plus the bound exceeds the cutoff. Cheap; use it at every node.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "card_odd_checks_le",
+     "file": "Code06.lean",
+     "proves": "|odd checks| ≤ c·(qubits still to add) when every qubit lies in at most c checks."
+    },
+    {
+     "theorem": "card_add_card_odd_class_le",
+     "file": "Code06.lean",
+     "proves": "Class count: |P| + (number of odd checks of one partitioning class) ≤ wt v."
+    },
+    {
+     "theorem": "class_bound",
+     "file": "Code07.lean",
+     "proves": "code7 class-count bound (needs only that the odd rows of the class are pairwise disjoint)."
+    },
+    {
+     "theorem": "class_count_le",
+     "file": "Code01.lean",
+     "proves": "code1/2: un[k] ≤ rem per vertex class."
+    },
+    {
+     "theorem": "card_odd_le_three_mul",
+     "file": "Code25.lean",
+     "proves": "code23 counting prune: number of odd rows ≤ 3 × remaining budget."
+    },
+    {
+     "theorem": "shared_savings",
+     "file": "Code07.lean",
+     "proves": "code7 refinement: with no eligible qubit on ≥ 3 odd rows, |A| ≥ |O| − #{q : hit(q) = 2}."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "R8 needs only that the odd rows of the class are pairwise disjoint."
+    },
+    {
+     "text": "R11–R13 use only the evenness of the one vertex class."
+    }
+   ],
+   "not_formalized": null,
+   "rule_ids": [
+    "C1-R11",
+    "C1-R12",
+    "C6-R14",
+    "C10-R13",
+    "C7-R8",
+    "C7-R9",
+    "C22-R20",
+    "C23-R6",
+    "C24-R15",
+    "G-R4"
+   ],
+   "codes": [
+    "code1",
+    "code2",
+    "code6",
+    "code7",
+    "code10",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code22",
+    "code23",
+    "code24",
+    "code26",
+    "code27",
+    "code28"
+   ],
+   "programs": [
+    "memory/entries/0002_code1/tools/",
+    "memory/entries/0003_code2/tools/",
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0014_code10/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0026_code22/tools/",
+    "memory/entries/0028_code23/tools/",
+    "memory/entries/0029_code24/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/"
+   ]
+  },
+  {
+   "id": "P10",
+   "name": "Disjoint odd cuts",
+   "group": "bound",
+   "brief": "t sums of checks, each odd on S, with pairwise disjoint available parts, force t more qubits (cleaning, peeling)",
+   "statement": "A cut is a sum of X-checks. If r_1..r_t are cuts, each meeting S in an odd number of qubits, and the sets supp(r_i) ∩ A are pairwise disjoint, every completion adds at least t qubits. Cleaning: adding an even check to a cut keeps it odd and can remove an overlap with another cut. Peeling: a cut whose available part has shrunk to one qubit forces that qubit.",
+   "needs": [
+    "each cut used is a sum of rows of hx (verify it, however it was found)"
+   ],
+   "use": "Stronger than the counting bound when odd checks overlap. The cut finder may be heuristic; the three conditions (sum of checks, odd on S, disjoint on A) must be checked exactly for the cuts that are used.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "card_add_card_le_wt_of_disjoint_odd_cuts",
+     "file": "Cuts.lean",
+     "proves": "t checks that are odd on S with pairwise disjoint available parts force |S| + t ≤ wt v."
+    },
+    {
+     "theorem": "Packed.card_le",
+     "file": "Code06.lean",
+     "proves": "Invariant of the cut packing (bound): t packed odd cuts give |P| + t ≤ wt v."
+    },
+    {
+     "theorem": "Clean.cut",
+     "file": "Code06.lean",
+     "proves": "Cleaning: adding even rows to an odd row along a clean tree gives an odd cut disjoint from the charged columns."
+    },
+    {
+     "theorem": "Packed.child_budget",
+     "file": "Code06.lean",
+     "proves": "code10 child-budget rule: |P| + 1 + (t − [q ∈ Ch]) + x ≤ wt v."
+    },
+    {
+     "theorem": "erasureCut_isOddCut",
+     "file": "Code07.lean",
+     "proves": "code7 peeling: the cut returned by peeling the charged columns is odd."
+    },
+    {
+     "theorem": "packed_tight",
+     "file": "Code24.lean",
+     "proves": "code24: a tight packing forces the rest of the target into the charged set."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "code7 peeling rule: the reviewer's parity argument was incomplete; the Lean proof uses a different invariant."
+    },
+    {
+     "text": "C6-R17 (T10): the catalogue's T10 assumes x ∈ c ∩ Ch for the incoming column; only x ∈ c is needed. Packed allows the charged set Ch to be larger than the union of the cut sets."
+    },
+    {
+     "text": "C10-R18 (T12): the correction term is [q ∈ Ch], which is at least [q ∈ ⋃ D_i]; the program's test t + x − [q ∈ Ch] < left follows."
+    }
+   ],
+   "not_formalized": "That clean builds such a tree, its limits (cap of 100) and the fail cache only abandon cuts, and the queue handling of peeling are implementation details, not formalized (the verified checkers verify every cut the oracle proposes).",
+   "rule_ids": [
+    "C6-R16",
+    "C6-R17",
+    "C10-R15",
+    "C10-R16",
+    "C10-R18",
+    "C7-R11",
+    "C7-R12",
+    "C7-R13",
+    "C22-R22",
+    "C22-R23",
+    "C24-R19",
+    "C24-R20",
+    "C24-R21"
+   ],
+   "codes": [
+    "code6",
+    "code7",
+    "code10",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code22",
+    "code24",
+    "code26",
+    "code27",
+    "code28"
+   ],
+   "programs": [
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0014_code10/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0026_code22/tools/",
+    "memory/entries/0029_code24/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/"
+   ]
+  },
+  {
+   "id": "P11",
+   "name": "Weighted covering bounds",
+   "group": "bound",
+   "brief": "every odd check must be met: cost >= sum over odd checks of min cost(q)/h(q); with unit costs, |O| - (number of clashing pairs)",
+   "statement": "Let O be the odd checks and give each available qubit q a cost. If every completion must meet every check of O, its cost is at least the sum over r in O of the minimum over q in r ∩ A of cost(q)/h(q), where h(q) is the number of checks of O through q. With unit costs and e pairs of odd checks that share an available qubit, at least |O| - e qubits are needed (clash bound).",
+   "needs": [
+    "h(q) is counted over the odd checks only; costs are nonnegative"
+   ],
+   "use": "Useful when column degrees are mixed, where the counting bound with the maximum degree is weak.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "price_bound",
+     "file": "Code25.lean",
+     "proves": "code23 price bound: a completion meeting every odd check costs at least Σ_r min_{q∈r∩A} cost(q)/h(q)."
+    },
+    {
+     "theorem": "clash_bound",
+     "file": "Code24.lean",
+     "proves": "code24 clash bound: at least m − e more qubits, e the pairs of odd rows sharing an available qubit."
+    },
+    {
+     "theorem": "card_le_card_image_add_clash",
+     "file": "Code24.lean",
+     "proves": "Counting step of the clash bound: rows ≤ distinct assigned qubits + clashing pairs."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C24-R16: H3 is not a hypothesis of clash_bound when e counts the pairs of odd rows having a common qubit in A; H3 is what makes the table intersect compute this e."
+    },
+    {
+     "text": "C23-R7: in Lean c q / h q with h q = 0 is 0; the hypothesis is only used for q ∈ rows r, r ∈ O, where h q ≥ 1. No change of the statement was needed."
+    }
+   ],
+   "not_formalized": null,
+   "rule_ids": [
+    "C23-R7",
+    "C24-R16"
+   ],
+   "codes": [
+    "code23",
+    "code24"
+   ],
+   "programs": [
+    "memory/entries/0028_code23/tools/",
+    "memory/entries/0029_code24/tools/"
+   ]
+  },
+  {
+   "id": "P12",
+   "name": "Local floors in a slice",
+   "group": "bound",
+   "brief": "in one cell of a lifted product (columns = one vertex or an edge) a syndrome pattern t needs >= |t| - matching number columns",
+   "statement": "Inside one cell of a product code, where each column is a monomial (one vertex) or a binomial (an edge), a set of columns whose syndrome is a given set t of n vertices has at least n - ν columns, ν the matching number of the binomial edges inside t, and at least ceil((n + i)/2), i the number of vertices of t with no neighbour in t. A nonempty zero-syndrome set has at least two columns; if the cell has no monomial, an odd target is impossible. Tables of such minima, computed exactly for all patterns of up to three edges or hashed by a rotation-invariant signature, give further floors.",
+   "needs": [
+    "every column of the cell has weight 1 or 2 on the cell's checks: test on the file",
+    "the adjacency relation of the cell graph is symmetric"
+   ],
+   "use": "The lemma says what a table entry must be; the tables themselves are computed by the program and must be exact minima (or lower bounds) for the floor to be sound.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "isolated_odd_bound",
+     "file": "Code08.lean",
+     "proves": "Isolated-odd bound: a set of columns with syndrome t of n vertices has 2w − i ≥ n, i the isolated vertices."
+    },
+    {
+     "theorem": "matching_bound",
+     "file": "Code08.lean",
+     "proves": "Matching bound: at least n − ν columns, ν the matching number of the binomial edges inside t."
+    },
+    {
+     "theorem": "two_le_card_of_syn_eq_zero",
+     "file": "Code08.lean",
+     "proves": "A nonempty zero-syndrome set of columns has at least two columns."
+    },
+    {
+     "theorem": "even_wt_syn_of_even",
+     "file": "Code08.lean",
+     "proves": "Binomial parity: without monomials an odd target is impossible."
+    },
+    {
+     "theorem": "table_le_size_of_orbit",
+     "file": "Code08.lean",
+     "proves": "Hashed rotation-invariant floor tables give valid floors (orbit form)."
+    },
+    {
+     "theorem": "pairing_floor",
+     "file": "Code11.lean",
+     "proves": "code11–13 path-pairing floor with monomial ends (programs' minima bound every pairing)."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C8-R15: exactness cover(t) = |t| − ν needs the adjacency relation to be symmetric, which the catalogue does not state (it holds). The sentinel best=40, the cutoff n<=16 and the memo are not modelled."
+    },
+    {
+     "text": "C11-R18, C12-R11 / N12: the catalogue's proof was replaced by removing one column at a time (tjoin_pairing); that the programs' minima are at most the cost of every pairing is the hypothesis hlb of pairing_floor and is not formalized; adjacency must be symmetric, which the catalogue does not state."
+    },
+    {
+     "text": "C8-R16: the correlation invariance holds for every reflection constant r; 'tables shared between slices are equal entry by entry' was replaced by pair_filter_floor_shared."
+    }
+   ],
+   "not_formalized": "The precomputed tables are not formalized: the three-edge dictionary (C8-R11), the two-cell catalog (C11-R14), the zero-target floors, triple/quad tables and homogeneous floors (COMPUTED BY PROGRAM), the table builds and hashing, 64-bit / PCLMUL arithmetic. Lean proves what a table entry must be for the rule to be valid.",
+   "rule_ids": [
+    "C8-R11",
+    "C8-R13",
+    "C8-R14",
+    "C8-R15",
+    "C8-R16",
+    "C9-R11",
+    "C9-R13",
+    "C9-R15",
+    "C11-R14",
+    "C11-R16",
+    "C11-R17",
+    "C11-R18",
+    "C11-R19",
+    "C12-R11",
+    "C12-R12",
+    "C12-R14",
+    "C13-R11",
+    "C13-R12",
+    "C13-R14"
+   ],
+   "codes": [
+    "code8",
+    "code9",
+    "code11",
+    "code12",
+    "code13"
+   ],
+   "programs": [
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/"
+   ]
+  },
+  {
+   "id": "P13",
+   "name": "Return distance",
+   "group": "bound",
+   "brief": "a path that must close into a cycle of length <= L through a vertex needs graph distance <= L - (length so far)",
+   "statement": "In a slice whose qubits form a graph, a path of length l that must close into a cycle of length at most L through a given vertex needs graph distance at most L - l to it; edges already odd can be counted as free.",
+   "needs": [
+    "the table used is zero at the target and changes by at most one along every edge (it need not be the true distance)"
+   ],
+   "use": "Precompute the distance table by breadth-first search once per slice type.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "le_add_walk_length",
+     "file": "Code01.lean",
+     "proves": "A table zero at the target that changes by ≤ 1 along edges is a lower bound on walk length to the target."
+    },
+    {
+     "theorem": "hops_le_walk_length",
+     "file": "Code01.lean",
+     "proves": "A path cannot close within maxLen if hops[v] > maxLen − len."
+    },
+    {
+     "theorem": "cost_le_walkCost",
+     "file": "Code01.lean",
+     "proves": "Weighted return cost (odd edges free) is a lower bound on the cost of every closing walk."
+    },
+    {
+     "theorem": "cost_le_fresh_count",
+     "file": "Code01.lean",
+     "proves": "cost[v] > fresh proves there is no completion."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "R24 (b): one of the four properties is not needed (cost(target) = 0 is never used), and dist need not be the true distance; only 'zero on the diagonal, changes by at most one along an edge in its second argument' is used."
+    }
+   ],
+   "not_formalized": "That the BFS (fast.cpp:55–64) produces such a table, and that the loop calc (fast.cpp:178–205) ends with a table having the assumed properties, are not formalized (calc is not checked at runtime either). The verified checker check01 tests the distance table by its defining property and the cost table by costOK.",
+   "rule_ids": [
+    "C1-R23",
+    "C1-R24"
+   ],
+   "codes": [
+    "code1",
+    "code2"
+   ],
+   "programs": [
+    "memory/entries/0002_code1/tools/",
+    "memory/entries/0003_code2/tools/"
+   ]
+  },
+  {
+   "id": "P14",
+   "name": "Cycle decomposition in slices",
+   "group": "reformulate",
+   "brief": "one covering class cuts the code into slices where every qubit lies in two checks: supports are unions of cycles",
+   "statement": "If one class of checks partitions the qubits into slices, and inside each slice every qubit lies in exactly two checks of the other classes, the restriction of an undetectable support to a slice is an even subgraph, hence a disjoint union of simple cycles. A support occupying exactly two slices uses the same positions in both; one occupying at least three contains a cycle of length at most W/3; no slice holds more than half of it.",
+   "needs": [
+    "the class partitions the qubits and, inside each slice, every qubit lies in exactly two of the remaining checks (simple bipartite slice graphs): test on the file"
+   ],
+   "use": "Replace the search over qubit sets by a search over cycles in the small slice graph, with exact distance tables. The rule about isolated endpoints is false without a side condition (counterexample: a single 4-cycle); see 'What the proving found' below before reusing that part.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "veblen",
+     "file": "Code01.lean",
+     "proves": "Veblen: an even edge set is a disjoint union of circuits."
+    },
+    {
+     "theorem": "IsCircuit.exists_path",
+     "file": "Code01.lean",
+     "proves": "A circuit through edge p is p plus a simple path between the ends of p."
+    },
+    {
+     "theorem": "mem_iff_of_two_slices",
+     "file": "Code01.lean",
+     "proves": "A support occupying exactly two slices uses the same positions in both."
+    },
+    {
+     "theorem": "shortest_le_third",
+     "file": "Code01.lean",
+     "proves": "A support on ≥ 3 slices contains a circuit of length ≤ W/3."
+    },
+    {
+     "theorem": "two_mul_card_slice_le",
+     "file": "Code01.lean",
+     "proves": "No slice holds more than half of the support."
+    },
+    {
+     "theorem": "card_oddPos_add_card_isolated_le_of_residual",
+     "file": "Code01.lean",
+     "proves": "Isolated-endpoint bound with the side condition: a residual covering every odd position and even at every u-vertex."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "code1 isolated-endpoint rule: false as written without a side condition (counterexample: one 4-cycle); the condition holds wherever the program uses it."
+    },
+    {
+     "text": "R19 needs condition (P) for S, which the statement does not list: take S a single 4-cycle in one slice and T = S; the bound reads 4 + (isolated) ≤ 0. The minimal hypotheses are in card_oddPos_add_card_isolated_le_of_residual."
+    },
+    {
+     "text": "R14 (a): Lean defines a circuit as a minimal nonempty even edge set; the converse (every simple closed path is a circuit) is not proved and not needed."
+    },
+    {
+     "text": "R21 holds more generally: it needs only pairwise distinct positions (Set.InjOn Prod.snd C)."
+    }
+   ],
+   "not_formalized": "C1-R15 (the DFS Path::rec enumerates every simple cycle through the start edge) is a claim about a loop and is not formalized; the bit masks of R19 are code. The three-or-more-slice search as one theorem is not formalized for the solver (it is inside check01_sound for the verified checker).",
+   "rule_ids": [
+    "C1-R9",
+    "C1-R14",
+    "C1-R15",
+    "C1-R16",
+    "C1-R17",
+    "C1-R18",
+    "C1-R19",
+    "C1-R20",
+    "C1-R21",
+    "C1-R22"
+   ],
+   "codes": [
+    "code1",
+    "code2"
+   ],
+   "programs": [
+    "memory/entries/0002_code1/tools/",
+    "memory/entries/0003_code2/tools/"
+   ]
+  },
+  {
+   "id": "P15",
+   "name": "Pairing graph and Moore bound",
+   "group": "reformulate",
+   "brief": "column degree c >= 3, no Tanner 4-cycles: a logical of weight w contains a chordless polygon of at most g_max(w) qubits",
+   "statement": "In a code where every qubit lies in at least c >= 3 X-checks and no two X-checks share two qubits, pairing the qubits of a logical v inside each check makes a simple graph of minimum degree c on wt(v) vertices. A graph of girth g and minimum degree c has at least the Moore number M_c(g) of vertices (odd g = 2r + 1: 1 + c·Σ_{i<r}(c-1)^i; even g = 2r: 2·Σ_{i<r}(c-1)^i). So v contains a chordless polygon of the Tanner graph with at most g_max qubits, the largest g with M_c(g) <= wt(v).",
+   "needs": [
+    "every qubit lies in at least c >= 3 checks of hx: test on the file",
+    "no two checks of hx share two qubits (no 4-cycles in the Tanner graph): test on the file"
+   ],
+   "use": "Root the search at short polygons: enumerate all chordless polygons with at most g_max(W) qubits up to symmetry, and grow each. This is the reformulation behind the fastest searches in the library.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "moore_odd",
+     "file": "Moore.lean",
+     "proves": "Moore bound, odd girth: a graph of minimum degree d+1 and girth ≥ 2h+1 has at least M vertices."
+    },
+    {
+     "theorem": "moore_even",
+     "file": "Moore.lean",
+     "proves": "Moore bound, even girth."
+    },
+    {
+     "theorem": "pairGraph_degree",
+     "file": "Code06.lean",
+     "proves": "The pairing graph of a logical has degree ≥ column degree at every vertex."
+    },
+    {
+     "theorem": "exists_tanner_cycle_of_pairGraph_cycle",
+     "file": "Code06.lean",
+     "proves": "A cycle of the pairing graph gives a Tanner polygon of no greater size."
+    },
+    {
+     "theorem": "hasPolygon_of_card_lt_mooreCubic",
+     "file": "Code06.lean",
+     "proves": "|L| < M(gmax+1) implies L contains a polygon with at most gmax qubits (cubic threshold)."
+    },
+    {
+     "theorem": "chordless_of_shortest",
+     "file": "Code06.lean",
+     "proves": "A shortest polygon is chordless."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C6-R8–R10 (T4, T5): only 'every qubit of L lies on at least d + 1 rows' is used (not exactly 3), which gives the degree-4 statement for code7 at no cost. H3 is needed for the degree count (R8) but not for R10."
+    },
+    {
+     "text": "C6-R9: soundness does not use that M is increasing; the cases gmax < 3 (four_le_card_of_closed) and a loop that ends without break (hasPolygon_card) are covered; the catalogue does not discuss them."
+    }
+   ],
+   "not_formalized": "Floating-point pow in the gmax computation (code7 P:129) is an implementation detail.",
+   "rule_ids": [
+    "C6-R8",
+    "C6-R9",
+    "C6-R10",
+    "C6-R11",
+    "C10-R7",
+    "C10-R8",
+    "C10-R9",
+    "C10-R10",
+    "C7-R1",
+    "C7-R2",
+    "C22-R8",
+    "C22-R9",
+    "C22-R10",
+    "C22-R11",
+    "C24-R7",
+    "C24-R8",
+    "C24-R10",
+    "C24-R11"
+   ],
+   "codes": [
+    "code6",
+    "code7",
+    "code10",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code22",
+    "code24",
+    "code26",
+    "code27",
+    "code28"
+   ],
+   "programs": [
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0014_code10/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0026_code22/tools/",
+    "memory/entries/0029_code24/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/"
+   ]
+  },
+  {
+   "id": "P16",
+   "name": "Shortest root",
+   "group": "reformulate",
+   "brief": "root at a shortest chordless polygon of the target: no extension may create a shorter one; a fourth hit on a check forces large weight",
+   "statement": "Rooting the search at a shortest chordless polygon of the target, no extension may create a polygon shorter than the root, and every check meets the target in a number of qubits bounded by the root length. If a check meets the target four or more times, the support is large: for root lengths 6, 7, 8 its weight is at least 28, 39, 60.",
+   "needs": [
+    "the root is a shortest chordless polygon of the target (through the symmetry normal form)",
+    "thresholds 28 and 60: every qubit in at least 3 checks; threshold 39: every qubit in exactly 3 checks"
+   ],
+   "use": "Ban a qubit when selecting it would close a polygon shorter than the root. Use the thresholds to cap the number of target qubits per check.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "hasPolygon_of_new_qubit",
+     "file": "Code06.lean",
+     "proves": "A walk of e edges in the qubit graph between qubits on rows a and b closes a polygon with at most e + 2 qubits."
+    },
+    {
+     "theorem": "not_mem_of_makesShortCycle",
+     "file": "Code06.lean",
+     "proves": "A qubit that would create a polygon shorter than the root is not in the target."
+    },
+    {
+     "theorem": "card_ge_28_of_four_hits",
+     "file": "Code06.lean",
+     "proves": "Third hit, root length 6: a row meeting the target ≥ 4 times forces wt ≥ 28 (column degree ≥ 3)."
+    },
+    {
+     "theorem": "card_ge_39_of_four_hits",
+     "file": "Code06.lean",
+     "proves": "Third hit, root length 7: wt ≥ 39 (needs column degree exactly 3)."
+    },
+    {
+     "theorem": "card_ge_60_of_four_hits",
+     "file": "Code06.lean",
+     "proves": "Third hit, root length 8: wt ≥ 60 (column degree ≥ 3)."
+    },
+    {
+     "theorem": "row_capacity",
+     "file": "Code24.lean",
+     "proves": "code24 row capacity: the number of target qubits on a row is bounded by the polygon girth."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "code10 third-hit rule: the threshold 39 needs column degree exactly 3; the thresholds 28 and 60 need only degree at least 3. Both codes have degree exactly 3."
+    },
+    {
+     "text": "C10-R17 (T11): H3 is not a hypothesis; the bound 39 needs 'exactly 3' (the step ⌈32/3⌉ uses the upper bound); the proof required local-degree variants of two shared Moore lemmas."
+    },
+    {
+     "text": "C6-R15 (T9): the Lean lemma takes any walk of e edges in the qubit graph and needs no H3; 'e ≥ 1' is not formalized (not used by the rule)."
+    },
+    {
+     "text": "C24-R18: H3 is not a hypothesis; the corollary 'at most 2⌊W / (2(2^⌊g/2⌋ − 1))⌋' needs g ≥ 2 (for g ≤ 1 the divisor is 0); the program has g ≥ 4."
+    }
+   ],
+   "not_formalized": "That members, adj, zone (cycles.cpp) and the corresponding code in fast.cpp find a walk of the qubit graph on the selected set is an implementation detail.",
+   "rule_ids": [
+    "C6-R15",
+    "C10-R14",
+    "C10-R17",
+    "C7-R4",
+    "C22-R21",
+    "C24-R12",
+    "C24-R17",
+    "C24-R18"
+   ],
+   "codes": [
+    "code6",
+    "code7",
+    "code10",
+    "code14",
+    "code15",
+    "code16",
+    "code17",
+    "code18",
+    "code19",
+    "code20",
+    "code22",
+    "code24",
+    "code26",
+    "code27",
+    "code28"
+   ],
+   "programs": [
+    "memory/entries/0008_code6/tools/",
+    "verification/rules/programs/code7/",
+    "memory/entries/0014_code10/tools/",
+    "memory/entries/0018_code14/tools/",
+    "memory/entries/0019_code15/tools/",
+    "memory/entries/0020_code16/tools/",
+    "memory/entries/0021_code17/tools/",
+    "memory/entries/0022_code18/tools/",
+    "memory/entries/0023_code19/tools/",
+    "memory/entries/0024_code20/tools/",
+    "memory/entries/0026_code22/tools/",
+    "memory/entries/0029_code24/tools/",
+    "memory/entries/0031_code26/tools/",
+    "memory/entries/0032_code27/tools/",
+    "memory/entries/0033_code28/tools/"
+   ]
+  },
+  {
+   "id": "P17",
+   "name": "Small cubic graphs",
+   "group": "reformulate",
+   "brief": "every nonempty graph of minimum degree 3 on at most 22 vertices has a cycle of length at most 6",
+   "statement": "Every nonempty graph of minimum degree at least 3 on at most 22 vertices has a cycle of length at most 6.",
+   "needs": [
+    "the pairing graph of the target has minimum degree at least 3 (column degree and no 4-cycles, as for the Moore bound)"
+   ],
+   "use": "Sharpens the Moore bound at one size: a logical of weight <= 22 contains a polygon with at most 6 qubits.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "exists_cycle_le_six_of_card_le_22",
+     "file": "Code24.lean",
+     "proves": "A nonempty graph of minimum degree ≥ 3 on at most 22 vertices has a cycle of length ≤ 6."
+    },
+    {
+     "theorem": "not_cubic_girth7_card22",
+     "file": "Code24.lean",
+     "proves": "No cubic graph of girth ≥ 7 on 22 vertices (trace argument in ZMod 7)."
+    },
+    {
+     "theorem": "moore_identity_nat",
+     "file": "Code24.lean",
+     "proves": "The identity A³ + A² = J + 4A + 2I for such a graph, entrywise over ℕ."
+    },
+    {
+     "theorem": "hasPolygon_six_of_card_le_22",
+     "file": "Code24.lean",
+     "proves": "A nonempty zero-syndrome set of at most 22 qubits (column degree ≥ 3, H3) contains a polygon with at most 6 qubits."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C24-R9: as written ('at most 22 vertices … contains a cycle of length at most 6') the statement is false for the graph with no vertices; the Lean theorem assumes Nonempty V, and uses minimum degree ≥ 3 instead of degree = 3."
+    },
+    {
+     "text": "C24-R9 proof: the reviewer's second proof was formalized, not the agent's (no eigenvalues, no irreducibility); the identity is proved entrywise over ℕ and traces computed in ZMod 7."
+    }
+   ],
+   "not_formalized": "The sharpness remark (smallest cubic graph of girth 7 has 24 vertices) is not proved in Lean.",
+   "rule_ids": [
+    "C24-R9"
+   ],
+   "codes": [
+    "code24"
+   ],
+   "programs": [
+    "memory/entries/0029_code24/tools/"
+   ]
+  },
+  {
+   "id": "P18",
+   "name": "Projection onto a classical factor",
+   "group": "reformulate",
+   "brief": "hypergraph product: every logical projects onto a nonzero codeword of a classical factor, so d = least classical distance",
+   "statement": "In a hypergraph product, every nontrivial logical operator restricted to a block projects onto a nonzero codeword of a classical factor or of its transpose. Hence d is the least of the classical distances of the factors and their transposes that have nonzero kernel.",
+   "needs": [
+    "the rows of the file are exactly the check rows of the product model, row by row: test on the file",
+    "the minimum weights of the classical factors are computed exactly (complete enumeration)"
+   ],
+   "use": "Recognise the product, extract the factors, compute their distances; no search over the quantum code is needed.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "exists_stabilizer_of_projections_vanish",
+     "file": "Product.lean",
+     "proves": "In a hypergraph product, a cycle whose factor projections all vanish is a stabilizer (projections detect every logical)."
+    },
+    {
+     "theorem": "min_le_weight_of_logical",
+     "file": "Product.lean",
+     "proves": "Every logical has weight ≥ min of the classical factor distances (unguarded shared form)."
+    },
+    {
+     "theorem": "min_le_wt_of_logical",
+     "file": "Code03.lean",
+     "proves": "Guarded form: the bound on ker A is needed only when ker B ≠ 0 (and symmetrically)."
+    },
+    {
+     "theorem": "min_le_wt",
+     "file": "Code03.lean",
+     "proves": "For the circulant product model of code3/5, d ≥ min(d(ker circ f), d(left kernel of circ g))."
+    },
+    {
+     "theorem": "mulVec_proj_mem_ker",
+     "file": "Code03.lean",
+     "proves": "The factor projection U·c of a cycle lies in ker A."
+    },
+    {
+     "theorem": "factor63_min_weight",
+     "file": "Cert03.lean",
+     "proves": "Every nonzero word of ker circ{0,1,6} (m = 63) has weight ≥ 32 (kernel-checked enumeration)."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C3-R6 / shared lemma: the shared Product.min_le_weight_of_logical asks for the bound on ker A even when ker B = 0 (and symmetrically); the program needs it only when the other kernel is nonzero. Code03.min_le_wt_of_logical proves the guarded form."
+    },
+    {
+     "text": "The factor minimum weights were COMPUTED BY PROGRAM (hypotheses hmin, hatt); the computed facts are now PROVED independently in Cert03.lean."
+    }
+   ],
+   "not_formalized": "The Python routines circulant, kernel, lightest (Gray code) and reverse are not formalized; their outputs enter as computed facts, now proved in Cert03.lean.",
+   "rule_ids": [
+    "C3-R4",
+    "C3-R5",
+    "C3-R6",
+    "C3-R7",
+    "C3-R10",
+    "C5-R4",
+    "C5-R5",
+    "C5-R6",
+    "C5-R7",
+    "C5-R10"
+   ],
+   "codes": [
+    "code3",
+    "code5"
+   ],
+   "programs": [
+    "memory/entries/0004_code3/tools/",
+    "memory/entries/0006_code5/tools/"
+   ]
+  },
+  {
+   "id": "P19",
+   "name": "Parities on disjoint fibres",
+   "group": "reformulate",
+   "brief": "4D toric code: a nontrivial logical has odd parity on all L² disjoint fibres of some orientation",
+   "statement": "In the 4D toric code, every nontrivial logical class has odd parity on all L² disjoint fibres of some orientation, so it meets each of them and has weight at least L².",
+   "needs": [
+    "the file is the 4D torus model, row by row: test on the file",
+    "the ranks of the two check matrices are the computed ones"
+   ],
+   "use": "A proof by detection functionals; no search.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "card_le_wt_of_fibres",
+     "file": "Detect.lean",
+     "proves": "If a vector has odd parity on each of k pairwise disjoint fibres, its weight is at least k."
+    },
+    {
+     "theorem": "mem_S_of_functionals_vanish",
+     "file": "Detect.lean",
+     "proves": "k functionals vanishing on stabilizers, with dim Z/B = k, detect every nontrivial class."
+    },
+    {
+     "theorem": "parity_slice_const",
+     "file": "Code04.lean",
+     "proves": "All L² parallel slices have the same parity on a cycle (cyclic period)."
+    },
+    {
+     "theorem": "card_sq_le_wt_of_odd_slice",
+     "file": "Code04.lean",
+     "proves": "A cycle odd on one slice has weight ≥ L²."
+    },
+    {
+     "theorem": "toric_lower_bound",
+     "file": "Code04.lean",
+     "proves": "4D toric model: every logical has weight ≥ L²."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "code4: the small-weight rule for controls does depend on the computed ranks, contrary to the catalogue."
+    },
+    {
+     "text": "C4-R13 depends on the computed ranks; the rule file says it does not. In Lean, six_le_wt_of_cycle needs hdim (ranks) and hgen (cyclic period); without them only five_le_wt_of_cycle is proved."
+    },
+    {
+     "text": "C4-R7 needs a cyclic period: the explicit hypothesis hgen : ∀ s : R, ∃ n : ℕ, (n : R) = s, discharged for ZMod 6 in code4_distance. Lean proves orthogonality (same parity on D and D′), not span membership of D + D′."
+    }
+   ],
+   "not_formalized": "The ranks 3885 were computed by torus.py (hypotheses hrE, hrC); they are now proved in Cert04.lean. The Python echelon/reduce_by routines are not formalized.",
+   "rule_ids": [
+    "C4-R6",
+    "C4-R7",
+    "C4-R8",
+    "C4-R9",
+    "C4-R10",
+    "C4-R13"
+   ],
+   "codes": [
+    "code4"
+   ],
+   "programs": [
+    "memory/entries/0005_code4/tools/"
+   ]
+  },
+  {
+   "id": "P20",
+   "name": "Slices with a shared budget",
+   "group": "reformulate",
+   "brief": "weight adds over slices: add the per-slice floors and merge slices in order of increasing cost until the budget is exceeded",
+   "statement": "If slices partition the qubits, the weight is the sum of the weights in the slices; floors per slice add up, and the slices can be merged in order of increasing cost, stopping when the budget W is exceeded (event merge). In a layered code a word is undetectable iff each of its two projections is, and the cheaper projection bounds its weight.",
+   "needs": [
+    "the slices partition the qubits",
+    "layered form: the rows of layer h lie in P_h ∪ Y; the cost statement also needs P_0 ∩ P_1 = ∅"
+   ],
+   "use": "The statement the search needs is about the least event of a completion, not some event; the written argument in the earlier program's proof file omits that step.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "wt_eq_sum_sliceWt",
+     "file": "Code08.lean",
+     "proves": "The weight is the sum of the slice weights."
+    },
+    {
+     "theorem": "budget_stop",
+     "file": "Code08.lean",
+     "proves": "Budget stop rule: floors of the remaining slices added to the spent weight exceed W ⇒ no completion."
+    },
+    {
+     "theorem": "event_merge",
+     "file": "Code08.lean",
+     "proves": "Event merge: merging slices in order of increasing cost and stopping past the budget misses no target."
+    },
+    {
+     "theorem": "least_event_mem_initial",
+     "file": "Code08.lean",
+     "proves": "The least event of a completion lies among the first R − Σl + 1 events (the step the agent's proof omitted)."
+    },
+    {
+     "theorem": "event_merge_step",
+     "file": "Code11.lean",
+     "proves": "Event merge in steps of g > 0 (code11)."
+    },
+    {
+     "theorem": "min_cost_le",
+     "file": "Code25.lean",
+     "proves": "code23 layered code: the cheaper projection bounds the weight."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "code8 event merge: the agent's own proof.md omits a step; the reviewer supplied it and Lean confirms that step is what the proof needs."
+    },
+    {
+     "text": "C8-R18: the step the reviewer supplied (the least event of a completion, not merely some event, lies among the first R − Σl + 1) is least_event_mem_initial; part (a) holds for every initial segment with at least R − Σl + 1 events."
+    },
+    {
+     "text": "C11-R12 / N11: proved for any step g > 0; the statement the search needs is about the least event of a completion; the catalogue's counting argument only gives some event."
+    },
+    {
+     "text": "C23-R2 (a) holds without P₀ ∩ P₁ = ∅: it needs only that the rows of layer h lie in P_h ∪ Y. Disjointness (H7) is needed for the cost statement, C23-R2 (b)."
+    }
+   ],
+   "not_formalized": "search_reaches_target proves the induction along the search for a model; deriving its hypotheses (hroot, hgate, hfloor) for the concrete slices of code8/9 is not done. The joining loop of code23 (C23-R11) is not a lemma.",
+   "rule_ids": [
+    "C8-R17",
+    "C8-R18",
+    "C9-R16",
+    "C9-R17",
+    "C11-R12",
+    "C11-R20",
+    "C12-R15",
+    "C12-R16",
+    "C13-R15",
+    "C13-R16",
+    "C23-R2"
+   ],
+   "codes": [
+    "code8",
+    "code9",
+    "code11",
+    "code12",
+    "code13",
+    "code23"
+   ],
+   "programs": [
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0028_code23/tools/"
+   ]
+  },
+  {
+   "id": "P21",
+   "name": "Pure slices",
+   "group": "reformulate",
+   "brief": "a logical on a single slice lies in the kernel of the slice's small check matrix: enumerate that kernel exactly",
+   "statement": "A logical supported on a single slice lies in the kernel of the slice's small check matrix; that kernel is computed exactly and all its words of weight at most W are enumerated. Every logical is either pure (on one slice) or mixed, and the two cases are searched separately.",
+   "needs": [
+    "the slice check matrix is the restriction of the file's checks to the slice"
+   ],
+   "use": "Handles the cheap case exhaustively and lets the mixed search assume at least two occupied slices.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "exists_logical_block",
+     "file": "Code08.lean",
+     "proves": "A pure logical contains a logical inside one slice."
+    },
+    {
+     "theorem": "Sector.exists_logical_piece",
+     "file": "Decompose.lean",
+     "proves": "If a logical is a sum of pieces, some piece is itself a logical."
+    },
+    {
+     "theorem": "pure_or_mixed",
+     "file": "Code08.lean",
+     "proves": "Pure/mixed split of the active slices."
+    },
+    {
+     "theorem": "pure_excluded_of_cover",
+     "file": "Code11.lean",
+     "proves": "code11–13: no logical supported on the U columns has weight ≤ W, from a cover and exhausted shortened kernels."
+    },
+    {
+     "theorem": "exists_logical_in_P0",
+     "file": "Code25.lean",
+     "proves": "code23 pure words: a pure logical can be moved into private layer P0."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C23-R3: the bijection P₁ → P₀ is taken as a permutation σ of all qubits with σ(P₁) ⊆ P₀ that maps zero-syndrome words inside P₁ to zero-syndrome words; H3 (identical private incidence in local numbering) is what makes such a σ exist, and that step is an input fact."
+    }
+   ],
+   "not_formalized": "That Linear::build (and the Python kernel routines) return a kernel basis, and the enumeration of the whole kernel, are not formalized (C8-R6 (b), C11-R7 (b) COMPUTED BY PROGRAM). The code8v2 checker uses kernel certificates instead.",
+   "rule_ids": [
+    "C8-R5",
+    "C8-R6",
+    "C9-R5",
+    "C9-R6",
+    "C11-R6",
+    "C11-R7",
+    "C12-R5",
+    "C12-R6",
+    "C13-R5",
+    "C13-R6",
+    "C23-R3"
+   ],
+   "codes": [
+    "code8",
+    "code9",
+    "code11",
+    "code12",
+    "code13",
+    "code23"
+   ],
+   "programs": [
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0028_code23/tools/"
+   ]
+  },
+  {
+   "id": "P22",
+   "name": "Affine kernels with frozen coordinates",
+   "group": "cover",
+   "brief": "completions of a partly fixed word form a coset a0 + span(B): enumerate by Gray code, drop the coset if its frozen part is too heavy",
+   "statement": "Once part of a word and its required syndrome on a set K of checks are fixed, the completions inside a set of qubits form an affine space a_0 + span(B), computed by elimination and enumerated by a Gray code. If the coordinates on which all of B vanish already carry too much weight, the whole coset is discarded.",
+   "needs": [
+    "a_0 and B are an exact solution and kernel basis of the restricted system"
+   ],
+   "use": "Turns the innermost levels of a search into linear algebra. Check the elimination output (syndrome of a_0, kernel membership of B) rather than trusting the loop.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "affine_solutions",
+     "file": "Code08.lean",
+     "proves": "The solutions with a prescribed syndrome form a₀ + ker (all subset sums of a basis)."
+    },
+    {
+     "theorem": "mem_span_range_iff_subset_sum",
+     "file": "Code08.lean",
+     "proves": "A span over GF(2) is the set of subset sums."
+    },
+    {
+     "theorem": "frozen_weight_le",
+     "file": "Code21.lean",
+     "proves": "code21: coordinates on which the whole coset is constant are counted in every word's weight (frozen-coordinate bound)."
+    },
+    {
+     "theorem": "coset_fixed_coords",
+     "file": "Code11.lean",
+     "proves": "Coordinates fixed on a coset are fixed for every element; pruning by their weight is sound."
+    },
+    {
+     "theorem": "bisection_prune",
+     "file": "Code11.lean",
+     "proves": "code13 coefficient bisection with fixed-coordinate pruning."
+    },
+    {
+     "theorem": "exact_matching",
+     "file": "Code21.lean",
+     "proves": "code21: a true solution has signature sum 0 and lies in x₀ + K_B."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C21-R10, R11: the elimination is represented by its output: linear maps ρ, repr with syn(repr y) = y + ρ y and ρ ∘ syn = 0. Parts (a), (b) of R10 (kernel basis, echelon basis) are statements about the loop and are not formalized."
+    },
+    {
+     "text": "C25-R5 (a): the statement proved is about spans; linear independence of the new list (that it is a basis) is not proved and not used."
+    }
+   ],
+   "not_formalized": "Gaussian elimination and Gray-code loops of the solvers (Linear::build/solve, fused.cpp, Gray walks, code25 window kernels) are not formalized; the code29/30 checker proves its own elimination and coset search (e.g. frozen_le, cosetQ_sound in Check29Chunk.lean).",
+   "rule_ids": [
+    "C8-R12",
+    "C9-R12",
+    "C11-R10",
+    "C11-R15",
+    "C12-R10",
+    "C13-R10",
+    "C12-R23",
+    "C13-R21",
+    "C13-R25",
+    "C21-R10",
+    "C21-R11",
+    "C21-R12",
+    "C25-R5",
+    "C25-R6",
+    "C25-R9",
+    "C29-R5",
+    "C29-R6",
+    "C29-R9",
+    "C29-R10"
+   ],
+   "codes": [
+    "code8",
+    "code9",
+    "code11",
+    "code12",
+    "code13",
+    "code21",
+    "code25",
+    "code29",
+    "code30"
+   ],
+   "programs": [
+    "memory/entries/0010_code8/tools/",
+    "memory/entries/0011_code9/tools/",
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0025_code21/tools/",
+    "memory/entries/0030_code25/tools/",
+    "memory/entries/0034_code29/tools/",
+    "memory/entries/0035_code30/tools/"
+   ]
+  },
+  {
+   "id": "P23",
+   "name": "Occupancy",
+   "group": "cover",
+   "brief": "if each qubit is in <= 2 rows of a family and the word meets each row evenly, it occupies at most wt/2 rows (wt/3 patches)",
+   "statement": "If every qubit lies in at most two rows of a family R and a word v meets every row of R evenly, every row it occupies holds at least two of its qubits, so it occupies at most wt(v) - m/2 rows, m the number of its qubits that lie in only one row of R; if R partitions the qubits, at most wt(v)/2. In a patch structure where an occupied patch holds at least three qubits, at most floor(W/3) patches are occupied.",
+   "needs": [
+    "every qubit lies in at most two rows of the family: test on the file",
+    "patch form: the rows of a patch contain only qubits of that patch"
+   ],
+   "use": "Gives the number k of rows or patches a light word can touch, which is what a covering family needs.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "occupied_rows_bound",
+     "file": "Code11.lean",
+     "proves": "A word meeting every row of a family evenly, each qubit in ≤ 2 rows, occupies at most wt(v) − m/2 rows."
+    },
+    {
+     "theorem": "occ_card_le_half",
+     "file": "Code11.lean",
+     "proves": "If the rows partition the qubits, at most wt(v)/2 rows are occupied."
+    },
+    {
+     "theorem": "occ_card_le_wt",
+     "file": "Code11.lean",
+     "proves": "Occupied-time bound with monomial deficit (code12/13)."
+    },
+    {
+     "theorem": "two_mul_occupied_le",
+     "file": "Code25.lean",
+     "proves": "code25: at most δ·|v|/2 rows are occupied."
+    },
+    {
+     "theorem": "three_mul_occ_le",
+     "file": "Check29Geom.lean",
+     "proves": "code29/30: an occupied patch holds ≥ 3 qubits, so at most ⌊W/3⌋ patches are occupied."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C12-R20 / N2, N3: N3 as listed in the catalogue omits the column-weight hypothesis (≤ 2 in the check row) that N1 needs; selector_cover_ker has it."
+    },
+    {
+     "text": "C11-R8: K == W/2 is runtime-checked at 11K:96."
+    }
+   ],
+   "not_formalized": null,
+   "rule_ids": [
+    "C11-R8",
+    "C12-R19",
+    "C13-R18",
+    "C25-R3",
+    "C29-R2",
+    "C30-R2"
+   ],
+   "codes": [
+    "code11",
+    "code12",
+    "code13",
+    "code25",
+    "code29",
+    "code30"
+   ],
+   "programs": [
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0030_code25/tools/",
+    "memory/entries/0034_code29/tools/",
+    "memory/entries/0035_code30/tools/"
+   ]
+  },
+  {
+   "id": "P24",
+   "name": "Covering families",
+   "group": "cover",
+   "brief": "if every k-subset of patches lies in a member of a family, a word occupying <= k patches lies in one member: search each member's kernel",
+   "statement": "If a family of p-subsets of {1..N} contains every k-subset in some member, any word that occupies at most k patches lies inside the qubits of one member, and searching each member's kernel finds it. Variants: covering designs, residue-class product covers, disjoint information sets, windows of fixed rows.",
+   "needs": [
+    "the family is a cover: verify it by an exact test in the run, not by construction alone",
+    "the occupancy bound that gives k"
+   ],
+   "use": "Combine with occupancy and affine kernels: a few thousand small kernels replace a search over supports.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "product_cover",
+     "file": "Code11.lean",
+     "proves": "code11: a product of covering designs on residue classes covers every K-set of times up to translation, given valid plans."
+    },
+    {
+     "theorem": "selector_cover_ker",
+     "file": "Code11.lean",
+     "proves": "code12/13: a selector space of dimension > W covers every kernel word of weight ≤ W by some domain."
+    },
+    {
+     "theorem": "group_cover",
+     "file": "Code11.lean",
+     "proves": "code12: recursive time-group cover with covering designs."
+    },
+    {
+     "theorem": "card_le_wt_of_infosets",
+     "file": "Code11.lean",
+     "proves": "Disjoint information sets: lower bound on the weight of kernel words."
+    },
+    {
+     "theorem": "cover_of_verifier",
+     "file": "Code21.lean",
+     "proves": "code21: the test of verify_fast.cpp implies that a table covers all subsets of size ≤ t."
+    },
+    {
+     "theorem": "exists_translate_le_avg",
+     "file": "Code25.lean",
+     "proves": "code25 window: some translate leaves at most the average occupation in a fixed window (any finite abelian group)."
+    },
+    {
+     "theorem": "covDFS_sound",
+     "file": "Check29Geom.lean",
+     "proves": "code29/30 checker: the cover test (enumeration of all sets of ≤ ⌊W/3⌋ patches) certifies the cover."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C11-R9 / N6: proved as stated, with three hypotheses that the catalogue leaves implicit: K ≤ |Z₄₅|, the map time ↦ (class, position) is injective, and the three structural facts about translation by 1 and by g."
+    },
+    {
+     "text": "C12-R24 (c) / N19 needs s < b (some set is left); stated for an arbitrary subset tested of the sets, not only an initial segment."
+    },
+    {
+     "text": "(H9): the selector bank of code12 has dimension D = 31 — checked by no program; cyclic_summands_independent proves the general statement behind the reviewer's hand computation."
+    },
+    {
+     "text": "C21-R9: that the six tables of the ledger pass the test was checked at runtime once (the .checked files carry no digest), and that verify_fast.cpp:27-37 performs the test is a statement about code."
+    },
+    {
+     "text": "C25-R8 holds for every finite abelian group and every window; the primality argument of the review (127 is prime, so a shift-closed set of 127 rows is one orbit) is not formalized."
+    }
+   ],
+   "not_formalized": "The concrete covers are data: the designs of cover44 (computed, audited outside certify.sh), covers[n][t], bank31.dat, the Reed–Solomon basis, the six cover tables of code21 (t = 11–15). The code29/30 checker verifies its own cover (job 0).",
+   "rule_ids": [
+    "C11-R9",
+    "C12-R20",
+    "C12-R21",
+    "C12-R24",
+    "C12-R26",
+    "C12-R27",
+    "C13-R19",
+    "C13-R22",
+    "C13-R24",
+    "C21-R9",
+    "C21-R16",
+    "C25-R8",
+    "C29-R3",
+    "C29-R4"
+   ],
+   "codes": [
+    "code11",
+    "code12",
+    "code13",
+    "code21",
+    "code25",
+    "code29",
+    "code30"
+   ],
+   "programs": [
+    "memory/entries/0015_code11/tools/",
+    "memory/entries/0016_code12/tools/",
+    "memory/entries/0017_code13/tools/",
+    "memory/entries/0025_code21/tools/",
+    "memory/entries/0030_code25/tools/",
+    "memory/entries/0034_code29/tools/",
+    "memory/entries/0035_code30/tools/"
+   ]
+  },
+  {
+   "id": "P25",
+   "name": "Cycle lemma",
+   "group": "cover",
+   "brief": "nonnegative integers around a cycle with sum k have a rotation whose prefix sums never exceed their share",
+   "statement": "For integers x_0..x_{m-1} >= 0 with sum k there is a rotation r such that x_{r+1} + ... + x_{r+j} <= k·j/m for all j. With a cyclic symmetry that steps through the rows, a target can be translated so that its occupation of the rows in order never runs ahead of its average (quota rotation).",
+   "needs": [
+    "a cyclic symmetry τ that maps row t to row t + 1 in the order used: test on the file",
+    "the step of the row order is a unit modulo the period; k < m for the tie rule"
+   ],
+   "use": "Prunes prefixes that are too full. The normal form must be reachable for every logical, so define the quota from the weight of the target, then relax it to the cutoff.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "IsQuotaOrigin.cycle_lemma",
+     "file": "Code07.lean",
+     "proves": "For a periodic nonnegative sequence, a quota origin r has every prefix sum at most its share kj/m."
+    },
+    {
+     "theorem": "exists_isQuotaOrigin",
+     "file": "Code07.lean",
+     "proves": "A quota origin exists (last row of a prefix maximising m·S_j − k·j)."
+    },
+    {
+     "theorem": "exists_translate_anchored",
+     "file": "Code07.lean",
+     "proves": "code7: with the cyclic symmetry, a target can be translated so that its row occupation never runs ahead of its average."
+    },
+    {
+     "theorem": "cycle_lemma",
+     "file": "Code25.lean",
+     "proves": "code25: cycle lemma on ℤ_m: m·Σ_{i<j} a(r+i) ≤ j·Σ a for all j ≤ m."
+    },
+    {
+     "theorem": "prefix_caps_of_rotation",
+     "file": "Code25.lean",
+     "proves": "code25: the program's prefix caps ⌊δWj/(2m)⌋ follow from the rotation and the occupancy bound."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "R15, ties: IsQuotaOrigin.next_eq_zero has the hypothesis k < m (code7: k ≤ 16 < 127); the remark 'the other reading would make the origin empty' is true only when k < m."
+    },
+    {
+     "text": "R15, application: S5 is not needed for the rotation; the unit hypothesis is needed and is used once. The normal form must be reachable for every logical, so it cannot mention the cutoff: Anchored uses k = |L'|/2, and Anchored.quota relaxes to K = W/2 afterwards."
+    },
+    {
+     "text": "R17: the stated proof applies the quota at position J_ℓ; this needs J_ℓ ≤ m − 1 and separately the case J_ℓ = 0 (empty sum); both are implicit in the review."
+    },
+    {
+     "text": "C25-R4: not formalized: the relabelling 'the occupancy sequence of σ^{-12r}(v) is the rotation by r of that of v', which needs a model of the row order c_j = σ^{12j}(c)."
+    }
+   ],
+   "not_formalized": "Maintenance of slack/cut/bans under add and undo (code7 Q:128–145) and the code25 row-order relabelling are not formalized; step 56 being a unit is not asserted by the program.",
+   "rule_ids": [
+    "C7-R15",
+    "C7-R16",
+    "C7-R17",
+    "C25-R4"
+   ],
+   "codes": [
+    "code7",
+    "code25"
+   ],
+   "programs": [
+    "verification/rules/programs/code7/",
+    "memory/entries/0030_code25/tools/"
+   ]
+  },
+  {
+   "id": "P26",
+   "name": "Linear labels",
+   "group": "cover",
+   "brief": "labels on checks that cancel on decided qubits give a target T; if no one or two available qubits sum to T, no completion with <= 2 more qubits",
+   "statement": "Assign to each check a vector λ_r such that the sum of λ_r over the checks through q vanishes for every qubit q already decided. Then every completion X satisfies Σ_{q in X} σ(q) = T for a computable target T. If T ≠ 0 and no one or two available qubits sum to T, no completion with at most two further qubits exists.",
+   "needs": [
+    "the remaining budget outside is at most 2. The test is unsound for 3 (a counterexample is proved)"
+   ],
+   "use": "A constant-time leaf test near the cutoff. Enforce the budget condition in the source, not by a compile flag.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "labelTest_sound",
+     "file": "Code07.lean",
+     "proves": "The assembled label test: if it answers 'impossible', no completion with at most two further qubits exists."
+    },
+    {
+     "theorem": "labels_annihilate",
+     "file": "Code07.lean",
+     "proves": "Labels built along the peeling order annihilate every decided qubit."
+    },
+    {
+     "theorem": "label_identity",
+     "file": "Code07.lean",
+     "proves": "Every completion X satisfies Σ_{q∈X} σ(q) = T for the computable target T."
+    },
+    {
+     "theorem": "fewExtra_sound",
+     "file": "Code07.lean",
+     "proves": "The test FewExtraPossible is sound for outside budget e ≤ 2."
+    },
+    {
+     "theorem": "fewExtra_unsound_three",
+     "file": "Code07.lean",
+     "proves": "Counterexample at budget 3: three columns (1,0,0), (0,1,0), (0,0,1) with residual (1,1,1) are answered 'impossible'."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "code7 label test: valid only for an outside budget of at most 2. A build with -DHGAP=3 would be unsound; a counterexample is in Code07. The builds used had HGAP=2."
+    },
+    {
+     "text": "C7-R14: 'HGAP ≤ 2' is NOT A LEMMA — a compile-time flag (-DHGAP=2), guard at Q:307, not enforced in the source."
+    },
+    {
+     "text": "R14: labels may live in any commutative monoid with x + x = 0; part (iii) needs neither column degree 4 nor distinct pivot rows. The failure at budget 3 is shown at the level of signatures; it is not an instance inside code7."
+    }
+   ],
+   "not_formalized": "The hash table / bloom filter of the pair lookup is an implementation detail. In the verified checker check07 the label test is a certificate the checker verifies.",
+   "rule_ids": [
+    "C7-R14"
+   ],
+   "codes": [
+    "code7"
+   ],
+   "programs": [
+    "verification/rules/programs/code7/"
+   ]
+  },
+  {
+   "id": "P27",
+   "name": "Evaluation-code lemma",
+   "group": "cover",
+   "brief": "at most 15 points of F_2^11: two affine functions with independent gradients vanish on all but at most three",
+   "statement": "For at most 15 points of F_2^11 there are two affine functions with independent gradients that vanish on all but at most three of them, the exceptions taking one value, two equal values, or three distinct values. This lets a search cover all words of small weight by affine planes modulo the shift.",
+   "needs": [
+    "the row labels are pairwise different",
+    "the primary rows partition the qubits"
+   ],
+   "use": "Specific to codes whose rows are labelled by a small field; the cover by stored planes must be verified at run time.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "evaluation_code_lemma",
+     "file": "Code21.lean",
+     "proves": "For ≤ 15 points of F₂¹¹ there are two affine functions with independent gradients vanishing on all but at most three of them, in one of six patterns."
+    },
+    {
+     "theorem": "sphere_packing",
+     "file": "Code21.lean",
+     "proves": "Sphere-packing count used in the proof (forces k = 15 and a perfect code)."
+    },
+    {
+     "theorem": "flat_cover_complete",
+     "file": "Code21.lean",
+     "proves": "Every zero-syndrome support of weight ≤ 30 has one of the seven shapes of the table (in rows)."
+    },
+    {
+     "theorem": "exists_enumeration",
+     "file": "Code21.lean",
+     "proves": "Composition of event pairing and the evaluation-code lemma for a support."
+    },
+    {
+     "theorem": "pattern_shift",
+     "file": "Code21.lean",
+     "proves": "The shift transports a coset pattern (labels multiply), so planes modulo the shift suffice."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C21-R7: the proof is different: no parity-check matrix, no dual code, no Hamming or simplex code; two counting arguments. The fact 𝟙 ∈ C is not used."
+    },
+    {
+     "text": "flat_cover_complete assumes that the row labels are pairwise different (C21-R5 (a)) and that the primary rows partition the qubits; it does not mention the translate to a stored plane or the block."
+    },
+    {
+     "text": "C21-R8: that the 7,843 stored planes meet every orbit is checked at runtime (flats.py, flat_geometry.py, cover_audit.py); 'a change of basis of the plane permutes the non-zero values' is NOT FORMALIZED."
+    }
+   ],
+   "not_formalized": "T21-2 first half (every plane is a translate of a stored one: a computation over 698,027 planes on data not in Lean) is not formalized; the translate to a stored plane (C21-R8) and the block (C21-R9) are not composed with flat_cover_complete.",
+   "rule_ids": [
+    "C21-R6",
+    "C21-R7",
+    "C21-R8",
+    "C21-R14",
+    "C21-R16"
+   ],
+   "codes": [
+    "code21"
+   ],
+   "programs": [
+    "memory/entries/0025_code21/tools/"
+   ]
+  },
+  {
+   "id": "P28",
+   "name": "Local improvement",
+   "group": "cover",
+   "brief": "if adding one or two generators to part of a candidate gives equal or lower cost in the normal form, the candidate is not the target",
+   "statement": "If adding one or two stabilizer generators to part of a candidate gives a set of the same or lower cost in the normal form, the candidate is not the target; an equal-cost replacement (mirror) constrains every extension in the same way as the original. Priced trees around each spoke of the root polygon give a further additive bound.",
+   "needs": [
+    "hx·hzᵀ = 0",
+    "priced trees: the value used for a spoke is at most the price of every tree below it, and the prices in each row sum to at most the unit"
+   ],
+   "use": "Extends the majority rule from one generator to pairs. Costly to implement; worth it only when the plain polygon search stalls.",
+   "status": "proved",
+   "lean": [
+    {
+     "theorem": "partial_improvement",
+     "file": "Code22.lean",
+     "proves": "If adding a generator to part of a candidate gives lower cost in the four-level normal form, the candidate is not the target."
+    },
+    {
+     "theorem": "partial_improvement_le",
+     "file": "Code22.lean",
+     "proves": "Same at an arbitrary node with equal-or-lower cost (chain rule)."
+    },
+    {
+     "theorem": "prio_le_of_cyclic_replacement",
+     "file": "Code22.lean",
+     "proves": "Rejection by a cyclic replacement of lower priority."
+    },
+    {
+     "theorem": "mirror_legal",
+     "file": "Code22.lean",
+     "proves": "An equal-cost replacement (mirror) constrains every extension as the original."
+    },
+    {
+     "theorem": "priced_spoke_trees",
+     "file": "Code22.lean",
+     "proves": "Priced trees around each spoke of the root polygon give an additive bound U·|P| + Σ m_i ≤ U·|L|."
+    },
+    {
+     "theorem": "exists_isCostMin4_rooted",
+     "file": "Code22.lean",
+     "proves": "Some member of the four-level normal form of weight ≤ W contains an enumerated root of size k(L)."
+    }
+   ],
+   "found_when_formalized": [
+    {
+     "text": "C22-R5: the cost is nested to the left; k(L) is 0 when L has no polygon; (a) then needs neither k < ∞ nor ℕ ∪ {∞}."
+    },
+    {
+     "text": "C22-R14, R15: the hypothesis 'P is a polygon of size k(L)' is used only as |P| = k(L); mirror_legal is stated for any selected set inside v + g."
+    },
+    {
+     "text": "C22-R18: H3 is not a hypothesis; prices are natural numbers with Σ_i price x i ≤ U; the proof treats R = 1 separately (the written proof's 'R < G' follows from 2(R − 1) < G only for R ≥ 2)."
+    }
+   ],
+   "not_formalized": "That the AND-OR structure of moore.hpp contains every injective tree and dp is a lower bound (hm), the price updates (hprice), the computation of P + g and its weights, the union-find, and the replay of add/undo in the mirrors are implementation details, not formalized.",
+   "rule_ids": [
+    "C22-R5",
+    "C22-R13",
+    "C22-R14",
+    "C22-R15",
+    "C22-R16",
+    "C22-R17",
+    "C22-R18"
+   ],
+   "codes": [
+    "code22"
+   ],
+   "programs": [
+    "memory/entries/0026_code22/tools/"
+   ]
+  }
+ ]
+}

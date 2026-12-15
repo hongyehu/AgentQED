@@ -1,0 +1,30 @@
+{
+ "label": "code20",
+ "n": 864,
+ "k": 4,
+ "family": "Bivariate bicycle code on Z_12 x Z_36 (Webster-Jacob-Higgott benchmark)",
+ "published": {
+  "d_lower": 27,
+  "d_upper": 40,
+  "note": "published for the Z-type distance; X and Z are exchanged by a qubit permutation"
+ },
+ "agent_result": {
+  "d_lower": 40,
+  "d_upper": 40,
+  "exact": true
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 40,
+  "support": [0, 21, 32, 34, 45, 94, 96, 111, 122, 124, 126, 171, 184, 186, 216, 237, 248, 250, 261, 310, 312, 327, 338, 340, 342, 387, 400, 402, 504, 519, 538, 628, 630, 645, 720, 735, 754, 844, 846, 861]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 1,
+  "lower_bound_machine_checked": 40
+ },
+ "paper": {
+  "d_lower": 40,
+  "d_upper": 40
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "label": "code12",
+ "n": 5278,
+ "k": 1456,
+ "family": "Logical-spectroscopy lifted product P^91_{3,7}",
+ "published": {
+  "d_lower": 19,
+  "d_upper": 70
+ },
+ "agent_result": {
+  "d_lower": 31,
+  "d_upper": 58,
+  "exact": false
+ },
+ "witness": {
+  "sector": "Z",
+  "weight": 58,
+  "support": [11, 23, 39, 54, 68, 80, 82, 87, 641, 662, 669, 673, 690, 700, 702, 708, 721, 723, 1280, 1285, 1297, 1313, 1336, 1358, 1918, 1922, 1927, 1932, 1935, 1938, 1957, 1962, 1963, 1982, 1986, 1987, 1990, 2001, 2548, 2549, 2561, 2595, 2611, 2626, 3196, 3200, 3253, 3267, 3826, 3827, 3831, 3839, 3852, 3856, 3868, 3892, 3899, 3903]
+ },
+ "witness_verified_by_harness": true,
+ "verification": {
+  "level": 2,
+  "lower_bound_confirmed_by_verified_checker": 19,
+  "program_validated_to_weight": 18
+ },
+ "paper": {
+  "d_lower": 31,
+  "d_upper": 58
+ }
+}

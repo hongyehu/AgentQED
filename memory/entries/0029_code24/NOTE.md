@@ -1,0 +1,26 @@
+## Recognise it by
+- n=9216, ranks 2302/2302, k=4612. Each side has three consecutive covering classes of 768 disjoint weight-12 checks. Every column has three incidences. Same-side intersections are at most one, opposite-side intersections zero or two.
+- Write q=768b+t with 12 blocks. Each check has one qubit per block and its time is an affine unit permutation of the row time. Within each six-block half the six maps rotate between row classes. One pure half preserves t mod 3, the other t mod 4, with roles reversed by sector.
+- Both Tanner girths are eight. Hx has 60,512 eight-cycles and Hz 54,656. The free common permutation t->673t+48 has order 16 and 576 qubit orbits. Search both sectors.
+## What worked
+- The supplied weight-32 X operator passed verification. Align the three classes on four selected blocks by affine gauges, evaluate the six permutation products in each three-column minor, and test their parity at every origin modulo divisors of 768. Binary elimination on a quotient support's preimage finds physical lifts. At full modulus and origin zero the minors on blocks 0,1,2,3 (X) and 6,7,8,9 (Z) both give verified weight-24 logicals. Both sector distances are exactly 24.
+- Adapted the shortest-polygon and parity-cut ideas of library 0022_code18. The new implementation uses affine-lift orbits, 12-bit row masks, a row-intersection table, the occupied-check girth bound, tight parity-cut restrictions, and the special weight-22 Moore obstruction. Library 0003_code2 supplied generic.cpp for the independent small check.
+- Pair qubits at every even row to obtain a simple cubic graph. A cubic cycle gives a nonbacktracking Tanner walk containing a polygon. A shortest polygon is chordless. At W=22, a cubic graph of girth seven would attain the Moore bound. Its adjacency spectrum gives trace −4, contradicting zero trace. Thus seed at most six qubits.
+- Anchor a smallest polygon orbit using a free action verified on both actual row sets. Distances to the anchor lower-bound the remaining polygon return length. Reject extensions that introduce a polygon shorter than the seed.
+- At a check of occupied degree h, the disjoint girth tree contains at least h(2^floor(g/2)-1) qubits for polygon length g. Cap the degree at the largest compatible even value. A minimum logical meets each supplied stabilizer in at most six qubits because a strict majority can be shortened.
+- Every odd check needs a repair. One qubit meets only one check per class. For m odd rows and e pairs sharing an available qubit, m-e is also a lower bound because h simultaneous hits save at most h-1 units.
+- Pack disjoint odd equations on the available qubits. Recursively XOR even neighboring rows to cancel all previously charged qubits in another odd equation. Each successful cut adds one unit. When the packing is tight, every remaining bit must lie in its union.
+- Branch on the first available qubit of an odd row and block earlier siblings. A proper closed subset would be logical or removable, so stop at closure and reduce against the actual opposite stabilizer basis. Every kernel word is even by a covering class.
+- The independent paths.cpp engine projects onto all pairs of covering classes. A residual support pairs odd check endpoints by edge-disjoint paths. Tables resolve all available paths through length three; endpoint nearest distances bound what remains after each pairing.
+## Measured
+- The independent generic search agreed at W=4 and 6 on the input and each respective control. Both planted checks were recovered at W=12 and kit-verified. The polygon engine replayed the weight-32 supplied X support and both weight-24 endpoint supports.
+## What did not work
+- Each two-class projection is connected on all 1,536 check vertices, so the independent grid slices in case 0003_code2 do not apply. Nearest-endpoint path bounds alone grew too quickly to finish W=22 efficiently.
+- The two sectors have different eight-cycle counts. A common sector-exchange reduction on the displayed check sets is unavailable.
+## How to run the tools
+- Run bash certify.sh code.json X 22 and bash certify.sh code.json Z 22 for the exclusions. Change 22 to 24 for either endpoint. QD_THREADS sets the thread count and the wrapper rebuilds from the input every time.
+- Run python3 minors.py code.json X 24 or substitute Z to regenerate a physical witness, and python3 validate.py code.json answer.json to regenerate controls, compare independent searches and replay the reported endpoints. The wrapper enters the same complete polygon search after an unsuccessful minor trial.
+- For the independent through-18 search run python3 prepare.py code.json X X.dat, then g++ -O3 -march=native -std=c++17 -fopenmp paths.cpp -o paths and OMP_NUM_THREADS=48 ./paths 18 < X.dat. Repeat with Z.
+## Limits
+- The loader expects 12 equal affine blocks in their input ordering, three complete consecutive syndrome classes, and weight-12 supplied stabilizers. Deleted stabilizer rows are allowed. The polygon engine checks for Tanner squares and limits n to less than 65,535. The check-intersection table uses quadratic memory.
+- The four-block minor scan is only a witness constructor; all lower exclusions use the polygon engine. The weight-22 graph proof is in proof.md. Results on another affine lift require new searches.
